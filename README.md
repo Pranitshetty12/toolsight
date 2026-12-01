@@ -1,8 +1,8 @@
-# Second Look
+# ToolSight
 
-![A scrubber moves a tool photo, its sound and a wear range together. At cut 74 the shutter opens on a new photo and the range moves.](docs/media/second-look.webp)
+![A scrubber moves a tool photo, its sound and a wear range together. At cut 74 the shutter opens on a new photo and the range moves.](docs/media/toolsight.webp)
 
-Sensors listen to a cutting tool all the time. A camera can only look when the machine stops. Second Look fuses both
+Sensors listen to a cutting tool all the time. A camera can only look when the machine stops. ToolSight fuses both
 to say **keep cutting**, **take a photo**, **change the tool** or **can't tell**, and why. Then it tests, on tools it
 never saw, whether that beats sensors alone, photos alone and a fixed schedule.
 
@@ -40,7 +40,7 @@ opened once. Wear is in micrometers, as rated by an expert. Intervals are 95%, r
 
 ## What was found in the data
 
-- **190 of 1563 published photo and recording pairs (12%) are off by one cut.** Second Look pairs by time.
+- **190 of 1563 published photo and recording pairs (12%) are off by one cut.** ToolSight pairs by time.
 - **The timestamps are not the clock.** They say about 1630 Hz; the cutter's rotation says 1651.6 Hz in 13 of 16 sets.
   Set 15 turned at 2865 rev/min, not the published 2547.
 - Vertical force is stuck or constant in all of sets 5 and 11 and half of set 4. Set 3 has no working force channel.
@@ -56,8 +56,8 @@ docker compose up --build
 Then open http://localhost:8000. It starts on the sample in this repository: every decision of 14 tools with their
 photos and sounds, a PostgreSQL database and the API. CI runs exactly this on every push.
 
-To work on it: `cd engine && uv sync && uv run secondlook --help`, and `cd web && npm ci && npm run dev`.
-To rebuild from the raw data (19 GB): `python -m secondlook.ingest.download matwi`, then `secondlook ingest 1 2 ... 17`.
+To work on it: `cd engine && uv sync && uv run toolsight --help`, and `cd web && npm ci && npm run dev`.
+To rebuild from the raw data (19 GB): `python -m toolsight.ingest.download matwi`, then `toolsight ingest 1 2 ... 17`.
 
 ## How it is kept honest
 

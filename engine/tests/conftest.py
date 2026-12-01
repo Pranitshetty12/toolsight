@@ -4,7 +4,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from secondlook.models import Lab
+from toolsight.models import Lab
 
 TOOLS = (1, 2, 3, 4, 5)
 

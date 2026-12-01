@@ -3,8 +3,8 @@ from __future__ import annotations
 import pandera.errors
 import pytest
 
-from secondlook import contracts, frame
-from secondlook.paths import REPO
+from toolsight import contracts, frame
+from toolsight.paths import REPO
 
 TOOLS = sorted(int(p.stem[3:]) for p in (REPO / "data" / "features").glob("set*.parquet"))
 

@@ -16,10 +16,10 @@ Read this first when resuming. Requirements: [REQUIREMENTS.md](REQUIREMENTS.md).
 
 ## How to work here
 
-- `engine/`: `python -m uv sync`, then `.venv/Scripts/secondlook ...`. `web/`: `npm ci`, `npm run dev`.
+- `engine/`: `python -m uv sync`, then `.venv/Scripts/toolsight ...`. `web/`: `npm ci`, `npm run dev`.
 - This PC has very little free memory. Run gate and evaluation on GitHub Actions:
   `gh workflow run evaluate.yml -f command=gate` (or `evaluate`, `shift`), then download the `results` artifact.
-- After changing any result file: `secondlook report` and `secondlook export index`, or a test fails.
+- After changing any result file: `toolsight report` and `toolsight export index`, or a test fails.
 - Raw zips are in `data/zips` (verified), processed sets in `data/processed/matwi` (neither is in git).
 
 ## Exact next step

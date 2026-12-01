@@ -1,6 +1,6 @@
 # Results
 
-Rebuilt by `secondlook report` from `results/*.json`. Costs are assumptions.
+Rebuilt by `toolsight report` from `results/*.json`. Costs are assumptions.
 
 ## Gate (development tools)
 

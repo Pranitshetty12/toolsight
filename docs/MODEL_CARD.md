@@ -67,4 +67,4 @@ Warning target (85% recall at 70% precision within 10 cuts): **missed**. Develop
 ## Safety
 
 Models are loaded from JSON and safetensors whose hash is their name. A new version must pass frozen checks, and
-`secondlook rollback` goes back one version after checking it.
+`toolsight rollback` goes back one version after checking it.

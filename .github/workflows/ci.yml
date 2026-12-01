@@ -16,12 +16,12 @@ jobs:
         image: postgres:17-alpine
         env:
           POSTGRES_PASSWORD: ci-only
-          POSTGRES_DB: secondlook
+          POSTGRES_DB: toolsight
         ports: ["5432:5432"]
         options: >-
           --health-cmd "pg_isready -U postgres" --health-interval 3s --health-retries 20
     env:
-      SECONDLOOK_TEST_DB: postgresql+psycopg://postgres:ci-only@localhost:5432/secondlook
+      TOOLSIGHT_TEST_DB: postgresql+psycopg://postgres:ci-only@localhost:5432/toolsight
     defaults:
       run:
         working-directory: engine
@@ -70,7 +70,7 @@ jobs:
         run: |
           set -eux
           curl -fsS localhost:8000/api/health | tee /dev/stderr | grep '"database":true'
-          curl -fsS localhost:8000/ | grep -i 'second look'
+          curl -fsS localhost:8000/ | grep -i 'ToolSight'
           curl -fsS "localhost:8000/api/tools/4/explain?cut=40" | grep '"action"'
           body='{"request_id":"ci-check-0001","tool":4,"cut":40,"verdict":"right"}'
           curl -fsS -H 'content-type: application/json' -d "$body" localhost:8000/api/reviews

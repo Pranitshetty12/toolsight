@@ -5,9 +5,9 @@ import json
 import numpy as np
 import pytest
 
-from secondlook import report
-from secondlook.cli import clean
-from secondlook.paths import REPO
+from toolsight import report
+from toolsight.cli import clean
+from toolsight.paths import REPO
 
 FILES = sorted((REPO / "results").glob("*.json")) + sorted((REPO / "web" / "public" / "data").rglob("*.json"))
 

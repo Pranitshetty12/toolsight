@@ -4,7 +4,7 @@ import json
 
 import pytest
 
-from secondlook import api, cli
+from toolsight import api, cli
 
 TOOL = min(int(p.stem.split("_")[1]) for p in api.DATA.glob("tool_*.json"))
 
@@ -52,8 +52,8 @@ def test_predict_without_a_model_exits_2(tmp_path, monkeypatch, capsys):
 
 
 def test_rollback_is_one_command(tmp_path, monkeypatch, capsys, tools_df):
-    from secondlook import registry
-    from secondlook.models import Lab
+    from toolsight import registry
+    from toolsight.models import Lab
 
     fast, tools = {"n_estimators": 5, "n_jobs": 2}, frozenset({1, 2, 3, 4})
     shas = [registry.save(Lab(tools_df, seed=s, sensor_params=fast), tools, tmp_path) for s in (0, 1)]

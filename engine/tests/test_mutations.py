@@ -11,12 +11,12 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from secondlook import leakage, policy
-from secondlook.ingest import pairing
-from secondlook.models import Lab
-from secondlook.sensors import features
 from tests import test_leakage, test_models, test_pairing, test_policy
 from tests.conftest import TOOLS
+from toolsight import leakage, policy
+from toolsight.ingest import pairing
+from toolsight.models import Lab
+from toolsight.sensors import features
 
 ALL = frozenset(TOOLS)
 

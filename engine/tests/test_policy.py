@@ -5,9 +5,9 @@ import pytest
 from hypothesis import given, settings
 from hypothesis import strategies as st
 
-from secondlook import evaluate
-from secondlook import policy as p
 from tests.conftest import TOOLS
+from toolsight import evaluate
+from toolsight import policy as p
 
 ALL = frozenset(TOOLS)
 C = p.Costs()
@@ -126,7 +126,7 @@ def test_more_caution_never_keeps_the_tool_longer(table):
 
 
 def test_no_label_claims_a_tool_is_safe():
-    from secondlook.db.models import ACTIONS
+    from toolsight.db.models import ACTIONS
 
     labels = {p.KEEP, p.PHOTO, p.CHANGE, p.UNSURE}
     assert labels == set(ACTIONS)

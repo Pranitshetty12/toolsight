@@ -5,7 +5,7 @@ from alembic import op
 revision = "0003"
 down_revision = "0002"
 
-ROLE = "secondlook_app"
+ROLE = "toolsight_app"
 
 
 def upgrade() -> None:

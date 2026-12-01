@@ -6,9 +6,9 @@ import pytest
 from fastapi.testclient import TestClient
 from sqlalchemy import create_engine, text
 
-from secondlook import api, uploads
+from toolsight import api, uploads
 
-URL = os.environ.get("SECONDLOOK_TEST_DB")
+URL = os.environ.get("TOOLSIGHT_TEST_DB")
 TOOLS = sorted(int(p.stem.split("_")[1]) for p in api.DATA.glob("tool_*.json"))
 
 
@@ -85,15 +85,15 @@ def test_review_must_say_something(client):
 
 
 @pytest.mark.container
-@pytest.mark.skipif(not URL, reason="SECONDLOOK_TEST_DB is not set")
+@pytest.mark.skipif(not URL, reason="TOOLSIGHT_TEST_DB is not set")
 class TestWithDatabase:
     @pytest.fixture
     def client(self):
         from alembic import command
         from alembic.config import Config
 
-        from secondlook.db import load
         from tests.test_db import bundle
+        from toolsight.db import load
 
         cfg = Config("alembic.ini")
         cfg.set_main_option("sqlalchemy.url", URL or "")
@@ -103,7 +103,7 @@ class TestWithDatabase:
         with owner.begin() as c:
             load.load(c, bundle())
             c.execute(text("drop role if exists sl_test_login"))
-            c.execute(text("create role sl_test_login login password 'x' in role secondlook_app"))
+            c.execute(text("create role sl_test_login login password 'x' in role toolsight_app"))
         app_url = owner.url.set(username="sl_test_login", password="x")
         app_engine = create_engine(app_url)
         yield TestClient(api.create_app(app_engine, uploads.RateLimit(n=1000)))

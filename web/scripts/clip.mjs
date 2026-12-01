@@ -1,5 +1,5 @@
 // Records the signature view frame by frame with a controlled clock, so the clip is smooth however slow
-// this computer is.   node scripts/clip.mjs <folder>   then   secondlook-engine: scripts/clip.py joins them.
+// this computer is.   node scripts/clip.mjs <folder>   then   toolsight-engine: scripts/clip.py joins them.
 import { chromium } from "@playwright/test";
 import { mkdirSync } from "node:fs";
 

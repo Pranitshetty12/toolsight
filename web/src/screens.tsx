@@ -50,7 +50,7 @@ function Queue({ index, costs }: { index: Index; costs: Costs }) {
     [value, costs],
   );
   if (!value) return <Waiting error={error} what="the tools" again={again} />;
-  if (!rows.length) return <p className="note">No tools have been exported yet. Run secondlook export.</p>;
+  if (!rows.length) return <p className="note">No tools have been exported yet. Run toolsight export.</p>;
   return (
     <ul className="queue">
       {rows.map((r) => (

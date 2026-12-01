@@ -3,11 +3,11 @@ from __future__ import annotations
 import numpy as np
 import pytest
 
-from secondlook import calibrate, gate, leakage, truth
-from secondlook.gated import gated
-from secondlook.models import Lab, tool_weights
-from secondlook.stats import ratio_interval, tool_interval
 from tests.conftest import TOOLS, make_tools
+from toolsight import calibrate, gate, leakage, truth
+from toolsight.gated import gated
+from toolsight.models import Lab, tool_weights
+from toolsight.stats import ratio_interval, tool_interval
 
 ALL = frozenset(TOOLS)
 

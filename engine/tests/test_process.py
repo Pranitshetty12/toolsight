@@ -9,7 +9,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from secondlook.ingest import process
+from toolsight.ingest import process
 
 
 def signal_csv(n: int = 3000, frozen: int | None = None, seed: int = 0) -> bytes:

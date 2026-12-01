@@ -20,7 +20,7 @@ flowchart LR
 
 | part | where | note |
 |---|---|---|
-| download | `engine/src/secondlook/ingest/download.py` | resumable, checksummed, stops before filling the disk |
+| download | `engine/src/toolsight/ingest/download.py` | resumable, checksummed, stops before filling the disk |
 | processing | `ingest/process.py` | zip members are read in memory and stored by content hash |
 | pairing | `ingest/pairing.py` | latest recording before the photo, reason stored |
 | sensors | `sensors/` | rate from physics, cutting region, features against the tool's own early cuts |
@@ -58,7 +58,7 @@ Story lookup, one tool with 20 301 predictions, PostgreSQL 17 (`tests/test_db.py
 
 ## Commands
 
-`secondlook ingest | reencode | pack | audit | gate | evaluate | shift | nonastreda | export | train | predict |
+`toolsight ingest | reencode | pack | audit | gate | evaluate | shift | nonastreda | export | train | predict |
 explain | replay | monitor | rollback | seed | serve`. JSON on stdout. Exit code 0 fine, 1 a check failed,
 2 bad input.
 
@@ -68,5 +68,5 @@ Regenerate every table from the packed features with one command per table, as C
 gh workflow run evaluate.yml -f command=gate       # or evaluate, shift
 ```
 
-or locally, `secondlook gate && secondlook evaluate && secondlook shift` (on Actions the three take about seven minutes in shards;
-a full local run was not timed). `secondlook track` logs the results to a local MLflow store.
+or locally, `toolsight gate && toolsight evaluate && toolsight shift` (on Actions the three take about seven minutes in shards;
+a full local run was not timed). `toolsight track` logs the results to a local MLflow store.

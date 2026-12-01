@@ -3,8 +3,8 @@ from __future__ import annotations
 import numpy as np
 import pytest
 
-from secondlook.sensors import features as f
-from secondlook.sensors import rate
+from toolsight.sensors import features as f
+from toolsight.sensors import rate
 
 FS = 51200 / 31
 
