@@ -123,3 +123,12 @@ def test_more_caution_never_keeps_the_tool_longer(table):
     at = [p.replay(table, None, C, look="never", caution=k).change_at for k in p.CAUTIONS]
     at = [table.n_cuts if a is None else a for a in at]
     assert at == sorted(at, reverse=True)
+
+
+def test_no_label_claims_a_tool_is_safe():
+    from secondlook.db.models import ACTIONS
+
+    labels = {p.KEEP, p.PHOTO, p.CHANGE, p.UNSURE}
+    assert labels == set(ACTIONS)
+    for word in ("SAFE", "HEALTHY", "FINE", "GOOD", "OK"):
+        assert not any(word in label.split() for label in labels)
