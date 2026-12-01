@@ -1,0 +1,450 @@
+{
+ "2": {
+  "cuts": 114,
+  "ok": true,
+  "watches": [
+   {
+    "watch": "sound drift",
+    "value": 0.0,
+    "limit": 0.2,
+    "ok": true,
+    "text": "share of cuts that sound unlike every training tool"
+   },
+   {
+    "watch": "photos rejected",
+    "value": 0.01,
+    "limit": 0.1,
+    "ok": true,
+    "text": "share of photos that were unusable"
+   },
+   {
+    "watch": "broken channels",
+    "value": 0.079,
+    "limit": 0.1,
+    "ok": true,
+    "text": "share of cuts with a broken channel, mostly fz"
+   }
+  ],
+  "latency": {
+   "calls": 0,
+   "p50_ms": null,
+   "p95_ms": null
+  }
+ },
+ "3": {
+  "cuts": 105,
+  "ok": false,
+  "watches": [
+   {
+    "watch": "sound drift",
+    "value": 0.019,
+    "limit": 0.2,
+    "ok": true,
+    "text": "share of cuts that sound unlike every training tool"
+   },
+   {
+    "watch": "photos rejected",
+    "value": 0.01,
+    "limit": 0.1,
+    "ok": true,
+    "text": "share of photos that were unusable"
+   },
+   {
+    "watch": "broken channels",
+    "value": 0.99,
+    "limit": 0.1,
+    "ok": false,
+    "text": "share of cuts with a broken channel, mostly fx"
+   }
+  ],
+  "latency": {
+   "calls": 0,
+   "p50_ms": null,
+   "p95_ms": null
+  }
+ },
+ "4": {
+  "cuts": 105,
+  "ok": false,
+  "watches": [
+   {
+    "watch": "sound drift",
+    "value": 0.019,
+    "limit": 0.2,
+    "ok": true,
+    "text": "share of cuts that sound unlike every training tool"
+   },
+   {
+    "watch": "photos rejected",
+    "value": 0.02,
+    "limit": 0.1,
+    "ok": true,
+    "text": "share of photos that were unusable"
+   },
+   {
+    "watch": "broken channels",
+    "value": 0.505,
+    "limit": 0.1,
+    "ok": false,
+    "text": "share of cuts with a broken channel, mostly fz"
+   }
+  ],
+  "latency": {
+   "calls": 0,
+   "p50_ms": null,
+   "p95_ms": null
+  }
+ },
+ "5": {
+  "cuts": 68,
+  "ok": false,
+  "watches": [
+   {
+    "watch": "sound drift",
+    "value": 0.0,
+    "limit": 0.2,
+    "ok": true,
+    "text": "share of cuts that sound unlike every training tool"
+   },
+   {
+    "watch": "photos rejected",
+    "value": 0.0,
+    "limit": 0.1,
+    "ok": true,
+    "text": "share of photos that were unusable"
+   },
+   {
+    "watch": "broken channels",
+    "value": 1.0,
+    "limit": 0.1,
+    "ok": false,
+    "text": "share of cuts with a broken channel, mostly fz"
+   }
+  ],
+  "latency": {
+   "calls": 0,
+   "p50_ms": null,
+   "p95_ms": null
+  }
+ },
+ "8": {
+  "cuts": 101,
+  "ok": false,
+  "watches": [
+   {
+    "watch": "sound drift",
+    "value": 0.01,
+    "limit": 0.2,
+    "ok": true,
+    "text": "share of cuts that sound unlike every training tool"
+   },
+   {
+    "watch": "photos rejected",
+    "value": 0.0,
+    "limit": 0.1,
+    "ok": true,
+    "text": "share of photos that were unusable"
+   },
+   {
+    "watch": "broken channels",
+    "value": 0.208,
+    "limit": 0.1,
+    "ok": false,
+    "text": "share of cuts with a broken channel, mostly fz"
+   }
+  ],
+  "latency": {
+   "calls": 0,
+   "p50_ms": null,
+   "p95_ms": null
+  }
+ },
+ "11": {
+  "cuts": 102,
+  "ok": false,
+  "watches": [
+   {
+    "watch": "sound drift",
+    "value": 0.02,
+    "limit": 0.2,
+    "ok": true,
+    "text": "share of cuts that sound unlike every training tool"
+   },
+   {
+    "watch": "photos rejected",
+    "value": 0.0,
+    "limit": 0.1,
+    "ok": true,
+    "text": "share of photos that were unusable"
+   },
+   {
+    "watch": "broken channels",
+    "value": 1.0,
+    "limit": 0.1,
+    "ok": false,
+    "text": "share of cuts with a broken channel, mostly fz"
+   }
+  ],
+  "latency": {
+   "calls": 0,
+   "p50_ms": null,
+   "p95_ms": null
+  }
+ },
+ "12": {
+  "cuts": 53,
+  "ok": true,
+  "watches": [
+   {
+    "watch": "sound drift",
+    "value": 0.057,
+    "limit": 0.2,
+    "ok": true,
+    "text": "share of cuts that sound unlike every training tool"
+   },
+   {
+    "watch": "photos rejected",
+    "value": 0.0,
+    "limit": 0.1,
+    "ok": true,
+    "text": "share of photos that were unusable"
+   },
+   {
+    "watch": "broken channels",
+    "value": 0.057,
+    "limit": 0.1,
+    "ok": true,
+    "text": "share of cuts with a broken channel, mostly acc"
+   }
+  ],
+  "latency": {
+   "calls": 0,
+   "p50_ms": null,
+   "p95_ms": null
+  }
+ },
+ "13": {
+  "cuts": 51,
+  "ok": true,
+  "watches": [
+   {
+    "watch": "sound drift",
+    "value": 0.02,
+    "limit": 0.2,
+    "ok": true,
+    "text": "share of cuts that sound unlike every training tool"
+   },
+   {
+    "watch": "photos rejected",
+    "value": 0.0,
+    "limit": 0.1,
+    "ok": true,
+    "text": "share of photos that were unusable"
+   },
+   {
+    "watch": "broken channels",
+    "value": 0.039,
+    "limit": 0.1,
+    "ok": true,
+    "text": "share of cuts with a broken channel, mostly acc"
+   }
+  ],
+  "latency": {
+   "calls": 0,
+   "p50_ms": null,
+   "p95_ms": null
+  }
+ },
+ "16": {
+  "cuts": 101,
+  "ok": true,
+  "watches": [
+   {
+    "watch": "sound drift",
+    "value": 0.01,
+    "limit": 0.2,
+    "ok": true,
+    "text": "share of cuts that sound unlike every training tool"
+   },
+   {
+    "watch": "photos rejected",
+    "value": 0.0,
+    "limit": 0.1,
+    "ok": true,
+    "text": "share of photos that were unusable"
+   },
+   {
+    "watch": "broken channels",
+    "value": 0.02,
+    "limit": 0.1,
+    "ok": true,
+    "text": "share of cuts with a broken channel, mostly acc"
+   }
+  ],
+  "latency": {
+   "calls": 0,
+   "p50_ms": null,
+   "p95_ms": null
+  }
+ },
+ "7": {
+  "cuts": 102,
+  "ok": true,
+  "watches": [
+   {
+    "watch": "sound drift",
+    "value": 0.01,
+    "limit": 0.2,
+    "ok": true,
+    "text": "share of cuts that sound unlike every training tool"
+   },
+   {
+    "watch": "photos rejected",
+    "value": 0.0,
+    "limit": 0.1,
+    "ok": true,
+    "text": "share of photos that were unusable"
+   },
+   {
+    "watch": "broken channels",
+    "value": 0.01,
+    "limit": 0.1,
+    "ok": true,
+    "text": "share of cuts with a broken channel, mostly acc"
+   }
+  ],
+  "latency": {
+   "calls": 0,
+   "p50_ms": null,
+   "p95_ms": null
+  }
+ },
+ "9": {
+  "cuts": 102,
+  "ok": true,
+  "watches": [
+   {
+    "watch": "sound drift",
+    "value": 0.059,
+    "limit": 0.2,
+    "ok": true,
+    "text": "share of cuts that sound unlike every training tool"
+   },
+   {
+    "watch": "photos rejected",
+    "value": 0.0,
+    "limit": 0.1,
+    "ok": true,
+    "text": "share of photos that were unusable"
+   },
+   {
+    "watch": "broken channels",
+    "value": 0.01,
+    "limit": 0.1,
+    "ok": true,
+    "text": "share of cuts with a broken channel, mostly acc"
+   }
+  ],
+  "latency": {
+   "calls": 0,
+   "p50_ms": null,
+   "p95_ms": null
+  }
+ },
+ "10": {
+  "cuts": 102,
+  "ok": false,
+  "watches": [
+   {
+    "watch": "sound drift",
+    "value": 0.363,
+    "limit": 0.2,
+    "ok": false,
+    "text": "share of cuts that sound unlike every training tool"
+   },
+   {
+    "watch": "photos rejected",
+    "value": 0.0,
+    "limit": 0.1,
+    "ok": true,
+    "text": "share of photos that were unusable"
+   },
+   {
+    "watch": "broken channels",
+    "value": 0.284,
+    "limit": 0.1,
+    "ok": false,
+    "text": "share of cuts with a broken channel, mostly fz"
+   }
+  ],
+  "latency": {
+   "calls": 0,
+   "p50_ms": null,
+   "p95_ms": null
+  }
+ },
+ "14": {
+  "cuts": 158,
+  "ok": false,
+  "watches": [
+   {
+    "watch": "sound drift",
+    "value": 0.696,
+    "limit": 0.2,
+    "ok": false,
+    "text": "share of cuts that sound unlike every training tool"
+   },
+   {
+    "watch": "photos rejected",
+    "value": 0.026,
+    "limit": 0.1,
+    "ok": true,
+    "text": "share of photos that were unusable"
+   },
+   {
+    "watch": "broken channels",
+    "value": 0.013,
+    "limit": 0.1,
+    "ok": true,
+    "text": "share of cuts with a broken channel, mostly acc"
+   }
+  ],
+  "latency": {
+   "calls": 0,
+   "p50_ms": null,
+   "p95_ms": null
+  }
+ },
+ "15": {
+  "cuts": 51,
+  "ok": true,
+  "watches": [
+   {
+    "watch": "sound drift",
+    "value": 0.02,
+    "limit": 0.2,
+    "ok": true,
+    "text": "share of cuts that sound unlike every training tool"
+   },
+   {
+    "watch": "photos rejected",
+    "value": 0.02,
+    "limit": 0.1,
+    "ok": true,
+    "text": "share of photos that were unusable"
+   },
+   {
+    "watch": "broken channels",
+    "value": 0.0,
+    "limit": 0.1,
+    "ok": true,
+    "text": "share of cuts with a broken channel"
+   }
+  ],
+  "latency": {
+   "calls": 0,
+   "p50_ms": null,
+   "p95_ms": null
+  }
+ }
+}
