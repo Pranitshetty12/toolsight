@@ -43,6 +43,15 @@ def cmd_ingest(a: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_audit(a: argparse.Namespace) -> int:
+    from secondlook import audit
+
+    res = audit.sensors(a.tools or list(range(1, 18)))
+    save("sensor_audit.json", res)
+    say({t: r["speed_agrees"] for t, r in res["sets"].items()})
+    return 0
+
+
 def cmd_pack(a: argparse.Namespace) -> int:
     from secondlook import frame
 
@@ -105,6 +114,9 @@ def parser() -> argparse.ArgumentParser:
     s = sub.add_parser("ingest", help="process downloaded sets and audit the pairing")
     s.add_argument("tools", type=int, nargs="*")
     s.set_defaults(run=cmd_ingest)
+    s = sub.add_parser("audit", help="sampling rate and broken channels, set by set")
+    s.add_argument("tools", type=int, nargs="*")
+    s.set_defaults(run=cmd_audit)
     s = sub.add_parser("pack", help="shrink built features into data/features")
     s.add_argument("tools", type=int, nargs="+")
     s.set_defaults(run=cmd_pack)
