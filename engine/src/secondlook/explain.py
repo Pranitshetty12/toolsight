@@ -74,7 +74,8 @@ def explain(s: dict[str, Any], cut: int, photo_cut: int, costs: policy.Costs) ->
     return {
         "tool": s["tool"], "cut": cut, "photo_cut": photo_cut, "action": action,
         "reason": str(t.reason[i]), "prices": {k: round(v, 2) for k, v in prices.items()},
-        "now": f"Worn to about {int(t.pred[i])} µm, somewhere between {int(t.low[i])} and {int(t.high[i])} µm.",
+        "now": f"Worn to about {int(t.pred[i])} µm, "
+        f"somewhere between {int(t.low[i])} and {int(t.high[i])} µm.",
         "next": nxt, "look": look, "why": why,
         "likely_past_limit": float(t.p_now[i]), "limit_um": limit,
         "evidence": {"heard_um": s["sensor"][cut], "saw_um": saw, "pushed_by": [list(p) for p in push[:3]]},

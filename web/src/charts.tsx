@@ -239,12 +239,13 @@ export function Trace({ s, cut }: { s: Story; cut: number }) {
   const [failed, setFailed] = useState("");
   const [box, w] = useWidth<HTMLDivElement>();
   useEffect(() => {
+    if (!s.trace) return;
     let live = true;
     loadTrace(s.tool).then((d) => live && setData(d)).catch((e: Error) => live && setFailed(e.message));
     return () => {
       live = false;
     };
-  }, [s.tool]);
+  }, [s]);
   const [theme, setTheme] = useState(0);
   useEffect(() => {
     const mo = new MutationObserver(() => setTheme((v) => v + 1));
@@ -259,7 +260,7 @@ export function Trace({ s, cut }: { s: Story; cut: number }) {
   }, []);
   useEffect(() => {
     const el = ref.current;
-    if (!el || !data || !w) return;
+    if (!el || !data || !w || !s.trace) return;
     const dpr = Math.min(2, devicePixelRatio || 1);
     const H = 96;
     if (el.width !== w * dpr) {
@@ -293,6 +294,7 @@ export function Trace({ s, cut }: { s: Story; cut: number }) {
       }
     }
   }, [data, cut, w, s, theme]);
+  if (!s.trace) return <p className="traces small">The sound of this tool is not in the sample.</p>;
   const empty = data !== null && data[cut * s.trace.channels.length * s.trace.buckets * 2] === -128;
   return (
     <div className="traces" ref={box}>

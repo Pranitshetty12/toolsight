@@ -5,10 +5,10 @@
 import type { Costs, Story } from "./data";
 
 export type Action = "KEEP CUTTING" | "TAKE A PHOTO" | "CHANGE TOOL" | "CAN'T TELL";
-export const KEEP: Action = "KEEP CUTTING";
-export const PHOTO: Action = "TAKE A PHOTO";
-export const CHANGE: Action = "CHANGE TOOL";
-export const UNSURE: Action = "CAN'T TELL";
+export const KEEP = "KEEP CUTTING";
+export const PHOTO = "TAKE A PHOTO";
+export const CHANGE = "CHANGE TOOL";
+export const UNSURE = "CAN'T TELL";
 const UNSURE_GAP = 10;
 
 const offsets = new WeakMap<Story, { start: number[]; seen: number[] }>();

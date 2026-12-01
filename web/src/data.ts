@@ -65,7 +65,7 @@ export interface Story {
   inflate: number;
   states: States;
   replays: Replay[];
-  trace: { buckets: number; channels: string[]; scale: number[]; region: [number, number][] };
+  trace?: { buckets: number; channels: string[]; scale: number[]; region: [number, number][] };
   photosShipped: boolean;
   heat?: { cut: number; grid: number[]; cols: number; rows: number }[];
 }
@@ -105,7 +105,22 @@ export function load<T>(path: string): Promise<T> {
 }
 
 export const pad = (n: number, w = 2) => String(n).padStart(w, "0");
-export const loadStory = (tool: number) => load<Story>(`tool_${pad(tool)}.json`);
+
+/** Numbers always; photos and traces only for the tools whose media ship. */
+export async function loadStory(tool: number): Promise<Story> {
+  const key = `story ${tool}`;
+  let hit = cache.get(key) as Promise<Story> | undefined;
+  if (!hit) {
+    hit = Promise.all([load<Story>(`tool_${pad(tool)}.json`), loadIndex()]).then(async ([s, index]) => {
+      const ships = index.tools.find((t) => t.tool === tool)?.photosShipped;
+      const media = ships ? await load<Partial<Story>>(`media_${pad(tool)}.json`) : { photosShipped: false };
+      return { ...s, ...media } as Story;
+    });
+    hit.catch(() => cache.delete(key));
+    cache.set(key, hit);
+  }
+  return hit;
+}
 export const loadIndex = () => load<Index>("index.json");
 export const loadResult = <T,>(name: string) => load<T>(`results/${name}.json`);
 
