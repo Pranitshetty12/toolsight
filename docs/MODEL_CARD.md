@@ -10,7 +10,7 @@ tool is safe. It has not been used in a factory.
 
 | part | model | input |
 |---|---|---|
-| sensors | XGBoost, 220 small trees, each tool weighted equally | 286 features of force, vibration and sound, each as a change from the tool's own first three usable cuts |
+| sensors | XGBoost, 220 small trees, each tool weighted equally | 284 features of force, vibration and sound, each as a change from the tool's own first three usable cuts |
 | photo | ridge regression | frozen ResNet-18 stage 3 over the edge, background removed, plus OpenCV measurements in pixels |
 | together (kept) | plain average; an older photo is moved on by how far the sensor estimate moved | the two estimates |
 | ranges | quantiles of out-of-fold errors, by kind of photo | eight training tools in each fold |
@@ -48,14 +48,14 @@ Cost per tool (assumed costs: photo 1, worn cut 4, useful cut thrown away 0.5):
 | always look | 57.8 | 101.6 |
 | fixed cut number | 44.4 | 39.6 |
 
-Warning target (85% recall at 70% precision within 10 cuts): **missed**. Development recall 0.84, precision about
-0.22. On the final tools one tool crossed and the alarm caught almost none of its last ten cuts.
+Warning target (85% recall at 70% precision within 10 cuts): **missed**. Development recall 0.84, precision
+0.24 (0.14 to 0.37). On the final tools one tool crossed and the alarm caught almost none of its last ten cuts.
 
 ## Known failures
 
 - **Ranges do not transfer.** 93% coverage in development fell to 63% on the locked tools. Nine tools are too few
   to say how wrong a tenth can be. Treat every range as too narrow on a new tool.
-- **Worn tools are underestimated**, by 73 µm in development and 123 µm on the final tools.
+- **Worn tools are underestimated**, by 74 µm in development and 123 µm on the final tools.
 - **Forecasts of remaining cuts** cover the truth only by being about 41 cuts wide. Not useful for planning.
 - **Looking did not pay** at any swept cost against a tuned sensor alarm.
 - **Patch maps failed** their sanity test after the background was removed, and are hidden.
