@@ -1,6 +1,6 @@
 # Progress
 
-Read this first when resuming. Requirements: [REQUIREMENTS.md](REQUIREMENTS.md).
+Read this first when resuming.
 
 | milestone | state |
 |---|---|
