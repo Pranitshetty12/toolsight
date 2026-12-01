@@ -198,9 +198,7 @@ def train_level(lab: Lab, train: Tools, horizon: int, limit: float) -> float:
 
 
 def warning_rows(lab: Lab, train: Tools, tool: int, horizon: int, limit: float, look: bool) -> dict[str, Any]:
-    cross = truth.crossings(
-        lab.by[tool][["tool", "cut", "wear_true"]].rename(columns={"wear_true": "wear"}), limit
-    )[tool]
+    cross = true_crossing(lab, tool, limit)
     _, pred, st = warn_states(lab, train, tool, look)
     p = calibrate.bands(lab, train).p_within(pred, st, limit, horizon)
     level = train_level(lab, train, horizon, limit)
@@ -331,48 +329,75 @@ def sweep_table(rows: list[dict[str, Any]]) -> dict[str, Any]:
 
 
 # ---- the whole run ---------------------------------------------------------------------------------
-def run(
-    df: pd.DataFrame, tools: tuple[int, ...], seeds: tuple[int, ...], *, train: tuple[int, ...] | None = None,
-    final: tuple[int, ...] = (), sweep: bool = True, **kw: Any,
-) -> tuple[dict[str, Any], dict[int, policy.Table], pd.DataFrame]:  # fmt: skip
+def true_crossing(lab: Lab, tool: int, limit: float = LIMIT) -> int | None:
+    f = lab.by[tool][["tool", "cut", "wear_true"]].rename(columns={"wear_true": "wear"})
+    return truth.crossings(f, limit)[tool]
+
+
+WARNINGS = ((10, 200.0), (5, 200.0), (20, 200.0), (10, 150.0), (10, 300.0))
+
+
+def shard(
+    df: pd.DataFrame, tools: tuple[int, ...], seed: int, *, train: tuple[int, ...] | None = None,
+    final: tuple[int, ...] = (), **kw: Any,
+) -> dict[str, Any]:  # fmt: skip
+    """Everything one seed has to say, as plain JSON."""
     wear: list[dict[str, Any]] = []
-    warn: dict[tuple[bool, int, float], list[dict[str, Any]]] = {}
-    outs: list[policy.Outcome] = []
+    warn: list[dict[str, Any]] = []
+    outs: list[dict[str, Any]] = []
     sw: list[dict[str, Any]] = []
-    tables: dict[int, policy.Table] = {}
-    for seed in seeds:
-        lab = Lab(df, seed=seed, final=final, **kw)
-        for t in tools:
-            s = frozenset(train) if train else frozenset(tools) - {t}
-            wear += wear_rows(lab, s, t, seed)
-            for look in (True, False):
-                for h, lim in {(10, 200.0), (5, 200.0), (20, 200.0), (10, 150.0), (10, 300.0)}:
-                    warn.setdefault((look, h, lim), []).append(warning_rows(lab, s, t, h, lim, look))
-            table = policy.build_table(lab, s, t)
-            if seed == seeds[0]:
-                tables[t] = table
-            cross = truth.crossings(
-                lab.by[t][["tool", "cut", "wear_true"]].rename(columns={"wear_true": "wear"})
-            )[t]
-            outs += outcomes(lab, s, table, cross, policy.Costs(), seed)
-            if sweep and seed == seeds[0]:
-                for knob, values in SWEEP.items():
-                    for v in values:
-                        costs = policy.Costs(**{knob: v})
-                        for o in outcomes(lab, s, table, cross, costs, seed):
-                            sw.append({"knob": knob, "value": v, "policy": o.policy, "cost": o.cost})
-            print(f"seed {seed} tool {t} done", flush=True)
-    rows = pd.DataFrame(wear)
-    res = {
-        "tools": list(tools), "seeds": list(seeds),
+    lab = Lab(df, seed=seed, final=final, **kw)
+    for t in tools:
+        s: Tools = frozenset(train) if train else frozenset(tools) - {t}
+        wear += wear_rows(lab, s, t, seed)
+        for look in (True, False):
+            for h, lim in WARNINGS:
+                row = warning_rows(lab, s, t, h, lim, look)
+                warn.append({"look": look, "horizon": h, "limit": lim, "seed": seed} | row)
+        table = policy.build_table(lab, s, t)
+        cross = true_crossing(lab, t)
+        outs += [o.__dict__ for o in outcomes(lab, s, table, cross, policy.Costs(), seed)]
+        if seed == 0:
+            for knob, values in SWEEP.items():
+                for v in values:
+                    for o in outcomes(lab, s, table, cross, policy.Costs(**{knob: v}), seed):
+                        sw.append({"knob": knob, "value": v, "policy": o.policy, "cost": o.cost})
+        print(f"seed {seed} tool {t} done", flush=True)
+    res: dict[str, Any] = {"seed": seed, "tools": list(tools), "wear": wear, "warn": warn, "outs": outs}
+    return res | {"sweep": sw}
+
+
+def merge(shards: list[dict[str, Any]]) -> dict[str, Any]:
+    shards = sorted(shards, key=lambda s: s["seed"])
+    rows = pd.DataFrame([r for s in shards for r in s["wear"]])
+    warn: dict[str, list[dict[str, Any]]] = {}
+    for s in shards:
+        for w in s["warn"]:
+            look = "photo every cut" if w["look"] else "no photos"
+            warn.setdefault(f"{look}, limit {int(w['limit'])}, horizon {w['horizon']}", []).append(w)
+    fields = policy.Outcome.__dataclass_fields__
+    outs = [policy.Outcome(**{k: o[k] for k in fields if k in o}) for s in shards for o in s["outs"]]
+    sw = [r for s in shards for r in s["sweep"]]
+    main = "photo every cut, limit 200, horizon 10"
+    return {
+        "tools": shards[0]["tools"], "seeds": [s["seed"] for s in shards],
         "wear": wear_tables(rows), "coverage": coverage_tables(rows),
-        "warning": {
-            f"{'photo every cut' if k[0] else 'no photos'}, limit {int(k[2])}, horizon {k[1]}": warning_table(
-                v
-            )
-            for k, v in sorted(warn.items(), key=lambda kv: (not kv[0][0], kv[0][2] != 200, kv[0][1]))
-        },
-        "warning_tools": {str(k): v for k, v in warn.items() if k[1] == 10 and k[2] == 200.0},
+        "warning": {k: warning_table(v) for k, v in warn.items()},
+        "warning_per_tool": [w for w in warn[main] if w["seed"] == shards[0]["seed"]],
         "policy": policy_table(outs), "sweep": sweep_table(sw) if sw else {},
+        "errors": mistakes(rows),
     }  # fmt: skip
-    return res, tables, rows
+
+
+def mistakes(rows: pd.DataFrame) -> dict[str, Any]:
+    """The worst photo-backed estimates of the first seed, worn tools first."""
+    d = rows[rows["seed"] == rows["seed"].min()].copy()
+    d["error"] = d["late fusion"] - d["wear"]
+    worn = d[d["wear"] >= LIMIT].sort_values("error")
+    cols = ["tool", "cut", "wear", "late fusion", "low", "high", "type"]
+    return {
+        "underestimated worn": int((worn["error"] < -40).sum()),
+        "worn photos": len(worn),
+        "called worn but not": int(((d["late fusion"] >= LIMIT) & (d["wear"] < LIMIT)).sum()),
+        "worst": worn.head(12)[cols].round(1).to_dict(orient="records"),
+    }
