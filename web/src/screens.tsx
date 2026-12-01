@@ -23,10 +23,11 @@ function paused(s: Story, costs: Costs, at?: number) {
   return { s, cut, photoCut, action, text: sentence(s, cut, photoCut, action), p: prices(s, i, costs, s.caution), taken };
 }
 
-/** The stop this page opens on: the policy's look with the oldest photo behind it, over all tools. */
+/** The stop this page opens on: the policy's look with the oldest photo behind it, over development tools. */
 function opening(stories: Story[], costs: Costs) {
   let best: { s: Story; cut: number; age: number } | null = null;
   for (const s of stories) {
+    if (s.role !== "development") continue;
     let last = -1;
     for (const [c, a] of replay(s, costs).log) {
       if (a !== PHOTO || s.photoState[c] !== "ok") continue;

@@ -19,7 +19,7 @@ export function useWidth<T extends HTMLElement>(): [(el: T | null) => void, numb
 }
 
 /** A number that travels to its new value, and is simply there with reduced motion. */
-export function useTravel(to: number, ms = 420): number {
+export function useTravel(to: number, ms = 700): number {
   const [v, setV] = useState(to);
   const from = useRef(to);
   useEffect(() => {
@@ -31,7 +31,7 @@ export function useTravel(to: number, ms = 420): number {
     }
     const run = animate(from.current, to, {
       duration: ms / 1000,
-      ease: [0.22, 0.8, 0.2, 1],
+      ease: [0.4, 0, 0.2, 1],
       onUpdate: (x: number) => {
         from.current = x;
         setV(x);

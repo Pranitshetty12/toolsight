@@ -9,7 +9,7 @@ export const scaleMax = (s: Story) => Math.min(600, MAX_WEAR(s));
 
 /** A six-sided iris. `open` runs from 0 (shut) to 1. */
 function iris(open: number): string {
-  const r = open * 125;
+  const r = open * 95; // 92 is enough to clear the corners
   const turn = (1 - open) * 1.1;
   return `polygon(${Array.from({ length: 6 }, (_, k) => {
     const a = (k / 6) * Math.PI * 2 + turn;
@@ -27,8 +27,8 @@ export function Photo({ s, photoCut, cut, shutter }: { s: Story; photoCut: numbe
     if (still()) return;
     el.style.clipPath = iris(0);
     const run = animate(0, 1, {
-      duration: 0.65,
-      ease: [0.3, 0.7, 0.2, 1],
+      duration: 0.95,
+      ease: [0.5, 0.05, 0.3, 1],
       onUpdate: (v: number) => {
         el.style.clipPath = v >= 1 ? "none" : iris(v);
       },

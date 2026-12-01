@@ -113,7 +113,8 @@ details { min-width: 0; }
   .bench .top { grid-template-columns: minmax(0, 1fr); }
   .bench .side { border-left: 0; border-top: 1px solid var(--hair); padding: 14px; }
 }
-.photo { position: relative; aspect-ratio: 3 / 2; background: var(--photo-void); overflow: hidden; }
+.photo { position: relative; background: var(--photo-void); overflow: hidden; }
+.photo::before { content: ""; display: block; padding-top: 66.667%; }
 .photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
 .photo .tag { position: absolute; left: 0; bottom: 0; background: var(--plate); padding: 4px 12px; font-size: 0.875rem; }
 .photo .void { position: absolute; inset: 0; display: grid; place-content: center; gap: 4px; color: #d8d4cb; padding: 20px; text-align: center; }
