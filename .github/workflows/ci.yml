@@ -34,3 +34,47 @@ jobs:
       - run: uv run ruff check . && uv run ruff format --check .
       - run: uv run mypy
       - run: uv run pytest
+  web:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: web
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - run: npm ci --no-audit --no-fund
+      - run: npm run colors
+      - run: npm test
+      - run: npm run build
+      - run: npx playwright install --with-deps chromium
+      - run: npm run e2e
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: playwright
+          path: web/test-results
+          retention-days: 3
+  container:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - name: one command starts everything on the sample
+        run: docker compose up --build --detach --wait --wait-timeout 600
+      - name: it answers, stores a review once, and refuses the same one again
+        run: |
+          set -eux
+          curl -fsS localhost:8000/api/health | tee /dev/stderr | grep '"database":true'
+          curl -fsS localhost:8000/ | grep -i 'second look'
+          curl -fsS "localhost:8000/api/tools/4/explain?cut=40" | grep '"action"'
+          body='{"request_id":"ci-check-0001","tool":4,"cut":40,"verdict":"right"}'
+          curl -fsS -H 'content-type: application/json' -d "$body" localhost:8000/api/reviews
+          test "$(curl -s -o /dev/null -w '%{http_code}' -H 'content-type: application/json' -d "$body" localhost:8000/api/reviews)" = 409
+          docker compose run --rm seed | tee /dev/stderr | grep '"cut": 0'
+      - if: always()
+        run: docker compose logs --tail 60
