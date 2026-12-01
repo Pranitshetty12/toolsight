@@ -59,8 +59,8 @@ Warning target (85% recall at 70% precision within 10 cuts): **missed**. Develop
 - **Forecasts of remaining cuts** cover the truth only by being about 41 cuts wide. Not useful for planning.
 - **Looking did not pay** at any swept cost against a tuned sensor alarm.
 - **Patch maps failed** their sanity test after the background was removed, and are hidden.
-- **Unfamiliar material**: photo alone degrades most. CAN'T TELL is said for 14 to 22% of states, which is not often
-  enough.
+- **Unfamiliar material**: trained on steel and tested on stainless, 41.7 µm (26.6 to 57.2); the other way, 58.8 µm (38.2 to
+  83.6). CAN'T TELL is said for 22% and 14% of states.
 - **Out-of-scope sets**: Set 1 (a different insert) triggers CAN'T TELL on 99% of states, Set 17 on 3%.
 
 ## Safety
