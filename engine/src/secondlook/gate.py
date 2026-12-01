@@ -120,7 +120,8 @@ def summary(rows: list[dict[str, Any]]) -> dict[str, Any]:
     for a, b in (
         ("late fusion", single), ("late fusion", "cut number"), ("late fusion", "average"),
         ("average", single), ("photo", "cut number"), ("sensors", "cut number"), ("photo", "opencv"),
-        ("late fusion + cut", "late fusion"), ("gated network", "late fusion"), ("control: other tool", "late fusion"),
+        ("late fusion + cut", "late fusion"), ("gated network", "late fusion"),
+        ("control: other tool", "late fusion"),
         ("control: other stage", "late fusion"), ("late fusion, no photo", "late fusion"),
         ("control: silent sensors", "late fusion"),
     ):  # fmt: skip
@@ -136,18 +137,20 @@ def summary(rows: list[dict[str, Any]]) -> dict[str, Any]:
     return res
 
 
-def run(df: pd.DataFrame, tools: tuple[int, ...], seeds: tuple[int, ...] = SEEDS) -> dict[str, Any]:
-    rows: list[dict[str, Any]] = []
-    shuffled: list[dict[str, Any]] = []
-    for s in seeds:
-        rows += run_seed(df, tools, s)
-        print(f"seed {s} done", flush=True)
-    for s in seeds[:2]:
-        shuffled += run_seed(df, tools, s, shuffle=True)
-    res = summary(rows)
-    sh = pd.DataFrame(shuffled).groupby("tool").mean(numeric_only=True)
+def shard(df: pd.DataFrame, tools: tuple[int, ...], seed: int) -> dict[str, Any]:
+    """One seed's rows, plus the shuffled-label control for the first two seeds."""
+    res: dict[str, Any] = {"seed": seed, "rows": run_seed(df, tools, seed)}
+    res["shuffled"] = run_seed(df, tools, seed, shuffle=True) if seed < 2 else []
+    res["planted_leak"] = planted_leak(df, tools) if seed == 0 else ""
+    return res
+
+
+def merge(shards: list[dict[str, Any]]) -> dict[str, Any]:
+    shards = sorted(shards, key=lambda s: s["seed"])
+    res = summary([r for s in shards for r in s["rows"]])
+    sh = pd.DataFrame([r for s in shards for r in s["shuffled"]]).groupby("tool").mean(numeric_only=True)
     res["shuffled"] = {k: round(float(sh[k].mean()), 1) for k in ("mean", "sensors", "photo", "late fusion")}
-    res["planted_leak"] = planted_leak(df, tools)
+    res["planted_leak"] = "".join(s["planted_leak"] for s in shards)
     p = res["paired"]
     res["checks"] = {
         "photo of another tool hurts": p["control: other tool - late fusion"]["low"] > 0,

@@ -50,15 +50,55 @@ def cmd_pack(a: argparse.Namespace) -> int:
     return 0
 
 
+SHARDS = REPO / "runs" / "shards"
+
+
+def save(name: str, obj: Any, folder: Path | None = None) -> None:
+    folder = folder or RESULTS
+    folder.mkdir(parents=True, exist_ok=True)
+    text = json.dumps(obj, indent=1, default=lambda v: v.item() if hasattr(v, "item") else str(v))
+    (folder / name).write_text(text + "
+", encoding="utf-8", newline="
+")
+
+
+def shards(kind: str) -> list[dict[str, Any]]:
+    files = sorted(SHARDS.rglob(f"{kind}_*.json"))
+    if not files:
+        raise FileNotFoundError(f"no {kind} shards in {SHARDS}")
+    return [json.loads(f.read_text(encoding="utf-8")) for f in files]
+
+
 def cmd_gate(a: argparse.Namespace) -> int:
     from secondlook import frame, gate
 
     dev = split().development
-    res = gate.run(frame.load(dev), dev, tuple(range(a.seeds)))
-    RESULTS.mkdir(exist_ok=True)
-    (RESULTS / "gate.json").write_text(gate.dump(res), encoding="utf-8", newline="\n")
+    if not a.merge:
+        df = frame.load(dev)
+        for seed in [a.seed] if a.seed is not None else range(5):
+            save(f"gate_{seed}.json", gate.shard(df, dev, seed), SHARDS)
+        if a.seed is not None:
+            return 0
+    res = gate.merge(shards("gate")) | {"features": frame.digest(dev), "split": split().digest}
+    save("gate.json", res)
     say(res["checks"])
     return 0 if all(res["checks"].values()) else 1
+
+
+def cmd_evaluate(a: argparse.Namespace) -> int:
+    from secondlook import evaluate, frame
+
+    dev = split().development
+    if not a.merge:
+        df = frame.load(dev)
+        for seed in [a.seed] if a.seed is not None else range(5):
+            save(f"dev_{seed}.json", evaluate.shard(df, dev, seed, loss=a.loss), SHARDS)
+        if a.seed is not None:
+            return 0
+    res = evaluate.merge(shards("dev")) | {"features": frame.digest(dev), "split": split().digest}
+    save("development.json", res)
+    say(res["wear"]["mae"]["all"])
+    return 0
 
 
 def parser() -> argparse.ArgumentParser:
@@ -70,9 +110,15 @@ def parser() -> argparse.ArgumentParser:
     s = sub.add_parser("pack", help="shrink built features into data/features")
     s.add_argument("tools", type=int, nargs="+")
     s.set_defaults(run=cmd_pack)
-    s = sub.add_parser("gate", help="controls and comparisons on development tools")
-    s.add_argument("--seeds", type=int, default=5)
-    s.set_defaults(run=cmd_gate)
+    for name, run, text in (
+        ("gate", cmd_gate, "controls and comparisons on development tools"),
+        ("evaluate", cmd_evaluate, "every table, on development tools"),
+    ):
+        s = sub.add_parser(name, help=text)
+        s.add_argument("--seed", type=int, help="run one seed and leave a shard")
+        s.add_argument("--merge", action="store_true", help="only merge the shards")
+        s.add_argument("--loss", default="squared")
+        s.set_defaults(run=run)
     return p
 
 
