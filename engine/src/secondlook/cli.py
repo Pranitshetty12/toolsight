@@ -164,9 +164,129 @@ def cmd_export(a: argparse.Namespace) -> int:
     if a.what == "stories" and tools:
         export.stories(tools, sp.development if a.role == "final" else None, a.role)
     elif a.what == "media":
-        export.media(tools)
+        export.media(tools, sp.development if a.role == "final" else None)
     if any(export.OUT.glob("tool_*.json")):
         say(export.index()["landing"])
+    return 0
+
+
+MODELS = REPO / "models"
+
+
+def dev_lab(extra: tuple[int, ...] = ()) -> Any:
+    from secondlook import frame
+    from secondlook.models import Lab
+
+    sp = split()
+    return Lab(frame.load(tuple(sorted(set(sp.development) | set(extra)))), seed=0), frozenset(sp.development)
+
+
+def cmd_train(a: argparse.Namespace) -> int:
+    """Fit on all development tools, save a version, check it on frozen held-out states, promote it."""
+    import numpy as np
+
+    from secondlook import gate, registry
+
+    lab, dev = dev_lab()
+    sha = registry.save(lab, dev, MODELS)
+    rng = np.random.default_rng(0)
+    err: dict[str, list[float]] = {"overall": [], "worn": [], "swapped": []}
+    for t in sorted(dev):
+        s = dev - {t}
+        st = gate.fresh_states(lab, lab.outputs(s, t))
+        p = lab.fuse(s, st)
+        alt = lab.states(lab.outputs(s, t, gate.swapped(lab, s, t, "other tool", rng)), st.cut, st.cut.copy())
+        err["overall"].append(gate.mae(st.y, p))
+        worn = st.y >= 200
+        if worn.any():
+            err["worn"].append(gate.mae(st.y[worn], p[worn]))
+        err["swapped"].append(gate.mae(st.y, lab.fuse(s, alt)))
+    scores = {k: float(np.mean(v)) for k, v in err.items()}
+    scores_file = MODELS / "scores.json"
+    known = json.loads(scores_file.read_text()) if scores_file.exists() else {}
+    live = registry.live(MODELS)
+    checks = registry.frozen_checks(scores, known.get(live) if live else None)
+    known[sha] = scores
+    save("scores.json", known, MODELS)
+    promoted = registry.promote(sha, MODELS, checks)
+    say({"model": sha, "scores": scores, "checks": checks, "promoted": promoted})
+    return 0 if promoted else 1
+
+
+def cmd_rollback(a: argparse.Namespace) -> int:
+    from secondlook import registry
+
+    say({"live": registry.rollback(MODELS)})
+    return 0
+
+
+def cmd_predict(a: argparse.Namespace) -> int:
+    """Predict one packed tool with the live model, without fitting anything."""
+    from secondlook import frame, policy, registry
+    from secondlook.models import Lab
+
+    sha = registry.live(MODELS)
+    if sha is None:
+        raise FileNotFoundError("no live model: run secondlook train first")
+    model = registry.load(sha, MODELS)
+    if a.tool in model.tools:
+        raise ValueError(f"tool {a.tool} was used to train the live model")
+    lab = Lab(frame.load((a.tool,)))
+    tools = registry.attach(model, lab)
+    t = policy.build_table(lab, tools, a.tool)
+    i = t.row(a.cut, a.photo_cut)
+    action, prices = policy.decide(t, i, policy.Costs(), can_look=a.photo_cut != a.cut)
+    say(
+        {
+            "model": sha, "tool": a.tool, "cut": a.cut, "photo_cut": a.photo_cut, "action": action,
+            "wear_um": round(float(t.pred[i])),
+            "low": round(float(t.low[i])), "high": round(float(t.high[i])),
+            "likely_past_limit": round(float(t.p_now[i]), 2), "prices": prices,
+        }
+    )  # fmt: skip
+    return 0
+
+
+def story_file(tool: int) -> Any:
+    from secondlook import export
+
+    return json.loads((export.OUT / f"tool_{tool:02d}.json").read_text(encoding="utf-8"))
+
+
+def costs_of(a: argparse.Namespace) -> Any:
+    from secondlook import policy
+
+    return policy.Costs(a.photo_cost, a.worn_cost, a.early_cost)
+
+
+def cmd_explain(a: argparse.Namespace) -> int:
+    from secondlook import explain
+
+    say(explain.explain(story_file(a.tool), a.cut, a.photo_cut, costs_of(a)))
+    return 0
+
+
+def cmd_replay(a: argparse.Namespace) -> int:
+    from secondlook import explain, policy
+
+    s = story_file(a.tool)
+    o = policy.replay(explain.table(s), s["cross"], costs_of(a), a.look, a.look, caution=s["caution"])
+    say(o.__dict__)
+    return 0
+
+
+def cmd_monitor(a: argparse.Namespace) -> int:
+    from secondlook import calibrate, frame, monitor, registry
+
+    sha = registry.live(MODELS)
+    if sha is not None:
+        bands = registry.load(sha, MODELS).bands
+    else:
+        lab, dev = dev_lab()
+        bands = calibrate.bands(lab, dev)
+    res = {str(t): monitor.report(frame.load_one(t), bands, monitor.Latency()) for t in a.tools}
+    save("monitor.json", res)
+    say({t: r["ok"] for t, r in res.items()})
     return 0
 
 
@@ -197,6 +317,29 @@ def parser() -> argparse.ArgumentParser:
     s.add_argument("role", choices=["development", "final", "index"])
     s.add_argument("what", choices=["stories", "media", "index"], nargs="?", default="index")
     s.set_defaults(run=cmd_export)
+    s = sub.add_parser("train", help="fit on all development tools, check, and promote")
+    s.set_defaults(run=cmd_train)
+    s = sub.add_parser("rollback", help="make the previous model version live again")
+    s.set_defaults(run=cmd_rollback)
+    s = sub.add_parser("monitor", help="drift, camera, channels and latency")
+    s.add_argument("tools", type=int, nargs="+")
+    s.set_defaults(run=cmd_monitor)
+    for name, run, text in (
+        ("predict", cmd_predict, "one state of a packed tool, with the live model"),
+        ("explain", cmd_explain, "the five answers for one state of an exported story"),
+        ("replay", cmd_replay, "run a policy over one exported story"),
+    ):
+        s = sub.add_parser(name, help=text)
+        s.add_argument("tool", type=int)
+        if name != "replay":
+            s.add_argument("cut", type=int)
+            s.add_argument("--photo-cut", type=int, default=-1)
+        else:
+            s.add_argument("--look", choices=["policy", "never", "always", "every"], default="policy")
+        s.add_argument("--photo-cost", type=float, default=1.0)
+        s.add_argument("--worn-cost", type=float, default=4.0)
+        s.add_argument("--early-cost", type=float, default=0.5)
+        s.set_defaults(run=run)
     return p
 
 
