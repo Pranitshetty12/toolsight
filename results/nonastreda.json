@@ -1,0 +1,56 @@
+{
+ "samples": 512,
+ "tools": 10,
+ "seeds": 5,
+ "worn_limit": 120.0,
+ "rows": [
+  {
+   "name": "cut number alone",
+   "mean": 18.8,
+   "low": 12.9,
+   "high": 27.7,
+   "worn": 24.6
+  },
+  {
+   "name": "photo alone",
+   "mean": 20.4,
+   "low": 15.6,
+   "high": 26.3,
+   "worn": 24.4
+  },
+  {
+   "name": "sensors alone",
+   "mean": 20.5,
+   "low": 15.6,
+   "high": 25.8,
+   "worn": 29.3
+  },
+  {
+   "name": "fusion: average",
+   "mean": 17.4,
+   "low": 13.3,
+   "high": 22.6,
+   "worn": 22.6
+  },
+  {
+   "name": "photo of another tool",
+   "mean": 28.2,
+   "low": 24.2,
+   "high": 33.6,
+   "worn": 37.1
+  }
+ ],
+ "fusion minus best single": [
+  -3.0,
+  -5.4,
+  -0.6
+ ],
+ "fusion minus cut number": [
+  -1.4,
+  -6.4,
+  3.1
+ ],
+ "best_single": "photo alone",
+ "sentence": "The average is clearly better than photo alone: -3.0 \u00b5m, 95% interval -5.4 to -0.6 over 10 tools, 512 samples. Against cut number alone: -1.4 \u00b5m, -6.4 to 3.1.",
+ "photos_missing": 0
+}
