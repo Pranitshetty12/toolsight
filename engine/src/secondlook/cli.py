@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import os
 import sys
 from pathlib import Path
 from typing import Any
@@ -186,6 +187,20 @@ def cmd_nonastreda(a: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_seed(a: argparse.Namespace) -> int:
+    from secondlook.db import seed
+
+    say(seed.run(os.environ["SECONDLOOK_OWNER_DB"], os.environ.get("SECONDLOOK_APP_PASSWORD")))
+    return 0
+
+
+def cmd_serve(a: argparse.Namespace) -> int:
+    import uvicorn
+
+    uvicorn.run("secondlook.api:app", host=a.host, port=a.port, log_level="warning", server_header=False)
+    return 0
+
+
 MODELS = REPO / "models"
 
 
@@ -338,6 +353,12 @@ def parser() -> argparse.ArgumentParser:
     s.set_defaults(run=cmd_export)
     s = sub.add_parser("nonastreda", help="second test of the method on other data")
     s.set_defaults(run=cmd_nonastreda)
+    s = sub.add_parser("seed", help="migrate and fill a database from the sample")
+    s.set_defaults(run=cmd_seed)
+    s = sub.add_parser("serve", help="the API and the web app")
+    s.add_argument("--host", default="127.0.0.1")
+    s.add_argument("--port", type=int, default=8000)
+    s.set_defaults(run=cmd_serve)
     s = sub.add_parser("train", help="fit on all development tools, check, and promote")
     s.set_defaults(run=cmd_train)
     s = sub.add_parser("rollback", help="make the previous model version live again")
