@@ -88,6 +88,7 @@ export function Report(_: { index: Index }) {
   const d = dev.value;
   if (!d) return <Waiting error={dev.error} what="the report" again={dev.again} />;
   const g = d.wear.gain;
+  const sig = (v: number[]) => v[1]! > 0 || v[2]! < 0;
   const warn = d.warning["photo every cut, limit 200, horizon 10"];
   const cov = d.coverage;
   const pol = d.policy;
@@ -95,7 +96,8 @@ export function Report(_: { index: Index }) {
     <>
       <Section title="Does fusion earn its place?">
         <p className="lead wide">
-          Barely. The average of sensors and photo is off by {d.wear.mae.all.average.mean} µm, sensors alone by {d.wear.mae.all.sensors.mean} µm, and the difference could be zero.
+          {sig(g["average - sensors"]) ? "Yes." : "Barely."} The average of sensors and photo is off by {d.wear.mae.all.average.mean} µm, sensors alone by {d.wear.mae.all.sensors.mean} µm
+          {sig(g["average - sensors"]) ? "." : ", and the difference could be zero."}
         </p>
         <p className="note">
           Mean absolute error over {d.tools.length} development tools, each held out in turn, five seeds, {d.wear.rows} photos. Average minus sensors: {interval(g["average - sensors"])} µm, 95%
@@ -302,7 +304,7 @@ export function Mistakes({ index, costs }: { index: Index; costs: Story["replays
         )}
       </Section>
       <Section title="Every change that came too early" note="A useful cut thrown away is a mistake too.">
-        <Table caption="Changed early" head={["tool", "changed after", "crossed at", "useful cuts lost"]} rows={early.map(({ s, r }) => [s.tool, r.changeAt!, s.cross ?? "never", r.unused])} />
+        <Table open caption="Changed early" head={["tool", "changed after", "crossed at", "useful cuts lost"]} rows={early.map(({ s, r }) => [s.tool, r.changeAt!, s.cross ?? "never", r.unused])} />
         <p>
           {early.length} of {runs.length} tools, {early.reduce((t, x) => t + x.r.unused, 0)} useful cuts in total.
         </p>

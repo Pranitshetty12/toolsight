@@ -53,6 +53,13 @@ def cmd_audit(a: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_reencode(a: argparse.Namespace) -> int:
+    from secondlook import dataset
+
+    say({t: dataset.reencode(t) for t in a.tools})
+    return 0
+
+
 def cmd_pack(a: argparse.Namespace) -> int:
     from secondlook import frame
 
@@ -299,6 +306,9 @@ def parser() -> argparse.ArgumentParser:
     s = sub.add_parser("audit", help="sampling rate and broken channels, set by set")
     s.add_argument("tools", type=int, nargs="*")
     s.set_defaults(run=cmd_audit)
+    s = sub.add_parser("reencode", help="recompute encoder features from stored crops")
+    s.add_argument("tools", type=int, nargs="+")
+    s.set_defaults(run=cmd_reencode)
     s = sub.add_parser("pack", help="shrink built features into data/features")
     s.add_argument("tools", type=int, nargs="+")
     s.set_defaults(run=cmd_pack)

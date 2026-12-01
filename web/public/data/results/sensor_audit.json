@@ -1,0 +1,275 @@
+{
+ "true_rate_hz": 1651.6,
+ "sets": {
+  "1": {
+   "recordings": 97,
+   "timestamp_rate_hz": 1626.7,
+   "published_rpm": null,
+   "rpm_heard": 3984,
+   "implied_rate_hz": null,
+   "speed_agrees": null,
+   "bad_channels": {
+    "acc:unresponsive": 2
+   },
+   "photos_usable": 90,
+   "photo_rejections": {
+    "cutting edge not found": 1
+   },
+   "quarantined": []
+  },
+  "2": {
+   "recordings": 114,
+   "timestamp_rate_hz": 1626.8,
+   "published_rpm": 2547.0,
+   "rpm_heard": 2387,
+   "implied_rate_hz": 1762.3,
+   "speed_agrees": false,
+   "bad_channels": {
+    "fz:railed": 6,
+    "fz:frozen": 2,
+    "acc:unresponsive": 1,
+    "sound:unresponsive": 1
+   },
+   "photos_usable": 96,
+   "photo_rejections": {},
+   "quarantined": []
+  },
+  "3": {
+   "recordings": 105,
+   "timestamp_rate_hz": 1629.4,
+   "published_rpm": 3184.0,
+   "rpm_heard": 2989,
+   "implied_rate_hz": 1759.4,
+   "speed_agrees": false,
+   "bad_channels": {
+    "fx:unresponsive": 104,
+    "fy:unresponsive": 104,
+    "fz:unresponsive": 104,
+    "acc:unresponsive": 1,
+    "sound:unresponsive": 1
+   },
+   "photos_usable": 104,
+   "photo_rejections": {},
+   "quarantined": []
+  },
+  "4": {
+   "recordings": 105,
+   "timestamp_rate_hz": 1630.2,
+   "published_rpm": 3705.0,
+   "rpm_heard": 3706,
+   "implied_rate_hz": 1651.3,
+   "speed_agrees": true,
+   "bad_channels": {
+    "fz:railed": 27,
+    "fz:frozen": 21,
+    "fz:dead": 4,
+    "acc:unresponsive": 2,
+    "sound:unresponsive": 1
+   },
+   "photos_usable": 100,
+   "photo_rejections": {
+    "cutting edge not found": 1
+   },
+   "quarantined": []
+  },
+  "5": {
+   "recordings": 68,
+   "timestamp_rate_hz": 1631.8,
+   "published_rpm": 3705.0,
+   "rpm_heard": 3706,
+   "implied_rate_hz": 1651.3,
+   "speed_agrees": true,
+   "bad_channels": {
+    "fz:railed": 41,
+    "fz:frozen": 27
+   },
+   "photos_usable": 61,
+   "photo_rejections": {},
+   "quarantined": []
+  },
+  "6": {
+   "recordings": 213,
+   "timestamp_rate_hz": 1630.5,
+   "published_rpm": 3705.0,
+   "rpm_heard": 3706,
+   "implied_rate_hz": 1651.3,
+   "speed_agrees": true,
+   "bad_channels": {
+    "fz:railed": 68,
+    "fz:frozen": 36,
+    "fz:dead": 15,
+    "acc:unresponsive": 1,
+    "sound:unresponsive": 1
+   },
+   "photos_usable": 145,
+   "photo_rejections": {},
+   "quarantined": []
+  },
+  "7": {
+   "recordings": 102,
+   "timestamp_rate_hz": 1629.7,
+   "published_rpm": 3705.0,
+   "rpm_heard": 3706,
+   "implied_rate_hz": 1651.3,
+   "speed_agrees": true,
+   "bad_channels": {
+    "acc:unresponsive": 1,
+    "sound:unresponsive": 1
+   },
+   "photos_usable": 100,
+   "photo_rejections": {},
+   "quarantined": []
+  },
+  "8": {
+   "recordings": 101,
+   "timestamp_rate_hz": 1634.7,
+   "published_rpm": 3705.0,
+   "rpm_heard": 3706,
+   "implied_rate_hz": 1651.3,
+   "speed_agrees": true,
+   "bad_channels": {
+    "fz:railed": 21
+   },
+   "photos_usable": 100,
+   "photo_rejections": {},
+   "quarantined": []
+  },
+  "9": {
+   "recordings": 102,
+   "timestamp_rate_hz": 1628.6,
+   "published_rpm": 3705.0,
+   "rpm_heard": 3706,
+   "implied_rate_hz": 1651.3,
+   "speed_agrees": true,
+   "bad_channels": {
+    "acc:unresponsive": 1,
+    "sound:unresponsive": 1
+   },
+   "photos_usable": 100,
+   "photo_rejections": {},
+   "quarantined": []
+  },
+  "10": {
+   "recordings": 102,
+   "timestamp_rate_hz": 1629.7,
+   "published_rpm": 3705.0,
+   "rpm_heard": 3706,
+   "implied_rate_hz": 1651.3,
+   "speed_agrees": true,
+   "bad_channels": {
+    "fz:railed": 29
+   },
+   "photos_usable": 100,
+   "photo_rejections": {},
+   "quarantined": []
+  },
+  "11": {
+   "recordings": 102,
+   "timestamp_rate_hz": 1630.4,
+   "published_rpm": 3705.0,
+   "rpm_heard": 3706,
+   "implied_rate_hz": 1651.3,
+   "speed_agrees": true,
+   "bad_channels": {
+    "fz:railed": 76,
+    "fz:frozen": 20,
+    "fz:dead": 6,
+    "acc:unresponsive": 1,
+    "sound:unresponsive": 1
+   },
+   "photos_usable": 100,
+   "photo_rejections": {},
+   "quarantined": []
+  },
+  "12": {
+   "recordings": 53,
+   "timestamp_rate_hz": 1636.1,
+   "published_rpm": 2547.0,
+   "rpm_heard": 2549,
+   "implied_rate_hz": 1650.4,
+   "speed_agrees": true,
+   "bad_channels": {
+    "acc:unresponsive": 3,
+    "sound:unresponsive": 1,
+    "fz:unresponsive": 1
+   },
+   "photos_usable": 50,
+   "photo_rejections": {},
+   "quarantined": []
+  },
+  "13": {
+   "recordings": 51,
+   "timestamp_rate_hz": 1629.9,
+   "published_rpm": 3184.0,
+   "rpm_heard": 3187,
+   "implied_rate_hz": 1650.1,
+   "speed_agrees": true,
+   "bad_channels": {
+    "acc:unresponsive": 2,
+    "sound:unresponsive": 1
+   },
+   "photos_usable": 50,
+   "photo_rejections": {},
+   "quarantined": []
+  },
+  "14": {
+   "recordings": 158,
+   "timestamp_rate_hz": 1634.0,
+   "published_rpm": 2866.0,
+   "rpm_heard": 2865,
+   "implied_rate_hz": 1652.3,
+   "speed_agrees": true,
+   "bad_channels": {
+    "acc:unresponsive": 2,
+    "fx:unresponsive": 1,
+    "fy:unresponsive": 1
+   },
+   "photos_usable": 150,
+   "photo_rejections": {
+    "cutting edge too faint": 2
+   },
+   "quarantined": []
+  },
+  "15": {
+   "recordings": 51,
+   "timestamp_rate_hz": 1636.7,
+   "published_rpm": 2547.0,
+   "rpm_heard": 2865,
+   "implied_rate_hz": 1468.3,
+   "speed_agrees": false,
+   "bad_channels": {},
+   "photos_usable": 50,
+   "photo_rejections": {},
+   "quarantined": []
+  },
+  "16": {
+   "recordings": 101,
+   "timestamp_rate_hz": 1642.0,
+   "published_rpm": 3184.0,
+   "rpm_heard": 3187,
+   "implied_rate_hz": 1650.1,
+   "speed_agrees": true,
+   "bad_channels": {
+    "acc:unresponsive": 2
+   },
+   "photos_usable": 99,
+   "photo_rejections": {},
+   "quarantined": []
+  },
+  "17": {
+   "recordings": 75,
+   "timestamp_rate_hz": 1628.7,
+   "published_rpm": 3184.0,
+   "rpm_heard": 3187,
+   "implied_rate_hz": 1650.1,
+   "speed_agrees": true,
+   "bad_channels": {
+    "acc:unresponsive": 3,
+    "sound:unresponsive": 2
+   },
+   "photos_usable": 75,
+   "photo_rejections": {},
+   "quarantined": []
+  }
+ }
+}

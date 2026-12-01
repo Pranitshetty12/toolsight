@@ -55,7 +55,7 @@ def tool_maps(
         img = cv2.imread(str(path))
         if img is None:
             continue
-        crop = locate.relight(img)
+        crop = locate.isolate(locate.relight(img), float(row["slope"].iloc[0]))
         pics = [crop] + [covered(crop, [k]) for k in range(COLS * ROWS)]
         feats = enc.encode(pics)
         a, b = estimate(real, lab, row, feats), estimate(fake, lab, row, feats)

@@ -1,7 +1,7 @@
 import { animate } from "motion";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Label, Prices, Ruler, Scale, still, Trace, WearChart, type Point } from "./charts";
-import { photoUrl, preload, type Costs, type Story } from "./data";
+import { photoUrl, preload, type Costs, type Index, type Story } from "./data";
 import { answers, decide, lastPhoto, prices, replay, row, sentence, PHOTO } from "./policy";
 
 export const MAX_WEAR = (s: Story) => Math.ceil(Math.max(400, ...s.states.high, ...s.wear.map((v) => v ?? 0)) / 100) * 100;
@@ -74,10 +74,12 @@ export function pathTo(s: Story, taken: number[], cut: number): Point[] {
 }
 
 /** Three sentences an operator could act on, and the evidence under them. */
-export function Answers({ s, cut, photoCut, costs }: { s: Story; cut: number; photoCut: number; costs: Costs }) {
+export function Answers({ s, cut, photoCut, costs, trust }: { s: Story; cut: number; photoCut: number; costs: Costs; trust?: Index["trust"] }) {
   const i = row(s, cut, photoCut);
   const action = decide(s, i, costs, photoCut !== cut, s.caution);
   const a = answers(s, cut, photoCut, action);
+  const kind = photoCut < 0 ? "no photo" : cut - photoCut <= 2 ? "fresh photo" : "older photo";
+  const tr = trust?.[kind];
   return (
     <dl className="qa">
       <dt>Now</dt>
@@ -88,6 +90,10 @@ export function Answers({ s, cut, photoCut, costs }: { s: Story; cut: number; ph
       <dd>{a.look}</dd>
       <dt>Why</dt>
       <dd>{a.why}</dd>
+      <dt>Trust</dt>
+      <dd>
+        {tr ? `With ${kind === "no photo" ? "no photo" : `a ${kind}`}, the range held the expert’s reading ${Math.round(tr.inside * 100)}% of the time, over ${tr.photos} readings on ${tr.tools} held-out tools.` : "Not measured yet."}
+      </dd>
     </dl>
   );
 }
@@ -112,7 +118,7 @@ export function useTool(s: Story, costs: Costs, start?: number) {
   return { run, cut, go, taken, manual, setManual, photoCut, take, shutter };
 }
 
-export function Bench({ s, costs, start, onSentence }: { s: Story; costs: Costs; start?: number; onSentence?: (t: string) => void }) {
+export function Bench({ s, costs, start, trust }: { s: Story; costs: Costs; start?: number; trust?: Index["trust"] }) {
   const { run, cut, go, taken, manual, setManual, photoCut, take, shutter } = useTool(s, costs, start);
   const [truth, setTruth] = useState(false);
   const i = row(s, cut, photoCut);
@@ -122,7 +128,6 @@ export function Bench({ s, costs, start, onSentence }: { s: Story; costs: Costs;
   const max = scaleMax(s);
   const path = useMemo(() => pathTo(s, taken, cut), [s, taken, cut]);
   const bad = s.photoState[cut] !== "ok";
-  useEffect(() => onSentence?.(text), [text, onSentence]);
   return (
     <div style={{ display: "grid", gap: 18 }}>
       <div style={{ display: "grid", gap: 10 }}>
@@ -138,7 +143,7 @@ export function Bench({ s, costs, start, onSentence }: { s: Story; costs: Costs;
             <h3>What they mean together</h3>
             <Scale s={s} cut={cut} photoCut={photoCut} max={max} />
             <h3>What each choice is expected to cost</h3>
-            <Prices {...p} best={action} />
+            <Prices {...p} best={action} taken={photoCut === cut} />
             <p className="small">
               Priced with your costs{s.caution > 1 ? `, worn cuts feared ${s.caution} times over (chosen on training tools)` : ""}. Costs are assumptions.
             </p>
@@ -167,6 +172,7 @@ export function Bench({ s, costs, start, onSentence }: { s: Story; costs: Costs;
       {run.changeAt !== null && cut > run.changeAt && (
         <p className="small">The policy changed this tool after cut {run.changeAt}. From here on the recording shows what the tool did when it was kept.</p>
       )}
+      <Answers s={s} cut={cut} photoCut={photoCut} costs={costs} trust={trust} />
       <WearChart s={s} cut={cut} path={path} taken={taken} truth={truth} max={max} />
     </div>
   );

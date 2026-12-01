@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { Answers, Bench, Photo, pathTo, scaleMax, useTool } from "./Bench";
+import { Bench, Photo, pathTo, scaleMax, useTool } from "./Bench";
 import { Dots, Label, Prices, Ruler, Scale, Table, Trace, useWidth, WearChart, type Dot } from "./charts";
 import { photoUrl, type Costs, type Index, type Story } from "./data";
 import { CHANGE, decide, KEEP, lastPhoto, PHOTO, prices, replay, row, sentence, UNSURE, type Action } from "./policy";
@@ -12,15 +12,30 @@ type Any = any;
 const urgency: Record<Action, number> = { [CHANGE]: 0, [UNSURE]: 1, [PHOTO]: 2, [KEEP]: 3 };
 
 /** Where each tool is paused: two thirds through its recording, or at the change if that came first. */
-function paused(s: Story, costs: Costs) {
+function paused(s: Story, costs: Costs, at?: number) {
   const run = replay(s, costs);
-  const cut = Math.min(run.changeAt ?? s.n - 1, Math.floor((s.n * 2) / 3));
-  // photos taken before this stop; the one asked for now has not been taken yet
-  const taken = run.log.filter(([c, a]) => a === PHOTO && c < cut).map(([c]) => c);
+  const cut = at ?? Math.min(run.changeAt ?? s.n - 1, Math.floor((s.n * 2) / 3));
+  // at the change every photo it paid for is known; before that, the one asked for now is not taken yet
+  const taken = run.log.filter(([c, a]) => a === PHOTO && (c < cut || (cut === run.changeAt && at === undefined))).map(([c]) => c);
   const photoCut = lastPhoto(s, taken, cut);
   const i = row(s, cut, photoCut);
-  const action = decide(s, i, costs, true, s.caution);
+  const action = decide(s, i, costs, photoCut !== cut, s.caution);
   return { s, cut, photoCut, action, text: sentence(s, cut, photoCut, action), p: prices(s, i, costs, s.caution), taken };
+}
+
+/** The stop this page opens on: the policy's look with the oldest photo behind it, over all tools. */
+function opening(stories: Story[], costs: Costs) {
+  let best: { s: Story; cut: number; age: number } | null = null;
+  for (const s of stories) {
+    let last = -1;
+    for (const [c, a] of replay(s, costs).log) {
+      if (a !== PHOTO || s.photoState[c] !== "ok") continue;
+      const plain = s.states.reasons[s.states.reason[row(s, c, last)]!] === "";
+      if (plain && last >= 0 && c - last > (best?.age ?? 4)) best = { s, cut: c, age: c - last };
+      last = c;
+    }
+  }
+  return best ? paused(best.s, costs, best.cut) : null;
 }
 
 export function useStories(index: Index) {
@@ -56,10 +71,9 @@ export function Findings({ index, costs }: { index: Index; costs: Costs }) {
   const { value, error, again } = useStories(index);
   const dev = useResult<Any>("development");
   const top = useMemo(() => {
-    const rows = (value ?? []).filter((s) => s.photosShipped).map((s) => paused(s, costs));
-    // the first thing shown is a tool where a look is asked for and a photo is on file, if there is one
-    const looks = rows.filter((r) => r.action === PHOTO && r.photoCut >= 0).sort((a, b) => b.p.keep - a.p.keep);
-    return looks[0] ?? rows.sort((a, b) => urgency[a.action] - urgency[b.action] || b.p.keep - a.p.keep)[0];
+    const shown = (value ?? []).filter((s) => s.photosShipped);
+    const rows = shown.map((s) => paused(s, costs));
+    return opening(shown, costs) ?? rows.sort((a, b) => urgency[a.action] - urgency[b.action] || b.p.keep - a.p.keep)[0];
   }, [value, costs]);
   if (!value || !top) return <Waiting error={error} what="the findings" again={again} />;
   const pol = dev.value?.policy?.policies;
@@ -112,7 +126,7 @@ function First({ s, cut: start, taken: before, costs }: { s: Story; cut: number;
             <h3>What they mean together</h3>
             <Scale s={s} cut={t.cut} photoCut={photoCut} max={scaleMax(s)} />
             <h3>What each choice is expected to cost</h3>
-            <Prices {...prices(s, i, costs, s.caution)} best={action} />
+            <Prices {...prices(s, i, costs, s.caution)} best={action} taken={photoCut === t.cut} />
             <div className="actions">
               <button
                 className="btn main"
@@ -168,7 +182,6 @@ export function Tools({ index, costs }: { index: Index; costs: Costs }) {
 export function ToolStory({ index, tool, costs }: { index: Index; tool: number; costs: Costs }) {
   const meta = index.tools.find((t) => t.tool === tool);
   const { story, error, again } = useStory(tool);
-  const [at, setAt] = useState<string>("");
   if (!meta)
     return (
       <Section title={`There is no tool ${tool} here`}>
@@ -185,30 +198,9 @@ export function ToolStory({ index, tool, costs }: { index: Index; tool: number; 
           Tool {tool}, {story.material === "CK45" ? "steel CK45" : "stainless steel 304"}, {story.n} cuts.{" "}
           {story.role === "final" ? "A final tool: opened once, after everything was frozen." : `Held out: trained on tools ${story.trainedOn.join(", ")}.`}
         </p>
-        <Bench key={tool} s={story} costs={costs} onSentence={setAt} />
+        <Bench key={tool} s={story} costs={costs} trust={index.trust} />
       </div>
-      <Section title="The five questions">
-        <StoryAnswers key={`${tool}${at.length}`} s={story} costs={costs} index={index} />
-      </Section>
       <Evidence s={story} />
-    </>
-  );
-}
-
-function StoryAnswers({ s, costs, index }: { s: Story; costs: Costs; index: Index }) {
-  const { cut, photoCut } = useTool(s, costs);
-  const kind = photoCut < 0 ? "no photo" : cut - photoCut <= 2 ? "fresh photo" : "older photo";
-  const tr = index.trust?.[kind] ?? index.trust?.["fresh photo"];
-  return (
-    <>
-      <p className="small">At the cut where this story opens.</p>
-      <Answers s={s} cut={cut} photoCut={photoCut} costs={costs} />
-      <dl className="qa">
-        <dt>Trust</dt>
-        <dd>
-          {tr ? `With ${kind === "no photo" ? "no photo" : `a ${kind}`}, the range held the expert’s reading ${Math.round(tr.inside * 100)}% of the time, over ${tr.photos} readings on ${tr.tools} held-out tools.` : "Not measured yet."}
-        </dd>
-      </dl>
     </>
   );
 }
@@ -240,7 +232,7 @@ function Evidence({ s }: { s: Story }) {
       </div>
       <p className="small">
         Sensors {s.sensor[cut] ?? "none"}, photo model {s.photo[cut] ?? "no photo"}, OpenCV measurement {s.opencv[cut] ?? "no photo"}, cut number alone {s.cutModel[cut]}, expert {s.wear[cut] ?? "not measured"}{" "}
-        {s.wear[cut] != null && `µm (${s.wearType[cut] || "type not given"})`}.
+        {s.wear[cut] != null && `µm (${(s.wearType[cut] || "type not given").replace("_", " ")})`}.
       </p>
     </Section>
   );

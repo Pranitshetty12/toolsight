@@ -22,7 +22,7 @@ from secondlook.vision import accept
 PACKED = REPO / "data" / "features"
 KEEP = [
     "tool", "cut", "sensor", "sensor_time", "dead", "signal_path", "image", "image_time", "wear", "wear_type",
-    "photo_reason", "strength", "crop", "spacing",
+    "photo_reason", "strength", "slope", "crop", "spacing",
 ]  # fmt: skip
 
 

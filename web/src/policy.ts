@@ -159,7 +159,9 @@ export function sentence(s: Story, cut: number, photoCut: number, action: Action
   const name = `tool ${s.tool}`;
   if (action === UNSURE) return `Can’t tell with ${name}: ${t.reasons[t.reason[i]!]}.`;
   if (action === CHANGE) {
-    return `Change ${name}: ${t.pNow[i]}% likely to be past ${s.limit} µm now, estimated at ${um(t.pred[i]!)}.`;
+    return t.pNow[i]! >= 50
+      ? `Change ${name}: the ${s.limit} µm limit is likely passed (${t.pNow[i]}%), estimated at ${um(t.pred[i]!)}.`
+      : `Change ${name}: ${t.pNow[i]}% likely to be past ${s.limit} µm, and at these costs that is too much to carry on.`;
   }
   if (action === PHOTO) {
     const now = s.sensor[cut];

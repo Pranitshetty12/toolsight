@@ -89,11 +89,35 @@ def photo_rows(pairs: pd.DataFrame, folder: Path, summary: dict, weights: Path) 
         row |= {"photo_ok": q.ok, "photo_reason": q.reason, "corner_x": corner.x, "corner_y": corner.y}
         row |= {"slope": corner.slope, "strength": corner.strength, "crop": info["path"], "_k": len(crops)}
         cv2.imwrite(str(crop_dir / info["path"]), crop, [cv2.IMWRITE_JPEG_QUALITY, 92])
-        crops.append(locate.relight(crop))
+        # read back, so a rebuild from stored crops encodes exactly the same pixels
+        stored = cv2.imread(str(crop_dir / info["path"]))
+        crops.append(locate.isolate(locate.relight(stored if stored is not None else crop), corner.slope))
     photos = pd.DataFrame(pics)
     enc = Encoder(weights).encode(crops)
     emb = pd.DataFrame(enc, columns=[f"e.{i}" for i in range(enc.shape[1])]).astype(np.float32)
     return photos.join(emb, on="_k").drop(columns="_k")
+
+
+def reencode(tool: int, root: Path | None = None, weights: Path | None = None) -> int:
+    """Recompute only the encoder features from the stored crops."""
+    folder = (root or PROCESSED / "matwi") / f"set{tool:02d}"
+    n = 0
+    enc = Encoder(weights or prepare_weights(RAW / "weights"))
+    emb = [f"e.{i}" for i in range(enc.dim)]
+    for name in ("photos.parquet", "features.parquet"):
+        d = pd.read_parquet(folder / name)
+        has = d["crop"].notna().to_numpy()
+        crops = []
+        for path, slope in zip(d.loc[has, "crop"], d.loc[has, "slope"], strict=True):
+            img = cv2.imread(str(folder / "crops" / str(path)))
+            if img is None:
+                raise FileNotFoundError(f"crop {path} is missing")
+            crops.append(locate.isolate(locate.relight(img), float(slope)))
+        d.loc[has, emb] = enc.encode(crops).astype(np.float32)
+        d.to_parquet(folder / name)
+        n = len(crops)
+    (folder / "features.hash").write_text(code_hash())
+    return n
 
 
 def build_set(tool: int, root: Path | None = None, weights: Path | None = None) -> pd.DataFrame:

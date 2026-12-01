@@ -124,6 +124,25 @@ def crop_edge(photo: np.ndarray, corner: Corner) -> np.ndarray:
     return photo[y0:y1, x0:x1]
 
 
+BLANK = 110  # what the encoder sees where there is no edge
+
+
+def isolate(crop: np.ndarray, slope: float) -> np.ndarray:
+    """Keep only the edge: flatten everything above it, left of the insert, and far below.
+
+    The blurred background and the holder say which camera setup this is. A patch map showed the photo
+    model was using them, so they are removed before anything is encoded.
+    """
+    h, w = crop.shape[:2]
+    yy, xx = np.mgrid[0:h, 0:w]
+    left, up = CROP[0], CROP[1]
+    depth = yy - (up + slope * (xx - left))
+    side = xx - (left - 6 + 0.15 * (yy - up))
+    keep = ((depth > -35) & (depth < 170) & (side > 0)).astype(np.float32)
+    soft = cv2.GaussianBlur(keep, (0, 0), 3)[..., None]
+    return np.asarray(crop * soft + BLANK * (1 - soft)).astype(np.uint8)
+
+
 def relight(crop: np.ndarray) -> np.ndarray:
     """Even out slow lighting changes and fix the overall level, keeping fine texture."""
     lab = cv2.cvtColor(crop, cv2.COLOR_BGR2LAB)

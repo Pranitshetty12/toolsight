@@ -6,16 +6,15 @@ import { CHANGE, KEEP, PHOTO, row, UNSURE, type Action } from "./policy";
 export const still = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 /** Pixel width of an element, so charts are drawn at true size and text never shrinks. */
-export function useWidth<T extends HTMLElement>(): [React.RefObject<T | null>, number] {
-  const ref = useRef<T>(null);
+export function useWidth<T extends HTMLElement>(): [(el: T | null) => void, number] {
+  const [el, ref] = useState<T | null>(null);
   const [w, setW] = useState(0);
   useEffect(() => {
-    const el = ref.current;
     if (!el) return;
     const ro = new ResizeObserver(([e]) => setW(Math.round(e!.contentRect.width)));
     ro.observe(el);
     return () => ro.disconnect();
-  }, []);
+  }, [el]);
   return [ref, w];
 }
 
@@ -69,9 +68,9 @@ export function Hatch({ id, color = "var(--ink)" }: { id: string; color?: string
   );
 }
 
-export function Table({ caption, head, rows }: { caption: string; head: string[]; rows: (string | number)[][] }) {
+export function Table({ caption, head, rows, open }: { caption: string; head: string[]; rows: (string | number)[][]; open?: boolean }) {
   return (
-    <details>
+    <details open={open}>
       <summary className="small">Show the numbers as a table</summary>
       <div className="scroll" tabIndex={0} role="region" aria-label={caption}>
         <table>
@@ -119,7 +118,8 @@ export function Scale({ s, cut, photoCut, max }: { s: Story; cut: number; photoC
   const left = 4;
   const x = (v: number) => left + (Math.min(v, max) / max) * Math.max(10, w - left - 10);
   const H = 176;
-  const ticks = Array.from({ length: Math.floor(max / 100) + 1 }, (_, k) => k * 100);
+  const step = w && w < 360 ? 200 : 100;
+  const ticks = Array.from({ length: Math.floor(max / step) + 1 }, (_, k) => k * step);
   return (
     <div ref={ref} className="chart">
       <svg
@@ -136,7 +136,7 @@ export function Scale({ s, cut, photoCut, max }: { s: Story; cut: number; photoC
             <line x1={x(v)} x2={x(v)} y1={142} y2={150} stroke="var(--rule)" />
             <text x={x(v)} y={166} textAnchor={v === 0 ? "start" : v === max ? "end" : "middle"}>
               {v}
-              {v === max ? " µm" : ""}
+              {v === ticks.at(-1) ? " µm" : ""}
             </text>
           </g>
         ))}
@@ -180,8 +180,8 @@ export function Scale({ s, cut, photoCut, max }: { s: Story; cut: number; photoC
   );
 }
 
-export function Prices({ keep, photo, change, best }: { keep: number; photo: number; change: number; best: Action }) {
-  const top = Math.max(keep, photo, change, 1);
+export function Prices({ keep, photo, change, best, taken }: { keep: number; photo: number; change: number; best: Action; taken?: boolean }) {
+  const top = Math.max(keep, taken ? 0 : photo, change, 1);
   const rows: [string, number, Action][] = [
     ["keep cutting", keep, KEEP],
     ["take a photo", photo, PHOTO],
@@ -193,9 +193,9 @@ export function Prices({ keep, photo, change, best }: { keep: number; photo: num
         <div key={name} className={`price ${best === a ? "best" : ""}`}>
           <span>{name}</span>
           <span className="track" aria-hidden="true">
-            <span className="fill" style={{ width: `${(v / top) * 100}%`, transition: "width 240ms ease-out" }} />
+            <span className="fill" style={{ width: taken && a === PHOTO ? 0 : `${(v / top) * 100}%`, transition: "width 240ms ease-out" }} />
           </span>
-          <output>{v.toFixed(1)}</output>
+          <output>{taken && a === PHOTO ? "taken" : v.toFixed(1)}</output>
         </div>
       ))}
     </div>
@@ -217,7 +217,7 @@ export function Ruler({ n, cut, taken, onCut, end, label }: { n: number; cut: nu
         )}
         {Array.from({ length: Math.ceil(n / 10) }, (_, k) =>
           (k % (inner < 500 ? 2 : 1)) === 0 ? (
-            <text key={k} x={x(k * 10)} y={36} textAnchor={k ? "middle" : "start"} fontSize="13" fill="var(--ink-2)">
+            <text key={k} x={x(k * 10)} y={36} textAnchor={k === 0 ? "start" : x(k * 10) > inner - 14 ? "end" : "middle"} fontSize="13" fill="var(--ink-2)">
               {k * 10}
             </text>
           ) : null,

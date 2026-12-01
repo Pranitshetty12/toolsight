@@ -1,0 +1,723 @@
+{
+ "tools": 9,
+ "seeds": 5,
+ "mae": {
+  "mean": {
+   "mean": 78.8,
+   "low": 56.5,
+   "high": 105.0
+  },
+  "mean|worn": {
+   "mean": 104.3,
+   "low": 72.4,
+   "high": 143.5
+  },
+  "cut number": {
+   "mean": 74.9,
+   "low": 51.2,
+   "high": 101.9
+  },
+  "cut number|worn": {
+   "mean": 89.4,
+   "low": 54.5,
+   "high": 133.6
+  },
+  "sensors": {
+   "mean": 50.7,
+   "low": 36.3,
+   "high": 67.9
+  },
+  "sensors|worn": {
+   "mean": 71.6,
+   "low": 46.6,
+   "high": 100.2
+  },
+  "photo": {
+   "mean": 62.7,
+   "low": 44.2,
+   "high": 83.3
+  },
+  "photo|worn": {
+   "mean": 91.5,
+   "low": 59.8,
+   "high": 124.4
+  },
+  "opencv": {
+   "mean": 78.5,
+   "low": 53.1,
+   "high": 103.5
+  },
+  "opencv|worn": {
+   "mean": 98.6,
+   "low": 73.8,
+   "high": 125.4
+  },
+  "average": {
+   "mean": 49.9,
+   "low": 35.2,
+   "high": 68.3
+  },
+  "average|worn": {
+   "mean": 73.9,
+   "low": 49.6,
+   "high": 101.4
+  },
+  "late fusion": {
+   "mean": 46.8,
+   "low": 31.1,
+   "high": 65.8
+  },
+  "late fusion|worn": {
+   "mean": 88.6,
+   "low": 69.8,
+   "high": 108.9
+  },
+  "late fusion + cut": {
+   "mean": 46.3,
+   "low": 32.0,
+   "high": 64.7
+  },
+  "late fusion + cut|worn": {
+   "mean": 79.8,
+   "low": 59.7,
+   "high": 104.2
+  },
+  "gated network": {
+   "mean": 44.1,
+   "low": 29.0,
+   "high": 62.9
+  },
+  "gated network|worn": {
+   "mean": 83.1,
+   "low": 62.8,
+   "high": 106.4
+  },
+  "late fusion, no photo": {
+   "mean": 59.6,
+   "low": 42.3,
+   "high": 79.1
+  },
+  "late fusion, no photo|worn": {
+   "mean": 91.9,
+   "low": 72.1,
+   "high": 114.4
+  },
+  "late fusion, old photo": {
+   "mean": 49.8,
+   "low": 31.7,
+   "high": 70.2
+  },
+  "late fusion, old photo|worn": {
+   "mean": 87.0,
+   "low": 65.8,
+   "high": 109.4
+  },
+  "average, old photo": {
+   "mean": 52.9,
+   "low": 37.1,
+   "high": 70.7
+  },
+  "average, old photo|worn": {
+   "mean": 76.7,
+   "low": 51.5,
+   "high": 101.9
+  },
+  "control: other tool": {
+   "mean": 67.7,
+   "low": 50.5,
+   "high": 87.3
+  },
+  "control: other tool|worn": {
+   "mean": 107.0,
+   "low": 91.2,
+   "high": 126.5
+  },
+  "control: other tool (average)": {
+   "mean": 65.4,
+   "low": 48.6,
+   "high": 86.4
+  },
+  "control: other tool (average)|worn": {
+   "mean": 90.5,
+   "low": 70.8,
+   "high": 118.9
+  },
+  "control: other tool (photo model)": {
+   "mean": 89.8,
+   "low": 71.4,
+   "high": 113.7
+  },
+  "control: other tool (photo model)|worn": {
+   "mean": 122.0,
+   "low": 92.7,
+   "high": 156.1
+  },
+  "control: other stage": {
+   "mean": 58.1,
+   "low": 38.7,
+   "high": 81.0
+  },
+  "control: other stage|worn": {
+   "mean": 99.1,
+   "low": 77.3,
+   "high": 119.7
+  },
+  "control: other stage (average)": {
+   "mean": 59.7,
+   "low": 42.7,
+   "high": 80.3
+  },
+  "control: other stage (average)|worn": {
+   "mean": 90.8,
+   "low": 68.0,
+   "high": 114.1
+  },
+  "control: other stage (photo model)": {
+   "mean": 82.4,
+   "low": 61.2,
+   "high": 107.2
+  },
+  "control: other stage (photo model)|worn": {
+   "mean": 122.5,
+   "low": 85.3,
+   "high": 157.3
+  },
+  "control: silent sensors": {
+   "mean": 73.3,
+   "low": 52.2,
+   "high": 98.2
+  },
+  "control: silent sensors|worn": {
+   "mean": 96.3,
+   "low": 59.9,
+   "high": 136.2
+  },
+  "control: silent sensors (average)": {
+   "mean": 62.7,
+   "low": 44.2,
+   "high": 83.3
+  },
+  "control: silent sensors (average)|worn": {
+   "mean": 91.5,
+   "low": 59.8,
+   "high": 124.4
+  }
+ },
+ "paired": {
+  "late fusion - sensors": {
+   "diff": -3.9,
+   "low": -12.0,
+   "high": 4.6
+  },
+  "late fusion - cut number": {
+   "diff": -28.1,
+   "low": -43.8,
+   "high": -12.9
+  },
+  "late fusion - average": {
+   "diff": -3.1,
+   "low": -8.2,
+   "high": 2.5
+  },
+  "average - sensors": {
+   "diff": -0.8,
+   "low": -6.4,
+   "high": 4.2
+  },
+  "photo - cut number": {
+   "diff": -12.2,
+   "low": -33.8,
+   "high": 12.5
+  },
+  "sensors - cut number": {
+   "diff": -24.2,
+   "low": -39.7,
+   "high": -7.5
+  },
+  "photo - opencv": {
+   "diff": -15.8,
+   "low": -36.4,
+   "high": 4.6
+  },
+  "late fusion + cut - late fusion": {
+   "diff": -0.5,
+   "low": -4.2,
+   "high": 2.5
+  },
+  "gated network - late fusion": {
+   "diff": -2.7,
+   "low": -7.1,
+   "high": 1.7
+  },
+  "control: other tool - late fusion": {
+   "diff": 20.9,
+   "low": 18.2,
+   "high": 23.6
+  },
+  "control: other stage - late fusion": {
+   "diff": 11.3,
+   "low": 4.5,
+   "high": 21.1
+  },
+  "late fusion, no photo - late fusion": {
+   "diff": 12.9,
+   "low": 7.8,
+   "high": 18.5
+  },
+  "control: silent sensors - late fusion": {
+   "diff": 26.5,
+   "low": 10.8,
+   "high": 44.8
+  },
+  "average - gated network": {
+   "diff": 5.8,
+   "low": -0.2,
+   "high": 11.7
+  },
+  "control: other tool (average) - average": {
+   "diff": 15.5,
+   "low": 10.9,
+   "high": 19.8
+  },
+  "control: other stage (average) - average": {
+   "diff": 9.8,
+   "low": 5.7,
+   "high": 14.6
+  },
+  "average, old photo - average": {
+   "diff": 3.0,
+   "low": -1.5,
+   "high": 7.6
+  }
+ },
+ "best_single": "sensors",
+ "per_tool": {
+  "2": {
+   "mean": 42.4,
+   "mean|worn": 58.2,
+   "cut number": 63.8,
+   "cut number|worn": 35.3,
+   "sensors": 35.3,
+   "sensors|worn": 76.2,
+   "photo": 31.8,
+   "photo|worn": 52.4,
+   "opencv": 102.0,
+   "opencv|worn": 65.0,
+   "average": 31.6,
+   "average|worn": 63.1,
+   "late fusion": 33.2,
+   "late fusion|worn": 81.2,
+   "late fusion + cut": 37.5,
+   "late fusion + cut|worn": 67.4,
+   "gated network": 42.3,
+   "gated network|worn": 57.4,
+   "late fusion, no photo": 32.1,
+   "late fusion, no photo|worn": 94.6,
+   "late fusion, old photo": 36.3,
+   "late fusion, old photo|worn": 87.1,
+   "average, old photo": 38.2,
+   "average, old photo|worn": 73.4,
+   "control: other tool": 47.8,
+   "control: other tool|worn": 110.3,
+   "control: other tool (average)": 41.8,
+   "control: other tool (average)|worn": 76.8,
+   "control: other tool (photo model)": 59.7,
+   "control: other tool (photo model)|worn": 90.7,
+   "control: other stage": 39.9,
+   "control: other stage|worn": 94.4,
+   "control: other stage (average)": 39.9,
+   "control: other stage (average)|worn": 77.6,
+   "control: other stage (photo model)": 49.8,
+   "control: other stage (photo model)|worn": 79.0,
+   "control: silent sensors": 78.0,
+   "control: silent sensors|worn": 61.5,
+   "control: silent sensors (average)": 31.8,
+   "control: silent sensors (average)|worn": 52.4
+  },
+  "3": {
+   "mean": 87.4,
+   "mean|worn": 115.5,
+   "cut number": 78.9,
+   "cut number|worn": 88.0,
+   "sensors": 83.1,
+   "sensors|worn": 37.9,
+   "photo": 59.6,
+   "photo|worn": 171.8,
+   "opencv": 67.3,
+   "opencv|worn": 93.0,
+   "average": 66.1,
+   "average|worn": 104.9,
+   "late fusion": 56.5,
+   "late fusion|worn": 92.9,
+   "late fusion + cut": 55.8,
+   "late fusion + cut|worn": 44.2,
+   "gated network": 52.1,
+   "gated network|worn": 73.4,
+   "late fusion, no photo": 87.1,
+   "late fusion, no photo|worn": 44.8,
+   "late fusion, old photo": 69.3,
+   "late fusion, old photo|worn": 65.7,
+   "average, old photo": 75.5,
+   "average, old photo|worn": 107.6,
+   "control: other tool": 83.2,
+   "control: other tool|worn": 80.5,
+   "control: other tool (average)": 82.8,
+   "control: other tool (average)|worn": 83.2,
+   "control: other tool (photo model)": 85.5,
+   "control: other tool (photo model)|worn": 133.6,
+   "control: other stage": 59.9,
+   "control: other stage|worn": 98.4,
+   "control: other stage (average)": 71.6,
+   "control: other stage (average)|worn": 115.9,
+   "control: other stage (photo model)": 64.1,
+   "control: other stage (photo model)|worn": 193.8,
+   "control: silent sensors": 59.2,
+   "control: silent sensors|worn": 181.6,
+   "control: silent sensors (average)": 59.6,
+   "control: silent sensors (average)|worn": 171.8
+  },
+  "4": {
+   "mean": 75.2,
+   "mean|worn": 60.9,
+   "cut number": 73.0,
+   "cut number|worn": 31.5,
+   "sensors": 37.9,
+   "sensors|worn": 38.8,
+   "photo": 40.8,
+   "photo|worn": 39.5,
+   "opencv": 47.0,
+   "opencv|worn": 42.1,
+   "average": 37.3,
+   "average|worn": 23.9,
+   "late fusion": 26.2,
+   "late fusion|worn": 84.0,
+   "late fusion + cut": 28.2,
+   "late fusion + cut|worn": 81.2,
+   "gated network": 20.7,
+   "gated network|worn": 54.9,
+   "late fusion, no photo": 42.1,
+   "late fusion, no photo|worn": 63.1,
+   "late fusion, old photo": 31.3,
+   "late fusion, old photo|worn": 76.7,
+   "average, old photo": 41.8,
+   "average, old photo|worn": 31.5,
+   "control: other tool": 44.1,
+   "control: other tool|worn": 72.7,
+   "control: other tool (average)": 52.6,
+   "control: other tool (average)|worn": 46.4,
+   "control: other tool (photo model)": 78.1,
+   "control: other tool (photo model)|worn": 83.5,
+   "control: other stage": 42.5,
+   "control: other stage|worn": 67.0,
+   "control: other stage (average)": 47.8,
+   "control: other stage (average)|worn": 60.8,
+   "control: other stage (photo model)": 74.0,
+   "control: other stage (photo model)|worn": 117.3,
+   "control: silent sensors": 44.4,
+   "control: silent sensors|worn": 39.0,
+   "control: silent sensors (average)": 40.8,
+   "control: silent sensors (average)|worn": 39.5
+  },
+  "5": {
+   "mean": 167.1,
+   "mean|worn": 216.3,
+   "cut number": 162.5,
+   "cut number|worn": 215.0,
+   "sensors": 104.3,
+   "sensors|worn": 136.6,
+   "photo": 122.1,
+   "photo|worn": 143.9,
+   "opencv": 130.1,
+   "opencv|worn": 117.9,
+   "average": 112.9,
+   "average|worn": 140.3,
+   "late fusion": 107.2,
+   "late fusion|worn": 137.5,
+   "late fusion + cut": 110.0,
+   "late fusion + cut|worn": 144.6,
+   "gated network": 107.0,
+   "gated network|worn": 140.3,
+   "late fusion, no photo": 118.3,
+   "late fusion, no photo|worn": 156.8,
+   "late fusion, old photo": 107.5,
+   "late fusion, old photo|worn": 141.5,
+   "average, old photo": 107.4,
+   "average, old photo|worn": 136.5,
+   "control: other tool": 126.6,
+   "control: other tool|worn": 165.2,
+   "control: other tool (average)": 137.3,
+   "control: other tool (average)|worn": 178.3,
+   "control: other tool (photo model)": 172.4,
+   "control: other tool (photo model)|worn": 220.6,
+   "control: other stage": 110.8,
+   "control: other stage|worn": 142.3,
+   "control: other stage (average)": 127.2,
+   "control: other stage (average)|worn": 151.2,
+   "control: other stage (photo model)": 153.4,
+   "control: other stage (photo model)|worn": 168.4,
+   "control: silent sensors": 149.9,
+   "control: silent sensors|worn": 183.5,
+   "control: silent sensors (average)": 122.1,
+   "control: silent sensors (average)|worn": 143.9
+  },
+  "8": {
+   "mean": 81.8,
+   "mean|worn": 49.8,
+   "cut number": 86.6,
+   "cut number|worn": 63.6,
+   "sensors": 38.1,
+   "sensors|worn": 127.9,
+   "photo": 34.2,
+   "photo|worn": 72.5,
+   "opencv": 15.4,
+   "opencv|worn": 91.8,
+   "average": 35.5,
+   "average|worn": 100.2,
+   "late fusion": 21.8,
+   "late fusion|worn": 122.5,
+   "late fusion + cut": 26.4,
+   "late fusion + cut|worn": 115.6,
+   "gated network": 16.6,
+   "gated network|worn": 128.1,
+   "late fusion, no photo": 39.5,
+   "late fusion, no photo|worn": 106.3,
+   "late fusion, old photo": 26.8,
+   "late fusion, old photo|worn": 126.2,
+   "average, old photo": 39.0,
+   "average, old photo|worn": 109.1,
+   "control: other tool": 45.9,
+   "control: other tool|worn": 108.9,
+   "control: other tool (average)": 60.2,
+   "control: other tool (average)|worn": 94.0,
+   "control: other tool (photo model)": 86.2,
+   "control: other tool (photo model)|worn": 60.1,
+   "control: other stage": 25.4,
+   "control: other stage|worn": 131.3,
+   "control: other stage (average)": 36.2,
+   "control: other stage (average)|worn": 111.7,
+   "control: other stage (photo model)": 38.3,
+   "control: other stage (photo model)|worn": 95.4,
+   "control: silent sensors": 45.0,
+   "control: silent sensors|worn": 76.7,
+   "control: silent sensors (average)": 34.2,
+   "control: silent sensors (average)|worn": 72.5
+  },
+  "11": {
+   "mean": 58.0,
+   "mean|worn": 98.6,
+   "cut number": 56.2,
+   "cut number|worn": 71.5,
+   "sensors": 31.8,
+   "sensors|worn": 71.6,
+   "photo": 31.0,
+   "photo|worn": 93.3,
+   "opencv": 59.4,
+   "opencv|worn": 157.2,
+   "average": 25.7,
+   "average|worn": 61.1,
+   "late fusion": 32.7,
+   "late fusion|worn": 69.1,
+   "late fusion + cut": 28.8,
+   "late fusion + cut|worn": 72.6,
+   "gated network": 26.8,
+   "gated network|worn": 82.1,
+   "late fusion, no photo": 40.8,
+   "late fusion, no photo|worn": 90.2,
+   "late fusion, old photo": 30.0,
+   "late fusion, old photo|worn": 76.9,
+   "average, old photo": 30.9,
+   "average, old photo|worn": 64.2,
+   "control: other tool": 49.7,
+   "control: other tool|worn": 101.5,
+   "control: other tool (average)": 44.8,
+   "control: other tool (average)|worn": 77.1,
+   "control: other tool (photo model)": 73.3,
+   "control: other tool (photo model)|worn": 118.3,
+   "control: other stage": 46.0,
+   "control: other stage|worn": 101.2,
+   "control: other stage (average)": 38.6,
+   "control: other stage (average)|worn": 83.6,
+   "control: other stage (photo model)": 65.0,
+   "control: other stage (photo model)|worn": 138.5,
+   "control: silent sensors": 27.1,
+   "control: silent sensors|worn": 93.8,
+   "control: silent sensors (average)": 31.0,
+   "control: silent sensors (average)|worn": 93.3
+  },
+  "12": {
+   "mean": 108.3,
+   "mean|worn": 145.3,
+   "cut number": 100.7,
+   "cut number|worn": 146.9,
+   "sensors": 53.4,
+   "sensors|worn": 19.3,
+   "photo": 88.4,
+   "photo|worn": 124.1,
+   "opencv": 113.2,
+   "opencv|worn": 151.9,
+   "average": 64.3,
+   "average|worn": 68.8,
+   "late fusion": 76.6,
+   "late fusion|worn": 81.0,
+   "late fusion + cut": 63.2,
+   "late fusion + cut|worn": 62.8,
+   "gated network": 60.1,
+   "gated network|worn": 79.4,
+   "late fusion, no photo": 84.7,
+   "late fusion, no photo|worn": 77.0,
+   "late fusion, old photo": 93.2,
+   "late fusion, old photo|worn": 88.2,
+   "average, old photo": 80.5,
+   "average, old photo|worn": 69.7,
+   "control: other tool": 103.2,
+   "control: other tool|worn": 111.2,
+   "control: other tool (average)": 80.2,
+   "control: other tool (average)|worn": 82.9,
+   "control: other tool (photo model)": 116.6,
+   "control: other tool (photo model)|worn": 152.3,
+   "control: other stage": 124.5,
+   "control: other stage|worn": 116.4,
+   "control: other stage (average)": 90.4,
+   "control: other stage (average)|worn": 89.2,
+   "control: other stage (photo model)": 131.9,
+   "control: other stage (photo model)|worn": 164.9,
+   "control: silent sensors": 79.1,
+   "control: silent sensors|worn": 107.9,
+   "control: silent sensors (average)": 88.4,
+   "control: silent sensors (average)|worn": 124.1
+  },
+  "13": {
+   "mean": 36.3,
+   "mean|worn": NaN,
+   "cut number": 20.8,
+   "cut number|worn": NaN,
+   "sensors": 25.4,
+   "sensors|worn": NaN,
+   "photo": 81.9,
+   "photo|worn": NaN,
+   "opencv": 42.5,
+   "opencv|worn": NaN,
+   "average": 32.8,
+   "average|worn": NaN,
+   "late fusion": 25.0,
+   "late fusion|worn": NaN,
+   "late fusion + cut": 23.1,
+   "late fusion + cut|worn": NaN,
+   "gated network": 26.1,
+   "gated network|worn": NaN,
+   "late fusion, no photo": 33.4,
+   "late fusion, no photo|worn": NaN,
+   "late fusion, old photo": 19.2,
+   "late fusion, old photo|worn": NaN,
+   "average, old photo": 26.0,
+   "average, old photo|worn": NaN,
+   "control: other tool": 43.1,
+   "control: other tool|worn": NaN,
+   "control: other tool (average)": 33.0,
+   "control: other tool (average)|worn": NaN,
+   "control: other tool (photo model)": 59.1,
+   "control: other tool (photo model)|worn": NaN,
+   "control: other stage": 29.2,
+   "control: other stage|worn": NaN,
+   "control: other stage (average)": 35.6,
+   "control: other stage (average)|worn": NaN,
+   "control: other stage (photo model)": 85.0,
+   "control: other stage (photo model)|worn": NaN,
+   "control: silent sensors": 109.8,
+   "control: silent sensors|worn": NaN,
+   "control: silent sensors (average)": 81.9,
+   "control: silent sensors (average)|worn": NaN
+  },
+  "16": {
+   "mean": 52.5,
+   "mean|worn": 90.2,
+   "cut number": 31.1,
+   "cut number|worn": 63.0,
+   "sensors": 46.8,
+   "sensors|worn": 64.1,
+   "photo": 74.6,
+   "photo|worn": 34.7,
+   "opencv": 129.7,
+   "opencv|worn": 70.2,
+   "average": 43.0,
+   "average|worn": 29.1,
+   "late fusion": 41.9,
+   "late fusion|worn": 40.7,
+   "late fusion + cut": 43.7,
+   "late fusion + cut|worn": 50.3,
+   "gated network": 44.8,
+   "gated network|worn": 49.5,
+   "late fusion, no photo": 58.9,
+   "late fusion, no photo|worn": 102.3,
+   "late fusion, old photo": 34.1,
+   "late fusion, old photo|worn": 33.3,
+   "average, old photo": 37.0,
+   "average, old photo|worn": 21.8,
+   "control: other tool": 65.7,
+   "control: other tool|worn": 105.7,
+   "control: other tool (average)": 56.0,
+   "control: other tool (average)|worn": 85.3,
+   "control: other tool (photo model)": 76.8,
+   "control: other tool (photo model)|worn": 117.2,
+   "control: other stage": 44.4,
+   "control: other stage|worn": 41.8,
+   "control: other stage (average)": 50.0,
+   "control: other stage (average)|worn": 36.8,
+   "control: other stage (photo model)": 80.0,
+   "control: other stage (photo model)|worn": 22.4,
+   "control: silent sensors": 67.2,
+   "control: silent sensors|worn": 26.5,
+   "control: silent sensors (average)": 74.6,
+   "control: silent sensors (average)|worn": 34.7
+  }
+ },
+ "runs": [
+  {
+   "seed": 0,
+   "sensors": 52.66,
+   "photo": 62.7,
+   "late fusion": 53.58
+  },
+  {
+   "seed": 1,
+   "sensors": 49.26,
+   "photo": 62.7,
+   "late fusion": 43.02
+  },
+  {
+   "seed": 2,
+   "sensors": 50.99,
+   "photo": 62.7,
+   "late fusion": 42.43
+  },
+  {
+   "seed": 3,
+   "sensors": 51.35,
+   "photo": 62.7,
+   "late fusion": 46.48
+  },
+  {
+   "seed": 4,
+   "sensors": 49.2,
+   "photo": 62.7,
+   "late fusion": 48.42
+  }
+ ],
+ "shuffled": {
+  "mean": 73.2,
+  "sensors": 71.7,
+  "photo": 70.9,
+  "late fusion": 72.1
+ },
+ "planted_leak": "r.s.planted ranks the label almost perfectly across tools",
+ "checks": {
+  "photo of another tool hurts": true,
+  "photo of another stage hurts": true,
+  "both hurt the kept average": true,
+  "blank photo hurts": true,
+  "shuffled labels remove skill": true,
+  "planted leak is caught": true
+ },
+ "features": "84b30d0ef48404f34cbc3c536b69d7a12a79619f2c8efcc63045614b7fa681b3",
+ "split": "33ca6d67c8b5c6b03b24b7a59c9cd38c1e15513869d87fd1a015ab470ebe2424"
+}

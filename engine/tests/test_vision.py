@@ -74,6 +74,17 @@ def test_relighting_removes_colour_and_level():
     assert (a[..., 0] == a[..., 2]).all()
 
 
+def test_the_background_cannot_reach_the_encoder():
+    a = locate.crop_edge(photo(), locate.Corner(600, 400, 0.2, 5, True))
+    b = a.copy()
+    b[:80] = 255  # holder and background above the edge
+    b[:, :30] = 0  # background left of the insert
+    kept_a, kept_b = locate.isolate(a, 0.2), locate.isolate(b, 0.2)
+    np.testing.assert_array_equal(kept_a[:60], kept_b[:60])
+    np.testing.assert_array_equal(kept_a[:, :20], kept_b[:, :20])
+    assert np.abs(kept_a[160:220, 150:300].astype(int) - a[160:220, 150:300]).max() <= 1
+
+
 @settings(max_examples=25, deadline=None)
 @given(st.floats(-50, 2800), st.floats(-50, 1900))
 def test_crop_always_has_the_same_size(x, y):

@@ -1,0 +1,233 @@
+{
+ "rule": "latest recording before the photo, at most 1200 s",
+ "total": {
+  "recordings": 1700,
+  "photos": 1680,
+  "paired": 1574,
+  "photos_without_recording": 106,
+  "recordings_without_photo": 126,
+  "labelled_photos": 1662,
+  "published_pairs_checked": 1563,
+  "published_pairs_wrong": 190
+ },
+ "tools": {
+  "1": {
+   "recordings": 97,
+   "photos": 92,
+   "paired": 91,
+   "photos_without_recording": 1,
+   "recordings_without_photo": 6,
+   "labelled_photos": 91,
+   "published_pairs_checked": 91,
+   "published_pairs_wrong": 4,
+   "published_pairs_late_by_cuts": {
+    "1": 4
+   },
+   "median_gap_s": 134.2
+  },
+  "2": {
+   "recordings": 114,
+   "photos": 97,
+   "paired": 96,
+   "photos_without_recording": 1,
+   "recordings_without_photo": 18,
+   "labelled_photos": 97,
+   "published_pairs_checked": 96,
+   "published_pairs_wrong": 0,
+   "published_pairs_late_by_cuts": {},
+   "median_gap_s": 81.4
+  },
+  "3": {
+   "recordings": 105,
+   "photos": 105,
+   "paired": 104,
+   "photos_without_recording": 1,
+   "recordings_without_photo": 1,
+   "labelled_photos": 103,
+   "published_pairs_checked": 104,
+   "published_pairs_wrong": 0,
+   "published_pairs_late_by_cuts": {},
+   "median_gap_s": 92.8
+  },
+  "4": {
+   "recordings": 105,
+   "photos": 104,
+   "paired": 101,
+   "photos_without_recording": 3,
+   "recordings_without_photo": 4,
+   "labelled_photos": 99,
+   "published_pairs_checked": 99,
+   "published_pairs_wrong": 1,
+   "published_pairs_late_by_cuts": {
+    "1": 1
+   },
+   "median_gap_s": 81.8
+  },
+  "5": {
+   "recordings": 68,
+   "photos": 66,
+   "paired": 61,
+   "photos_without_recording": 5,
+   "recordings_without_photo": 7,
+   "labelled_photos": 65,
+   "published_pairs_checked": 61,
+   "published_pairs_wrong": 0,
+   "published_pairs_late_by_cuts": {},
+   "median_gap_s": 92.2
+  },
+  "6": {
+   "recordings": 213,
+   "photos": 148,
+   "paired": 145,
+   "photos_without_recording": 3,
+   "recordings_without_photo": 68,
+   "labelled_photos": 148,
+   "published_pairs_checked": 145,
+   "published_pairs_wrong": 57,
+   "published_pairs_late_by_cuts": {
+    "1": 57
+   },
+   "median_gap_s": 82.6
+  },
+  "7": {
+   "recordings": 102,
+   "photos": 105,
+   "paired": 100,
+   "photos_without_recording": 5,
+   "recordings_without_photo": 2,
+   "labelled_photos": 105,
+   "published_pairs_checked": 97,
+   "published_pairs_wrong": 2,
+   "published_pairs_late_by_cuts": {
+    "1": 2
+   },
+   "median_gap_s": 85.7
+  },
+  "8": {
+   "recordings": 101,
+   "photos": 103,
+   "paired": 100,
+   "photos_without_recording": 3,
+   "recordings_without_photo": 1,
+   "labelled_photos": 102,
+   "published_pairs_checked": 98,
+   "published_pairs_wrong": 43,
+   "published_pairs_late_by_cuts": {
+    "1": 43
+   },
+   "median_gap_s": 82.7
+  },
+  "9": {
+   "recordings": 102,
+   "photos": 103,
+   "paired": 100,
+   "photos_without_recording": 3,
+   "recordings_without_photo": 2,
+   "labelled_photos": 102,
+   "published_pairs_checked": 98,
+   "published_pairs_wrong": 52,
+   "published_pairs_late_by_cuts": {
+    "1": 52
+   },
+   "median_gap_s": 84.1
+  },
+  "10": {
+   "recordings": 102,
+   "photos": 102,
+   "paired": 100,
+   "photos_without_recording": 2,
+   "recordings_without_photo": 2,
+   "labelled_photos": 102,
+   "published_pairs_checked": 98,
+   "published_pairs_wrong": 31,
+   "published_pairs_late_by_cuts": {
+    "1": 31
+   },
+   "median_gap_s": 81.1
+  },
+  "11": {
+   "recordings": 102,
+   "photos": 102,
+   "paired": 100,
+   "photos_without_recording": 2,
+   "recordings_without_photo": 2,
+   "labelled_photos": 101,
+   "published_pairs_checked": 100,
+   "published_pairs_wrong": 0,
+   "published_pairs_late_by_cuts": {},
+   "median_gap_s": 89.0
+  },
+  "12": {
+   "recordings": 53,
+   "photos": 52,
+   "paired": 50,
+   "photos_without_recording": 2,
+   "recordings_without_photo": 3,
+   "labelled_photos": 50,
+   "published_pairs_checked": 50,
+   "published_pairs_wrong": 0,
+   "published_pairs_late_by_cuts": {},
+   "median_gap_s": 100.4
+  },
+  "13": {
+   "recordings": 51,
+   "photos": 53,
+   "paired": 50,
+   "photos_without_recording": 3,
+   "recordings_without_photo": 1,
+   "labelled_photos": 53,
+   "published_pairs_checked": 50,
+   "published_pairs_wrong": 0,
+   "published_pairs_late_by_cuts": {},
+   "median_gap_s": 89.0
+  },
+  "14": {
+   "recordings": 158,
+   "photos": 152,
+   "paired": 152,
+   "photos_without_recording": 0,
+   "recordings_without_photo": 6,
+   "labelled_photos": 148,
+   "published_pairs_checked": 152,
+   "published_pairs_wrong": 0,
+   "published_pairs_late_by_cuts": {},
+   "median_gap_s": 84.7
+  },
+  "15": {
+   "recordings": 51,
+   "photos": 50,
+   "paired": 50,
+   "photos_without_recording": 0,
+   "recordings_without_photo": 1,
+   "labelled_photos": 50,
+   "published_pairs_checked": 50,
+   "published_pairs_wrong": 0,
+   "published_pairs_late_by_cuts": {},
+   "median_gap_s": 84.8
+  },
+  "16": {
+   "recordings": 101,
+   "photos": 99,
+   "paired": 99,
+   "photos_without_recording": 0,
+   "recordings_without_photo": 2,
+   "labelled_photos": 99,
+   "published_pairs_checked": 99,
+   "published_pairs_wrong": 0,
+   "published_pairs_late_by_cuts": {},
+   "median_gap_s": 123.0
+  },
+  "17": {
+   "recordings": 75,
+   "photos": 147,
+   "paired": 75,
+   "photos_without_recording": 72,
+   "recordings_without_photo": 0,
+   "labelled_photos": 147,
+   "published_pairs_checked": 75,
+   "published_pairs_wrong": 0,
+   "published_pairs_late_by_cuts": {},
+   "median_gap_s": 80.2
+  }
+ }
+}
