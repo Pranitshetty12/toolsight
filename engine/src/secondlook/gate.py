@@ -47,6 +47,7 @@ def swapped(lab: Lab, tools: Tools, tool: int, how: str, rng: np.random.Generato
         f["photo_ok"] = False
     elif how == "silent sensors":
         f[lab.s_cols] = np.nan
+        f["dead"] = "acc:test,sound:test,fx:test,fy:test,fz:test"
     return f
 
 

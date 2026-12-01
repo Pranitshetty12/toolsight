@@ -18,7 +18,6 @@ from typing import Any
 import numpy as np
 import pandas as pd
 import xgboost as xgb
-from sklearn.decomposition import PCA
 from sklearn.isotonic import IsotonicRegression
 from sklearn.linear_model import Ridge
 from sklearn.preprocessing import StandardScaler
@@ -36,7 +35,7 @@ XGB_FUSE: dict[str, Any] = {
 }  # fmt: skip
 AGES = (0, 0, 1, 3, 6, 12, 25)  # photo ages each training cut is shown with, besides 'no photo'
 FUSE_COLS = ["sensor", "photo", "has_photo", "age", "sensor_at_photo", "drift", "anchored", "n_dead", "sharp"]
-PHOTO_PCA = 40
+EDGE_FEATURES = 512  # encoder stage 3 over the first two thirds of the edge, the part that cuts
 
 
 def tool_weights(tools: np.ndarray) -> np.ndarray:
@@ -67,17 +66,16 @@ class State:
 
 
 class PhotoModel:
-    def __init__(self, cols: list[str], pca: int | None, alpha: float) -> None:
-        self.cols, self.k, self.alpha = cols, pca, alpha
+    """Ridge on the encoder's edge features and the OpenCV measurements."""
+
+    def __init__(self, cols: list[str], alpha: float) -> None:
+        self.cols, self.alpha = cols, alpha
 
     def fit(self, df: pd.DataFrame, y: np.ndarray, w: np.ndarray) -> PhotoModel:
         x = df[self.cols].to_numpy(float)
         self.fill = np.nan_to_num(np.nanmedian(x, axis=0))
         self.scale = StandardScaler().fit(self._filled(x))
-        z = self.scale.transform(self._filled(x))
-        if self.k:
-            self.pca = PCA(min(self.k, len(z) - 1, z.shape[1]), random_state=0).fit(z)
-            z = self.pca.transform(z)
+        z = np.clip(self.scale.transform(self._filled(x)), -6, 6)
         self.ridge = Ridge(self.alpha).fit(z, y, sample_weight=w)
         self.lo, self.hi = 0.0, float(y.max()) * 1.3
         return self
@@ -87,8 +85,6 @@ class PhotoModel:
 
     def predict(self, df: pd.DataFrame) -> np.ndarray:
         z = np.clip(self.scale.transform(self._filled(df[self.cols].to_numpy(float))), -6, 6)
-        if self.k:
-            z = self.pca.transform(z)
         return np.clip(self.ridge.predict(z), self.lo, self.hi)
 
 
@@ -100,7 +96,7 @@ class Lab:
     sensor_params: dict[str, Any] = field(default_factory=dict)
     use_cut: bool = False
     loss: str = "squared"  # squared | weighted | quantile | asymmetric
-    photo_alpha: float = 300.0
+    photo_alpha: float = 3000.0
     guard: bool = True
     shuffle: bool = False
 
@@ -116,7 +112,7 @@ class Lab:
             c for c in self.df.columns
             if c.startswith(("r.s.", "tr.s.")) and not leakage.BANNED.search(c)
         ]  # fmt: skip
-        self.e_cols = [c for c in self.df.columns if c.startswith("e.")]
+        self.e_cols = [c for c in self.df.columns if c.startswith("e.")][:EDGE_FEATURES]
         self.cv_cols = [c for c in self.df.columns if c.startswith("cv.")]
         self._memo: dict[tuple[str, Tools], Any] = {}
 
@@ -157,8 +153,8 @@ class Lab:
         sensor.fit(pd.concat([xs, gone]), np.r_[y, y], sample_weight=np.r_[w, 0.5 * w])
         p = d[d["photo_ok"]]
         py, pw = p["wear"].to_numpy(float), tool_weights(p["tool"].to_numpy())
-        photo = PhotoModel(self.e_cols, PHOTO_PCA, self.photo_alpha).fit(p, py, pw)
-        opencv = PhotoModel(self.cv_cols, None, 30.0).fit(p, py, pw)
+        photo = PhotoModel(self.e_cols + self.cv_cols, self.photo_alpha).fit(p, py, pw)
+        opencv = PhotoModel(self.cv_cols, 30.0).fit(p, py, pw)
         cut = IsotonicRegression(out_of_bounds="clip").fit(d["cut"].to_numpy(float), y, sample_weight=w)
         return Base(sensor, photo, opencv, cut, float(np.average(y, weights=w)))
 
@@ -236,7 +232,17 @@ class Lab:
             ok = i >= 0
             cuts.append(lab[ok])
             when.append(shots[i[ok]])
-        return self.states(out, np.concatenate(cuts), np.concatenate(when))
+        st = self.states(out, np.concatenate(cuts), np.concatenate(when))
+        # and some with the sensors silent, so a photo on its own can be read
+        mute = np.flatnonzero((st.photo_cut >= 0) & (st.cut - st.photo_cut <= 3))[::3]
+        quiet = st.x.iloc[mute].copy()
+        quiet[["sensor", "sensor_at_photo", "drift", "anchored"]] = np.nan
+        quiet["n_dead"] = 5.0
+        return State(
+            np.r_[st.tool, st.tool[mute]], np.r_[st.cut, st.cut[mute]],
+            np.r_[st.photo_cut, st.photo_cut[mute]],
+            pd.concat([st.x, quiet], ignore_index=True), np.r_[st.y, st.y[mute]],
+        )  # fmt: skip
 
     # ---- fusion ----------------------------------------------------------------------------------
     @property
