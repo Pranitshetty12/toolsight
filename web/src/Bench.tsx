@@ -134,7 +134,7 @@ function Review({ tool, cut }: { tool: number; cut: number }) {
         body: JSON.stringify({ request_id: crypto.randomUUID(), tool, cut, verdict, wear_um: wear === "" ? null : Number(wear) }),
       });
       if (r.ok) setSaid(`Recorded for tool ${tool}, cut ${cut}.`);
-      else if (r.status === 404 || r.status === 503) setSaid("Reviews need the database. Start the app with docker compose up.");
+      else if (r.status === 404 || r.status >= 500) setSaid("Reviews need the database. Start the app with docker compose up.");
       else setSaid("That was not recorded. Wear must be between 0 and 5000 µm.");
     } catch {
       setSaid("The server did not answer, so nothing was recorded.");
