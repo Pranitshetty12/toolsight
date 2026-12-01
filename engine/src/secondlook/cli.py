@@ -57,9 +57,7 @@ def save(name: str, obj: Any, folder: Path | None = None) -> None:
     folder = folder or RESULTS
     folder.mkdir(parents=True, exist_ok=True)
     text = json.dumps(obj, indent=1, default=lambda v: v.item() if hasattr(v, "item") else str(v))
-    (folder / name).write_text(text + "
-", encoding="utf-8", newline="
-")
+    (folder / name).write_text(text + "\n", encoding="utf-8", newline="\n")
 
 
 def shards(kind: str) -> list[dict[str, Any]]:

@@ -45,9 +45,7 @@ def wear_rows(lab: Lab, train: Tools, tool: int, seed: int) -> list[dict[str, An
     lo, hi = b.range(pf, st)
     lo0, hi0 = b.range(pn, none)
     dis = b.disagreement(st)
-    cross = truth.crossings(lab.by[tool][["tool", "cut", "wear_true"]].rename(columns={"wear_true": "wear"}))[
-        tool
-    ]
+    cross = true_crossing(lab, tool)
     rem = b.remaining(pf, st, LIMIT)
     rows = []
     for k in range(len(st.y)):
