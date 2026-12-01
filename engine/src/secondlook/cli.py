@@ -201,6 +201,23 @@ def cmd_serve(a: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_report(a: argparse.Namespace) -> int:
+    from secondlook import report
+
+    say({"written": report.write()})
+    return 0
+
+
+def cmd_tune(a: argparse.Namespace) -> int:
+    from secondlook import frame, tune
+
+    dev = split().development
+    res = tune.run(frame.load(dev), dev)
+    save("tuning.json", res)
+    say(res["tuned minus default, µm"])
+    return 0
+
+
 def cmd_track(a: argparse.Namespace) -> int:
     from secondlook import tracking
 
@@ -366,6 +383,10 @@ def parser() -> argparse.ArgumentParser:
     s.add_argument("--host", default="127.0.0.1")
     s.add_argument("--port", type=int, default=8000)
     s.set_defaults(run=cmd_serve)
+    s = sub.add_parser("tune", help="would tuning help? Optuna inside the training tools")
+    s.set_defaults(run=cmd_tune)
+    s = sub.add_parser("report", help="rebuild docs/RESULTS.md from the result files")
+    s.set_defaults(run=cmd_report)
     s = sub.add_parser("track", help="log result files to a local MLflow store")
     s.add_argument("names", nargs="*", default=["gate", "development", "final"])
     s.set_defaults(run=cmd_track)
