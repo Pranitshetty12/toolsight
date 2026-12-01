@@ -43,6 +43,13 @@ def cmd_ingest(a: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_pack(a: argparse.Namespace) -> int:
+    from secondlook import frame
+
+    say({t: str(frame.pack(t).name) for t in a.tools})
+    return 0
+
+
 def cmd_gate(a: argparse.Namespace) -> int:
     from secondlook import frame, gate
 
@@ -60,6 +67,9 @@ def parser() -> argparse.ArgumentParser:
     s = sub.add_parser("ingest", help="process downloaded sets and audit the pairing")
     s.add_argument("tools", type=int, nargs="*")
     s.set_defaults(run=cmd_ingest)
+    s = sub.add_parser("pack", help="shrink built features into data/features")
+    s.add_argument("tools", type=int, nargs="+")
+    s.set_defaults(run=cmd_pack)
     s = sub.add_parser("gate", help="controls and comparisons on development tools")
     s.add_argument("--seeds", type=int, default=5)
     s.set_defaults(run=cmd_gate)
