@@ -1,0 +1,23 @@
+name: tune
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  tune:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    defaults:
+      run:
+        working-directory: engine
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+      - run: uv sync --frozen
+      - run: uv run secondlook tune
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tuning
+          path: results/tuning.json
+          retention-days: 7
