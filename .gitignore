@@ -1,0 +1,19 @@
+# data is downloaded, never committed (see docs/DATA_CARD.md); the sample is the exception
+data/raw/
+data/zips/
+data/processed/
+.venv/
+__pycache__/
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.hypothesis/
+mlruns/
+runs/
+node_modules/
+web/dist/
+test-results/
+playwright-report/
+.env
+*.log
