@@ -106,7 +106,7 @@ def measure(crop: np.ndarray, corner: Corner) -> Measured:
     ref_sd = float(np.median(np.abs(detail[:, ra:rz])) * 1.48 + 5.0)
     tex = cv2.boxFilter(np.abs(detail), -1, (9, 5))
     tex_ref = np.median(tex[:, ra:rz], axis=1)
-    changed = ((tex - tex_ref[:, None]) > 1.5 * ref_sd).astype(np.uint8)
+    changed = np.asarray((tex - tex_ref[:, None]) > 1.5 * ref_sd, dtype=np.uint8)
     closed = cv2.morphologyEx(changed, cv2.MORPH_CLOSE, np.ones((7, 5), np.uint8))
     # only what touches the edge counts as the wear land
     zone = closed[:, a:z].astype(np.uint8)
@@ -117,8 +117,8 @@ def measure(crop: np.ndarray, corner: Corner) -> Measured:
     # A worn flat reflects the light: rows under the edge that outshine the uncut edge.
     white = (body[:80, a:z] > 175).sum(axis=0).astype(float)
     ref_level = float(np.percentile(body[:, ra:rz], 90))
-    shine = (body[:, a:z] > 1.3 * ref_level).astype(np.uint8)
-    shine = cv2.morphologyEx(shine, cv2.MORPH_OPEN, np.ones((3, 3), np.uint8))
+    above = (body[:, a:z] > 1.3 * ref_level).astype(np.uint8)
+    shine = cv2.morphologyEx(above, cv2.MORPH_OPEN, np.ones((3, 3), np.uint8))
     shine_depth = shine.sum(axis=0).astype(float)
     xs = np.arange(len(edge))
     m, c = np.polyfit(xs[ra:rz], edge[ra:rz], 1)
