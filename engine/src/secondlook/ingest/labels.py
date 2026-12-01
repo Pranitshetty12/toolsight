@@ -51,8 +51,7 @@ def recordings(df: pd.DataFrame) -> pd.DataFrame:
 def photos(df: pd.DataFrame) -> pd.DataFrame:
     """One row per photo. A photo listed twice with different wear is an error, not an average."""
     p = df.dropna(subset=["ImageName"]).copy()
-    spread = p.groupby(["tool", "ImageName"])["wear"].nunique()
-    p["conflicting"] = p.set_index(["tool", "ImageName"]).index.map(spread > 1)
+    p["conflicting"] = p.groupby(["tool", "ImageName"])["wear"].transform("nunique") > 1
     p = p.sort_values(["tool", "image_time"], kind="stable").drop_duplicates(["tool", "ImageName"])
     out = p[["tool", "ImageName", "image_time", "wear", "type", "SensorName", "conflicting"]].rename(
         columns={"ImageName": "image", "SensorName": "published_sensor", "type": "wear_type"}

@@ -85,7 +85,11 @@ def audit(recs: pd.DataFrame, pairs: pd.DataFrame) -> dict[str, Any]:
             "labelled_photos", "published_pairs_checked", "published_pairs_wrong",
         )
     }  # fmt: skip
-    return {"rule": f"latest recording before the photo, at most {MAX_GAP_S} s", "total": total, "tools": tools}
+    return {
+        "rule": f"latest recording before the photo, at most {MAX_GAP_S} s",
+        "total": total,
+        "tools": tools,
+    }
 
 
 def to_json(report: dict[str, Any]) -> str:

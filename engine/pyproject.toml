@@ -73,3 +73,4 @@ files = ["src"]
 testpaths = ["tests"]
 markers = ["container: needs a Postgres server", "data: needs the downloaded data"]
 addopts = "-q"
+filterwarnings = ["ignore:The .generic. unit for NumPy timedelta"]
