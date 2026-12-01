@@ -1,0 +1,83 @@
+{
+ "rows": [
+  {
+   "name": "steel, tested on stainless",
+   "tools": 3,
+   "average": [
+    50.5,
+    33.7,
+    63.7
+   ],
+   "sensors": 41.2,
+   "photo": 92.8,
+   "usual": [
+    46.7,
+    32.8,
+    64.3
+   ],
+   "coverage": 0.935,
+   "cant_tell": 0.223
+  },
+  {
+   "name": "stainless, tested on steel",
+   "tools": 6,
+   "average": [
+    60.4,
+    38.9,
+    85.6
+   ],
+   "sensors": 66.1,
+   "photo": 58.1,
+   "usual": [
+    51.5,
+    31.5,
+    78.0
+   ],
+   "coverage": 0.95,
+   "cant_tell": 0.14
+  },
+  {
+   "name": "all nine, tested on set 1 (cutting settings are not recorded)",
+   "tools": 1,
+   "average": [
+    36.2,
+    36.2,
+    36.2
+   ],
+   "sensors": 31.2,
+   "photo": 52.1,
+   "usual": null,
+   "coverage": 0.904,
+   "cant_tell": 0.99
+  },
+  {
+   "name": "all nine, tested on set 6 (feed was changed during the run)",
+   "tools": 1,
+   "average": [
+    71.6,
+    71.6,
+    71.6
+   ],
+   "sensors": 99.1,
+   "photo": 44.0,
+   "usual": null,
+   "coverage": 0.859,
+   "cant_tell": 0.452
+  },
+  {
+   "name": "all nine, tested on set 17 (more than one insert: a photo shows one of them, the sensors hear all)",
+   "tools": 1,
+   "average": [
+    38.7,
+    38.7,
+    38.7
+   ],
+   "sensors": 63.3,
+   "photo": 41.6,
+   "usual": null,
+   "coverage": 0.923,
+   "cant_tell": 0.027
+  }
+ ],
+ "seeds": 5
+}
