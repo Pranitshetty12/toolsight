@@ -100,7 +100,8 @@ button, input, select { font: inherit; color: inherit; }
 .label { display: inline-flex; align-items: center; gap: 9px; font-weight: 700; white-space: nowrap; }
 .label svg { width: 20px; height: 20px; flex: none; }
 
-.sect { padding-top: 40px; display: grid; gap: 18px; }
+.sect { padding-top: 40px; display: grid; gap: 18px; grid-template-columns: minmax(0, 1fr); }
+details { min-width: 0; }
 .two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px 40px; }
 @media (max-width: 860px) { .two { grid-template-columns: minmax(0, 1fr); } }
 
