@@ -59,6 +59,7 @@ Warning target (85% recall at 70% precision within 10 cuts): **missed**. Develop
 - **Forecasts of remaining cuts** cover the truth only by being about 41 cuts wide. Not useful for planning.
 - **Looking did not pay** at any swept cost against a tuned sensor alarm.
 - **Patch maps failed** their sanity test after the background was removed, and are hidden.
+- **Untuned**: default tree settings. Tuning would have helped (DECISIONS 28) and was checked too late to use.
 - **Unfamiliar material**: trained on steel and tested on stainless, 41.7 µm (26.6 to 57.2); the other way, 58.8 µm (38.2 to
   83.6). CAN'T TELL is said for 22% and 14% of states.
 - **Out-of-scope sets**: Set 1 (a different insert) triggers CAN'T TELL on 99% of states, Set 17 on 3%.
