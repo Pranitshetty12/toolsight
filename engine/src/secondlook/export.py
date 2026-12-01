@@ -7,7 +7,7 @@ import shutil
 from pathlib import Path
 from typing import Any
 
-from secondlook import frame, policy, story
+from secondlook import frame, heat, policy, story
 from secondlook.ingest.labels import read_sets
 from secondlook.models import Lab
 from secondlook.paths import REPO
@@ -60,12 +60,26 @@ def stories(
     return done
 
 
-def media(tools: tuple[int, ...], out: Path = OUT) -> None:
-    """Traces and photos: needs the processed raw data."""
+def media(tools: tuple[int, ...], train: tuple[int, ...] | None, out: Path = OUT) -> None:
+    """Traces, photos and maps: needs the processed raw data."""
+    df = frame.load(tuple(sorted(set(tools) | set(train or ()))))
+    lab, shuffled = Lab(df), Lab(df, shuffle=True, guard=False)
+    maps: dict[int, Any] = {}
+    checks: list[dict[str, float]] = []
+    for t in tools:
+        s = frozenset(train) if train else frozenset(tools) - {t}
+        maps[t], c = heat.tool_maps(lab, shuffled, s, t)
+        checks += c
+        print(f"maps {t}", flush=True)
+    sane = heat.verdict(checks)
+    name = "heat_sanity_final.json" if train else "heat_sanity.json"
+    story.write(sane, RESULTS / name)
     (out / "photos").mkdir(parents=True, exist_ok=True)
     for t in tools:
         f = frame.load_one(t)
         meta: dict[str, Any] = {"trace": story.traces(t, f, out), "photosShipped": True}
+        if sane["shown"]:
+            meta["heat"] = maps[t]
         story.pictures(t, f, out / "photos")
         story.write(meta, out / f"media_{t:02d}.json")
         print(f"media {t}", flush=True)
