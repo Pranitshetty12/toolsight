@@ -21,3 +21,5 @@ Defaults chosen without asking, and why.
 | 15 | No reference photo | Subtracting the tool's first photo, the way sensors use early cuts, did not help (61 to 67 µm). |
 | 16 | Photo quality limits chosen from quality scores only | Scores of 3 or less are visibly out of focus. No wear value was looked at. |
 | 17 | Fusion is also trained on states with silent sensors | The first gate run showed fusion failing badly (150 µm) with sensors silenced, because it had never seen that. |
+| 18 | Kept fusion: the plain average | Preregistered rule: keep the simplest fusion that is not clearly worse. Average minus gated network is +5.9 µm, 95% interval -0.2 to 11.8 over nine tools, so it is not clearly worse (only just), and it is better on worn tools (-9.2, interval -21.4 to 4.8). The average uses the last photo moved on by how far the sensor estimate has moved since. |
+| 19 | High-wear rule, written before the comparison was run | Pick the loss with the lowest worn-tool error for the kept fusion whose overall error is not clearly worse than squared loss (paired by tool). |
