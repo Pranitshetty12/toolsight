@@ -123,8 +123,7 @@ class Bands:
         return out
 
     def novelty(self, raw: np.ndarray) -> np.ndarray:
-        z = np.abs((raw - self.centre) / self.spread)
-        return np.nanmean(np.clip(z, 0, 8), axis=1)
+        return mean_distance(raw, self.centre, self.spread)
 
 
 def raw_matrix(lab: Lab, tools: list[int]) -> tuple[np.ndarray, np.ndarray]:
@@ -133,6 +132,13 @@ def raw_matrix(lab: Lab, tools: list[int]) -> tuple[np.ndarray, np.ndarray]:
     return np.concatenate(parts), np.concatenate(
         [np.full(len(p), t) for p, t in zip(parts, tools, strict=True)]
     )
+
+
+def mean_distance(x: np.ndarray, centre: np.ndarray, spread: np.ndarray) -> np.ndarray:
+    """Mean distance from the training sounds over the channels that are alive."""
+    z = np.clip(np.abs((x - centre) / spread), 0, 8)
+    n = np.isfinite(z).sum(axis=1)
+    return np.asarray(np.where(n > 0, np.nansum(z, axis=1) / np.maximum(n, 1), np.nan))
 
 
 def _stats(x: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
@@ -178,8 +184,7 @@ def _bands(lab: Lab, tools: Tools) -> Bands:
     away = []
     for t in order:
         c, s = _stats(x[gx != t])
-        z = np.nanmean(np.clip(np.abs((x[gx == t] - c) / s), 0, 8), axis=1)
-        away.append(float(np.nanpercentile(z, 90)))
+        away.append(float(np.nanpercentile(mean_distance(x[gx == t], c, s), 90)))
     return Bands(
         scores, weights, low, high, growth, limit, float(np.clip(q_far / max(q_near, 1e-6), 1.0, 3.0)),
         float(max(away)), centre, spread,

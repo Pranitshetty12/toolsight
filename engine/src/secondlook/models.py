@@ -256,6 +256,7 @@ class Lab:
         mute = np.flatnonzero((st.photo_cut >= 0) & (st.cut - st.photo_cut <= 3))[::3]
         quiet = st.x.iloc[mute].copy()
         quiet[["sensor", "sensor_at_photo", "drift", "anchored"]] = np.nan
+        quiet = quiet.astype(float)
         quiet["n_dead"] = 5.0
         return State(
             np.r_[st.tool, st.tool[mute]], np.r_[st.cut, st.cut[mute]],
