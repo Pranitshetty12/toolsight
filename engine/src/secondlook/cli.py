@@ -201,6 +201,13 @@ def cmd_serve(a: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_track(a: argparse.Namespace) -> int:
+    from secondlook import tracking
+
+    say(tracking.log(a.names))
+    return 0
+
+
 MODELS = REPO / "models"
 
 
@@ -359,6 +366,9 @@ def parser() -> argparse.ArgumentParser:
     s.add_argument("--host", default="127.0.0.1")
     s.add_argument("--port", type=int, default=8000)
     s.set_defaults(run=cmd_serve)
+    s = sub.add_parser("track", help="log result files to a local MLflow store")
+    s.add_argument("names", nargs="*", default=["gate", "development", "final"])
+    s.set_defaults(run=cmd_track)
     s = sub.add_parser("train", help="fit on all development tools, check, and promote")
     s.set_defaults(run=cmd_train)
     s = sub.add_parser("rollback", help="make the previous model version live again")

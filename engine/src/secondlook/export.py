@@ -89,6 +89,7 @@ def index(out: Path = OUT) -> dict[str, Any]:
     files = sorted(out.glob("tool_*.json"))
     stories = [json.loads(f.read_text(encoding="utf-8")) for f in files]
     dev = [s for s in stories if s["role"] == "development"]
+
     def trust_in(name: str) -> Any:
         f = RESULTS / name
         return json.loads(f.read_text(encoding="utf-8"))["coverage"].get("trust") if f.exists() else None
