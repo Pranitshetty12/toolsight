@@ -16,7 +16,7 @@ def get(name: str) -> dict[str, Any] | None:
 
 
 def span(v: list[Any]) -> str:
-    return f"{v[0]} ({v[1]} to {v[2]})"
+    return "not applicable" if v[0] is None else f"{v[0]} ({v[1]} to {v[2]})"
 
 
 def table(head: list[str], rows: list[list[Any]]) -> str:

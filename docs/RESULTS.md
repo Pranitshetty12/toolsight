@@ -227,12 +227,12 @@ Coverage of the 90% range.
 | photo every cut, limit 200, horizon 5 | 0.0 (0.0 to 0.0) | 0.0 (0.0 to 0.0) | 1 | 1.0 | 19.6 |
 | photo every cut, limit 200, horizon 20 | 0.229 (0.229 to 0.229) | 0.033 (0.0 to 0.5) | 1 | 0.0 | 28.1 |
 | photo every cut, limit 150, horizon 10 | 0.82 (0.6 to 1.0) | 0.053 (0.0 to 0.141) | 2 | 0.0 | 58.9 |
-| photo every cut, limit 300, horizon 10 | nan (nan to nan) | 0.0 (0.0 to 0.0) | 0 | 0.0 | 6.7 |
+| photo every cut, limit 300, horizon 10 | not applicable | 0.0 (0.0 to 0.0) | 0 | 0.0 | 6.7 |
 | no photos, limit 200, horizon 10 | 0.0 (0.0 to 0.0) | 0.0 (0.0 to 0.0) | 1 | 1.0 | 25.2 |
 | no photos, limit 200, horizon 5 | 0.0 (0.0 to 0.0) | 0.0 (0.0 to 0.0) | 1 | 1.0 | 19.8 |
 | no photos, limit 200, horizon 20 | 0.0 (0.0 to 0.0) | 0.0 (0.0 to 0.0) | 1 | 1.0 | 33.6 |
 | no photos, limit 150, horizon 10 | 0.55 (0.0 to 1.0) | 0.035 (0.0 to 0.072) | 2 | 1.0 | 61.1 |
-| no photos, limit 300, horizon 10 | nan (nan to nan) | 0.0 (0.0 to 0.0) | 0 | 0.0 | 6.8 |
+| no photos, limit 300, horizon 10 | not applicable | 0.0 (0.0 to 0.0) | 0 | 0.0 | 6.8 |
 
 | rule | cost per tool | photos per tool | worn cuts per tool | unused cuts per tool | worn tools missed |
 |---|---|---|---|---|---|
