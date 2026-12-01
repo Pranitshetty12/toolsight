@@ -6,7 +6,7 @@
     "dev": "vite --port 5199",
     "build": "tsc -p . && vite build",
     "preview": "vite preview --port 5199",
-    "test": "vitest run",
+    "test": "vitest run --dir src",
     "e2e": "playwright test",
     "colors": "node scripts/check-colors.mjs"
   },
