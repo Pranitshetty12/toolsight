@@ -115,14 +115,19 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--only", nargs="*", help="file names to fetch")
     a = p.parse_args(argv)
     manifest = SOURCES / f"{a.dataset}.json"
+    failed: list[str] = []
     with httpx.Client(timeout=httpx.Timeout(60, read=120)) as client:
         for f in load_manifest(manifest):
             if a.only and f.name not in a.only:
                 continue
             folder = ZIPS if f.name.endswith(".zip") else RAW / a.dataset
             print(f"{f.name} ({f.size / 1e6:.0f} MB)", flush=True)
-            fetch(f, folder, client)
-    return 0
+            try:
+                fetch(f, folder, client)
+            except ChecksumError as exc:
+                failed.append(str(exc))
+                print(f"  {exc}", file=sys.stderr, flush=True)
+    return 1 if failed else 0
 
 
 if __name__ == "__main__":
