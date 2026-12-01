@@ -7,6 +7,7 @@ check that the browser reaches the same ones.
 
 from __future__ import annotations
 
+import itertools
 import json
 from pathlib import Path
 from typing import Any
@@ -17,7 +18,7 @@ import pandas as pd
 import polars as pl
 import xgboost as xgb
 
-from secondlook import calibrate, policy, truth
+from secondlook import calibrate, evaluate, policy, truth
 from secondlook.models import Lab, Tools
 from secondlook.paths import PROCESSED
 from secondlook.sensors import features as sf
@@ -68,19 +69,16 @@ def states(t: policy.Table) -> dict[str, Any]:
     }  # fmt: skip
 
 
-def replays(t: policy.Table, cross: int | None) -> list[dict[str, Any]]:
+def replays(t: policy.Table, cross: int | None, cautions: tuple[float, ...]) -> list[dict[str, Any]]:
     out = []
     for c in COST_SETS:
         costs = policy.Costs(**c)
-        for look in ("policy", "never", "always", "every"):
-            o = policy.replay(t, cross, costs, look, look)
-            out.append(
-                {
-                    "costs": costs.__dict__, "look": look, "cost": round(o.cost, 4), "photos": o.photos,
-                    "changeAt": o.change_at, "worn": o.worn_cuts, "unused": o.unused_cuts,
-                    "missed": o.missed, "log": [list(v) for v in o.log],
-                }
-            )  # fmt: skip
+        for look, k in itertools.product(("policy", "never", "always", "every"), cautions):
+            o = policy.replay(t, cross, costs, look, look, caution=k)
+            row: dict[str, Any] = {"caution": k, "costs": costs.__dict__, "look": look, "photos": o.photos}
+            row |= {"cost": round(o.cost, 4), "changeAt": o.change_at, "worn": o.worn_cuts}
+            row |= {"unused": o.unused_cuts, "missed": o.missed, "log": [list(v) for v in o.log]}
+            out.append(row)
     return out
 
 
@@ -135,7 +133,9 @@ def tool_story(lab: Lab, tools: Tools, tool: int, role: str, material: str, rpm:
     out = lab.outputs(tools, tool)
     push = channel_push(lab, tools, tool)
     b = calibrate.bands(lab, tools)
+    care = policy.choose_caution(evaluate.train_tables(lab, tools), policy.Costs())
     return {
+        "caution": care,
         "tool": tool, "role": role, "material": material, "rpm": None if np.isnan(rpm) else rpm,
         "trainedOn": sorted(tools), "n": t.n_cuts, "limit": truth.MAIN_LIMIT, "cross": cross,
         "wear": r(f["wear_true"].to_numpy(float)), "wearType": f["wear_type"].fillna("").tolist(),
@@ -149,7 +149,7 @@ def tool_story(lab: Lab, tools: Tools, tool: int, role: str, material: str, rpm:
         "opencv": r(out["opencv"].to_numpy(float)), "cutModel": r(out["cut_model"].to_numpy(float)),
         "push": [r(row) for row in push], "pushNames": [*CHANNELS, "between channels"],
         "gapLimit": round(b.gap_limit, 1), "inflate": round(b.inflate, 2),
-        "states": states(t), "replays": replays(t, cross),
+        "states": states(t), "replays": replays(t, cross, (1.0,) if care == 1.0 else (1.0, care)),
     }  # fmt: skip
 
 

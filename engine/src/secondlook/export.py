@@ -26,12 +26,21 @@ def landing(stories: list[dict[str, Any]]) -> dict[str, Any]:
     for s in stories:
         if s["cross"] is None:
             continue
-        run = next(r for r in s["replays"] if r["look"] == "policy" and r["costs"] == policy.Costs().__dict__)
+        run = next(
+            r for r in s["replays"]
+            if r["look"] == "policy" and r["caution"] == s["caution"]
+            and r["costs"] == policy.Costs().__dict__
+        )  # fmt: skip
         scored.append((run["cost"], s["tool"]))
     scored.sort()
     wrong = scored.pop()
     right = scored[len(scored) // 2]
-    return {"rule": landing.__doc__, "right": right[1], "wrong": wrong[1], "costs": dict(scored + [wrong])}
+    return {
+        "rule": landing.__doc__,
+        "right": right[1],
+        "wrong": wrong[1],
+        "costs": {str(t): c for c, t in [*scored, wrong]},
+    }
 
 
 def run(
@@ -61,7 +70,7 @@ def index(out: Path = OUT) -> dict[str, Any]:
     dev = [s for s in stories if s["role"] == "development"]
     idx = {
         "tools": [
-            {k: s[k] for k in ("tool", "role", "material", "n", "cross", "limit", "photosShipped")}
+            {k: s[k] for k in ("tool", "role", "material", "n", "cross", "limit", "caution", "photosShipped")}
             for s in stories
         ],
         "landing": landing(dev),
