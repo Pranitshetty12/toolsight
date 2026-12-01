@@ -72,11 +72,11 @@ class PhotoModel:
 
     def fit(self, df: pd.DataFrame, y: np.ndarray, w: np.ndarray) -> PhotoModel:
         x = df[self.cols].to_numpy(float)
-        self.fill = np.nanmedian(x, axis=0)
+        self.fill = np.nan_to_num(np.nanmedian(x, axis=0))
         self.scale = StandardScaler().fit(self._filled(x))
         z = self.scale.transform(self._filled(x))
         if self.k:
-            self.pca = PCA(min(self.k, len(z) - 1), random_state=0).fit(z)
+            self.pca = PCA(min(self.k, len(z) - 1, z.shape[1]), random_state=0).fit(z)
             z = self.pca.transform(z)
         self.ridge = Ridge(self.alpha).fit(z, y, sample_weight=w)
         self.lo, self.hi = 0.0, float(y.max()) * 1.3
