@@ -1,0 +1,1348 @@
+{
+ "tools": [
+  7,
+  9,
+  10,
+  14,
+  15
+ ],
+ "seeds": [
+  0,
+  1,
+  2,
+  3,
+  4
+ ],
+ "wear": {
+  "rows": 497,
+  "mae": {
+   "all": {
+    "cut number": {
+     "mean": 96.6,
+     "low": 66.0,
+     "high": 118.4,
+     "tools": 5
+    },
+    "sensors": {
+     "mean": 72.0,
+     "low": 52.3,
+     "high": 91.8,
+     "tools": 5
+    },
+    "photo": {
+     "mean": 56.4,
+     "low": 39.6,
+     "high": 75.1,
+     "tools": 5
+    },
+    "opencv": {
+     "mean": 63.8,
+     "low": 37.9,
+     "high": 89.7,
+     "tools": 5
+    },
+    "average": {
+     "mean": 62.8,
+     "low": 48.4,
+     "high": 77.0,
+     "tools": 5
+    },
+    "late fusion": {
+     "mean": 51.7,
+     "low": 29.1,
+     "high": 73.5,
+     "tools": 5
+    },
+    "no photo": {
+     "mean": 72.0,
+     "low": 52.3,
+     "high": 91.8,
+     "tools": 5
+    },
+    "old photo": {
+     "mean": 65.6,
+     "low": 49.4,
+     "high": 81.7,
+     "tools": 5
+    }
+   },
+   "worn": {
+    "cut number": {
+     "mean": 67.5,
+     "low": 38.0,
+     "high": 97.0,
+     "tools": 2
+    },
+    "sensors": {
+     "mean": 132.3,
+     "low": 112.4,
+     "high": 152.2,
+     "tools": 2
+    },
+    "photo": {
+     "mean": 113.0,
+     "low": 70.6,
+     "high": 155.3,
+     "tools": 2
+    },
+    "opencv": {
+     "mean": 151.1,
+     "low": 131.4,
+     "high": 170.8,
+     "tools": 2
+    },
+    "average": {
+     "mean": 122.6,
+     "low": 91.5,
+     "high": 153.8,
+     "tools": 2
+    },
+    "late fusion": {
+     "mean": 140.9,
+     "low": 108.7,
+     "high": 173.1,
+     "tools": 2
+    },
+    "no photo": {
+     "mean": 132.3,
+     "low": 112.4,
+     "high": 152.2,
+     "tools": 2
+    },
+    "old photo": {
+     "mean": 116.3,
+     "low": 84.1,
+     "high": 148.5,
+     "tools": 2
+    }
+   },
+   "not worn": {
+    "cut number": {
+     "mean": 96.8,
+     "low": 66.6,
+     "high": 118.5,
+     "tools": 5
+    },
+    "sensors": {
+     "mean": 70.3,
+     "low": 52.3,
+     "high": 88.4,
+     "tools": 5
+    },
+    "photo": {
+     "mean": 54.3,
+     "low": 36.8,
+     "high": 72.9,
+     "tools": 5
+    },
+    "opencv": {
+     "mean": 61.2,
+     "low": 37.7,
+     "high": 83.8,
+     "tools": 5
+    },
+    "average": {
+     "mean": 60.4,
+     "low": 45.8,
+     "high": 74.9,
+     "tools": 5
+    },
+    "late fusion": {
+     "mean": 49.2,
+     "low": 28.0,
+     "high": 68.5,
+     "tools": 5
+    },
+    "no photo": {
+     "mean": 70.3,
+     "low": 52.3,
+     "high": 88.4,
+     "tools": 5
+    },
+    "old photo": {
+     "mean": 64.1,
+     "low": 48.0,
+     "high": 80.1,
+     "tools": 5
+    }
+   }
+  },
+  "bias_worn": {
+   "cut number": -67.5,
+   "sensors": -132.3,
+   "photo": -113.0,
+   "opencv": -151.1,
+   "average": -122.6,
+   "late fusion": -140.9,
+   "no photo": -132.3,
+   "old photo": -116.1
+  },
+  "by_type": {
+   "adhesion": {
+    "cut number": 73.1,
+    "sensors": 57.9,
+    "photo": 47.0,
+    "opencv": 60.7,
+    "average": 50.5,
+    "late fusion": 47.6,
+    "no photo": 57.9,
+    "old photo": 49.1,
+    "photos": 82,
+    "tools": 5
+   },
+   "flank_wear": {
+    "cut number": 99.9,
+    "sensors": 71.3,
+    "photo": 57.4,
+    "opencv": 59.2,
+    "average": 62.7,
+    "late fusion": 50.5,
+    "no photo": 71.3,
+    "old photo": 67.1,
+    "photos": 415,
+    "tools": 5
+   }
+  },
+  "per_tool": {
+   "7": {
+    "cut number": 118.7,
+    "sensors": 46.9,
+    "photo": 60.6,
+    "opencv": 36.6,
+    "average": 53.6,
+    "late fusion": 30.5,
+    "no photo": 46.9,
+    "old photo": 52.4,
+    "photos": 100
+   },
+   "9": {
+    "cut number": 89.9,
+    "sensors": 46.6,
+    "photo": 26.2,
+    "opencv": 93.3,
+    "average": 36.3,
+    "late fusion": 13.8,
+    "no photo": 46.6,
+    "old photo": 37.9,
+    "photos": 100
+   },
+   "10": {
+    "cut number": 120.2,
+    "sensors": 100.1,
+    "photo": 58.7,
+    "opencv": 60.1,
+    "average": 79.4,
+    "late fusion": 73.5,
+    "no photo": 100.1,
+    "old photo": 87.0,
+    "photos": 100
+   },
+   "14": {
+    "cut number": 114.0,
+    "sensors": 74.4,
+    "photo": 90.0,
+    "opencv": 28.0,
+    "average": 81.7,
+    "late fusion": 61.3,
+    "no photo": 74.4,
+    "old photo": 84.1,
+    "photos": 148
+   },
+   "15": {
+    "cut number": 40.0,
+    "sensors": 92.2,
+    "photo": 46.6,
+    "opencv": 101.0,
+    "average": 63.0,
+    "late fusion": 79.7,
+    "no photo": 92.2,
+    "old photo": 66.5,
+    "photos": 49
+   }
+  },
+  "best_single": "photo",
+  "gain": {
+   "average - cut number": [
+    -33.8,
+    -55.6,
+    -5.1
+   ],
+   "average - sensors": [
+    -9.2,
+    -22.0,
+    3.4
+   ],
+   "average - photo": [
+    6.4,
+    -3.8,
+    16.8
+   ],
+   "average - late fusion": [
+    11.0,
+    -4.2,
+    22.3
+   ],
+   "average - opencv": [
+    -1.0,
+    -34.6,
+    32.6
+   ]
+  },
+  "runs": [
+   {
+    "seed": 0,
+    "cut number": 96.57,
+    "sensors": 71.07,
+    "photo": 56.42,
+    "opencv": 63.81,
+    "average": 62.31,
+    "late fusion": 52.73,
+    "no photo": 71.07,
+    "old photo": 64.69
+   },
+   {
+    "seed": 1,
+    "cut number": 96.57,
+    "sensors": 68.69,
+    "photo": 56.42,
+    "opencv": 63.81,
+    "average": 61.11,
+    "late fusion": 47.89,
+    "no photo": 68.69,
+    "old photo": 63.48
+   },
+   {
+    "seed": 2,
+    "cut number": 96.57,
+    "sensors": 74.5,
+    "photo": 56.42,
+    "opencv": 63.81,
+    "average": 64.01,
+    "late fusion": 52.49,
+    "no photo": 74.5,
+    "old photo": 67.24
+   },
+   {
+    "seed": 3,
+    "cut number": 96.57,
+    "sensors": 72.37,
+    "photo": 56.42,
+    "opencv": 63.81,
+    "average": 62.93,
+    "late fusion": 54.48,
+    "no photo": 72.37,
+    "old photo": 66.12
+   },
+   {
+    "seed": 4,
+    "cut number": 96.57,
+    "sensors": 73.52,
+    "photo": 56.42,
+    "opencv": 63.81,
+    "average": 63.58,
+    "late fusion": 51.15,
+    "no photo": 73.52,
+    "old photo": 66.44
+   }
+  ]
+ },
+ "coverage": {
+  "target": 0.9,
+  "all": {
+   "with photo": [
+    0.626,
+    0.368,
+    0.876
+   ],
+   "no photo": [
+    0.635,
+    0.36,
+    0.91
+   ],
+   "width with photo": 180.8,
+   "width no photo": 169.1,
+   "tools": 5
+  },
+  "worn": {
+   "with photo": [
+    0.364,
+    0.0,
+    0.729
+   ],
+   "no photo": [
+    0.05,
+    0.0,
+    0.1
+   ],
+   "width with photo": 185.7,
+   "width no photo": 167.6,
+   "tools": 2
+  },
+  "not worn": {
+   "with photo": [
+    0.638,
+    0.369,
+    0.901
+   ],
+   "no photo": [
+    0.646,
+    0.381,
+    0.91
+   ],
+   "width with photo": 180.2,
+   "width no photo": 168.0,
+   "tools": 5
+  },
+  "trust": {
+   "fresh photo": {
+    "inside": 0.626,
+    "photos": 497,
+    "tools": 5
+   },
+   "older photo": {
+    "inside": 0.557,
+    "photos": 438,
+    "tools": 5
+   },
+   "no photo": {
+    "inside": 0.635,
+    "photos": 497,
+    "tools": 5
+   }
+  },
+  "disagreement": {
+   "share": 0.006,
+   "mae when they agree": 64.2,
+   "mae when they disagree": 132.7,
+   "coverage when they disagree": 0.0
+  },
+  "remaining": {
+   "tools": 1,
+   "coverage of 10-90% range": [
+    0.72,
+    0.72,
+    0.72
+   ],
+   "median width in cuts": 29.0
+  }
+ },
+ "warning": {
+  "photo every cut, limit 200, horizon 10": {
+   "recall": [
+    0.018,
+    0.018,
+    0.018
+   ],
+   "precision": [
+    0.002,
+    0.0,
+    0.065
+   ],
+   "target": "recall 0.85 at precision 0.70",
+   "target_met": false,
+   "tools that crossed": 1,
+   "of them warned in the window": 0.2,
+   "missed": 0.8,
+   "false alarms per tool": 23.0,
+   "false alarms per tool that never crossed": 28.2,
+   "cuts judged": 502
+  },
+  "photo every cut, limit 200, horizon 5": {
+   "recall": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "precision": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "target": "recall 0.85 at precision 0.70",
+   "target_met": false,
+   "tools that crossed": 1,
+   "of them warned in the window": 0.0,
+   "missed": 1.0,
+   "false alarms per tool": 19.6,
+   "false alarms per tool that never crossed": 24.2,
+   "cuts judged": 502
+  },
+  "photo every cut, limit 200, horizon 20": {
+   "recall": [
+    0.229,
+    0.229,
+    0.229
+   ],
+   "precision": [
+    0.033,
+    0.0,
+    0.5
+   ],
+   "target": "recall 0.85 at precision 0.70",
+   "target_met": false,
+   "tools that crossed": 1,
+   "of them warned in the window": 1.0,
+   "missed": 0.0,
+   "false alarms per tool": 28.1,
+   "false alarms per tool that never crossed": 34.5,
+   "cuts judged": 502
+  },
+  "photo every cut, limit 150, horizon 10": {
+   "recall": [
+    0.82,
+    0.6,
+    1.0
+   ],
+   "precision": [
+    0.053,
+    0.0,
+    0.141
+   ],
+   "target": "recall 0.85 at precision 0.70",
+   "target_met": false,
+   "tools that crossed": 2,
+   "of them warned in the window": 2.0,
+   "missed": 0.0,
+   "false alarms per tool": 58.9,
+   "false alarms per tool that never crossed": 51.1,
+   "cuts judged": 471
+  },
+  "photo every cut, limit 300, horizon 10": {
+   "recall": [
+    NaN,
+    NaN,
+    NaN
+   ],
+   "precision": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "target": "recall 0.85 at precision 0.70",
+   "target_met": false,
+   "tools that crossed": 0,
+   "of them warned in the window": 0.0,
+   "missed": 0.0,
+   "false alarms per tool": 6.7,
+   "false alarms per tool that never crossed": 6.7,
+   "cuts judged": 515
+  },
+  "no photos, limit 200, horizon 10": {
+   "recall": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "precision": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "target": "recall 0.85 at precision 0.70",
+   "target_met": false,
+   "tools that crossed": 1,
+   "of them warned in the window": 0.0,
+   "missed": 1.0,
+   "false alarms per tool": 25.2,
+   "false alarms per tool that never crossed": 31.4,
+   "cuts judged": 502
+  },
+  "no photos, limit 200, horizon 5": {
+   "recall": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "precision": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "target": "recall 0.85 at precision 0.70",
+   "target_met": false,
+   "tools that crossed": 1,
+   "of them warned in the window": 0.0,
+   "missed": 1.0,
+   "false alarms per tool": 19.8,
+   "false alarms per tool that never crossed": 24.8,
+   "cuts judged": 502
+  },
+  "no photos, limit 200, horizon 20": {
+   "recall": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "precision": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "target": "recall 0.85 at precision 0.70",
+   "target_met": false,
+   "tools that crossed": 1,
+   "of them warned in the window": 0.0,
+   "missed": 1.0,
+   "false alarms per tool": 33.6,
+   "false alarms per tool that never crossed": 42.0,
+   "cuts judged": 502
+  },
+  "no photos, limit 150, horizon 10": {
+   "recall": [
+    0.55,
+    0.0,
+    1.0
+   ],
+   "precision": [
+    0.035,
+    0.0,
+    0.072
+   ],
+   "target": "recall 0.85 at precision 0.70",
+   "target_met": false,
+   "tools that crossed": 2,
+   "of them warned in the window": 1.0,
+   "missed": 1.0,
+   "false alarms per tool": 61.1,
+   "false alarms per tool that never crossed": 56.7,
+   "cuts judged": 471
+  },
+  "no photos, limit 300, horizon 10": {
+   "recall": [
+    NaN,
+    NaN,
+    NaN
+   ],
+   "precision": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "target": "recall 0.85 at precision 0.70",
+   "target_met": false,
+   "tools that crossed": 0,
+   "of them warned in the window": 0.0,
+   "missed": 0.0,
+   "false alarms per tool": 6.8,
+   "false alarms per tool that never crossed": 6.8,
+   "cuts judged": 515
+  }
+ },
+ "warning_per_tool": [
+  {
+   "look": true,
+   "horizon": 10,
+   "limit": 200.0,
+   "seed": 0,
+   "tool": 7,
+   "crossed": false,
+   "cross": null,
+   "positives": 0,
+   "caught": 0,
+   "alarms": 0,
+   "false_alarms": 0,
+   "cuts": 102,
+   "any_in_window": false,
+   "level": 0.201,
+   "first_alarm": null
+  },
+  {
+   "look": true,
+   "horizon": 10,
+   "limit": 200.0,
+   "seed": 0,
+   "tool": 9,
+   "crossed": false,
+   "cross": null,
+   "positives": 0,
+   "caught": 0,
+   "alarms": 0,
+   "false_alarms": 0,
+   "cuts": 102,
+   "any_in_window": false,
+   "level": 0.201,
+   "first_alarm": null
+  },
+  {
+   "look": true,
+   "horizon": 10,
+   "limit": 200.0,
+   "seed": 0,
+   "tool": 10,
+   "crossed": false,
+   "cross": null,
+   "positives": 0,
+   "caught": 0,
+   "alarms": 10,
+   "false_alarms": 10,
+   "cuts": 102,
+   "any_in_window": false,
+   "level": 0.201,
+   "first_alarm": 91
+  },
+  {
+   "look": true,
+   "horizon": 10,
+   "limit": 200.0,
+   "seed": 0,
+   "tool": 14,
+   "crossed": false,
+   "cross": null,
+   "positives": 0,
+   "caught": 0,
+   "alarms": 100,
+   "false_alarms": 100,
+   "cuts": 158,
+   "any_in_window": false,
+   "level": 0.201,
+   "first_alarm": 4
+  },
+  {
+   "look": true,
+   "horizon": 10,
+   "limit": 200.0,
+   "seed": 0,
+   "tool": 15,
+   "crossed": true,
+   "cross": 37,
+   "positives": 11,
+   "caught": 0,
+   "alarms": 3,
+   "false_alarms": 3,
+   "cuts": 38,
+   "any_in_window": false,
+   "level": 0.201,
+   "first_alarm": 15
+  }
+ ],
+ "policy": {
+  "policies": {
+   "always look": {
+    "cost": [
+     101.6,
+     95.3,
+     107.6
+    ],
+    "photos per tool": 82.8,
+    "worn cuts per tool": 2.2,
+    "unused cuts per tool": 19.6,
+    "worn tools missed": 0.8,
+    "tools": 5
+   },
+   "cut number": {
+    "cost": [
+     39.6,
+     21.0,
+     57.3
+    ],
+    "photos per tool": 0.0,
+    "worn cuts per tool": 0.0,
+    "unused cuts per tool": 79.2,
+    "worn tools missed": 0.0,
+    "tools": 5
+   },
+   "every 10th cut": {
+    "cost": [
+     30.2,
+     12.6,
+     49.0
+    ],
+    "photos per tool": 7.8,
+    "worn cuts per tool": 2.8,
+    "unused cuts per tool": 22.4,
+    "worn tools missed": 1.0,
+    "tools": 5
+   },
+   "look policy": {
+    "cost": [
+     27.0,
+     8.2,
+     46.1
+    ],
+    "photos per tool": 11.2,
+    "worn cuts per tool": 2.8,
+    "unused cuts per tool": 9.2,
+    "worn tools missed": 1.0,
+    "tools": 5
+   },
+   "look policy, no caution": {
+    "cost": [
+     18.0,
+     4.1,
+     37.6
+    ],
+    "photos per tool": 6.8,
+    "worn cuts per tool": 2.8,
+    "unused cuts per tool": 0.0,
+    "worn tools missed": 1.0,
+    "tools": 5
+   },
+   "never look": {
+    "cost": [
+     23.8,
+     7.6,
+     41.6
+    ],
+    "photos per tool": 0.0,
+    "worn cuts per tool": 2.8,
+    "unused cuts per tool": 25.3,
+    "worn tools missed": 1.0,
+    "tools": 5
+   },
+   "perfect hindsight": {
+    "cost": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "photos per tool": 0.0,
+    "worn cuts per tool": 0.0,
+    "unused cuts per tool": 0.0,
+    "worn tools missed": 0.0,
+    "tools": 5
+   },
+   "random looks": {
+    "cost": [
+     27.9,
+     12.2,
+     43.8
+    ],
+    "photos per tool": 10.4,
+    "worn cuts per tool": 2.6,
+    "unused cuts per tool": 13.8,
+    "worn tools missed": 1.0,
+    "tools": 5
+   },
+   "sensor threshold": {
+    "cost": [
+     16.9,
+     1.9,
+     37.3
+    ],
+    "photos per tool": 0.0,
+    "worn cuts per tool": 2.8,
+    "unused cuts per tool": 11.3,
+    "worn tools missed": 1.0,
+    "tools": 5
+   }
+  },
+  "look policy minus": {
+   "always look": [
+    -74.6,
+    -93.6,
+    -52.9
+   ],
+   "cut number": [
+    -12.6,
+    -32.6,
+    18.6
+   ],
+   "every 10th cut": [
+    -3.2,
+    -9.8,
+    1.8
+   ],
+   "look policy, no caution": [
+    9.0,
+    1.4,
+    20.0
+   ],
+   "never look": [
+    3.2,
+    -3.2,
+    8.5
+   ],
+   "perfect hindsight": [
+    27.0,
+    8.2,
+    46.1
+   ],
+   "random looks": [
+    -0.8,
+    -5.2,
+    2.4
+   ],
+   "sensor threshold": [
+    10.2,
+    2.7,
+    20.3
+   ]
+  },
+  "per_tool": {
+   "7": {
+    "always look": 102.0,
+    "cut number": 40.5,
+    "every 10th cut": 18.0,
+    "look policy": 1.8,
+    "look policy, no caution": 1.0,
+    "never look": 10.0,
+    "perfect hindsight": 0.0,
+    "random looks": 11.4,
+    "sensor threshold": 0.0
+   },
+   "9": {
+    "always look": 102.0,
+    "cut number": 40.5,
+    "every 10th cut": 10.0,
+    "look policy": 10.2,
+    "look policy, no caution": 5.0,
+    "never look": 2.4,
+    "perfect hindsight": 0.0,
+    "random looks": 10.2,
+    "sensor threshold": 0.0
+   },
+   "10": {
+    "always look": 100.9,
+    "cut number": 40.5,
+    "every 10th cut": 12.5,
+    "look policy": 17.0,
+    "look policy, no caution": 8.6,
+    "never look": 13.1,
+    "perfect hindsight": 0.0,
+    "random looks": 17.6,
+    "sensor threshold": 9.3
+   },
+   "14": {
+    "always look": 112.1,
+    "cut number": 68.5,
+    "every 10th cut": 49.4,
+    "look policy": 49.1,
+    "look policy, no caution": 18.6,
+    "never look": 37.7,
+    "perfect hindsight": 0.0,
+    "random looks": 46.3,
+    "sensor threshold": 19.0
+   },
+   "15": {
+    "always look": 90.9,
+    "cut number": 8.0,
+    "every 10th cut": 61.0,
+    "look policy": 57.0,
+    "look policy, no caution": 57.0,
+    "never look": 56.0,
+    "perfect hindsight": 0.0,
+    "random looks": 53.8,
+    "sensor threshold": 56.0
+   }
+  }
+ },
+ "sweep": {
+  "early_cut": [
+   {
+    "value": 0.1,
+    "look policy": 22.6,
+    "best rival": "cut number",
+    "best rival cost": 8.4,
+    "wins": false,
+    "all": {
+     "always look": 50.9,
+     "cut number": 8.4,
+     "every 10th cut": 9.6,
+     "look policy": 22.6,
+     "look policy, no caution": 18.3,
+     "never look": 17.9,
+     "perfect hindsight": 0.0,
+     "random looks": 15.5,
+     "sensor threshold": 14.4
+    }
+   },
+   {
+    "value": 0.25,
+    "look policy": 23.3,
+    "best rival": "sensor threshold",
+    "best rival cost": 19.1,
+    "wins": false,
+    "all": {
+     "always look": 101.3,
+     "cut number": 19.8,
+     "every 10th cut": 24.6,
+     "look policy": 23.3,
+     "look policy, no caution": 23.3,
+     "never look": 21.4,
+     "perfect hindsight": 0.0,
+     "random looks": 21.6,
+     "sensor threshold": 19.1
+    }
+   },
+   {
+    "value": 0.5,
+    "look policy": 27.8,
+    "best rival": "never look",
+    "best rival cost": 17.3,
+    "wins": false,
+    "all": {
+     "always look": 105.6,
+     "cut number": 39.6,
+     "every 10th cut": 30.1,
+     "look policy": 27.8,
+     "look policy, no caution": 18.0,
+     "never look": 17.3,
+     "perfect hindsight": 0.0,
+     "random looks": 23.4,
+     "sensor threshold": 26.9
+    }
+   },
+   {
+    "value": 1.0,
+    "look policy": 28.6,
+    "best rival": "never look",
+    "best rival cost": 23.4,
+    "wins": false,
+    "all": {
+     "always look": 114.2,
+     "cut number": 47.2,
+     "every 10th cut": 41.2,
+     "look policy": 28.6,
+     "look policy, no caution": 16.6,
+     "never look": 23.4,
+     "perfect hindsight": 0.0,
+     "random looks": 28.8,
+     "sensor threshold": 23.6
+    }
+   },
+   {
+    "value": 2.0,
+    "look policy": 65.0,
+    "best rival": "sensor threshold",
+    "best rival cost": 12.0,
+    "wins": false,
+    "all": {
+     "always look": 131.4,
+     "cut number": 75.2,
+     "every 10th cut": 63.4,
+     "look policy": 65.0,
+     "look policy, no caution": 16.6,
+     "never look": 14.4,
+     "perfect hindsight": 0.0,
+     "random looks": 59.4,
+     "sensor threshold": 12.0
+    }
+   }
+  ],
+  "photo": [
+   {
+    "value": 0.25,
+    "look policy": 24.6,
+    "best rival": "never look",
+    "best rival cost": 17.3,
+    "wins": false,
+    "all": {
+     "always look": 41.2,
+     "cut number": 39.6,
+     "every 10th cut": 24.2,
+     "look policy": 24.6,
+     "look policy, no caution": 14.5,
+     "never look": 17.3,
+     "perfect hindsight": 0.0,
+     "random looks": 23.2,
+     "sensor threshold": 26.9
+    }
+   },
+   {
+    "value": 0.5,
+    "look policy": 19.9,
+    "best rival": "never look",
+    "best rival cost": 17.3,
+    "wins": false,
+    "all": {
+     "always look": 62.7,
+     "cut number": 39.6,
+     "every 10th cut": 26.2,
+     "look policy": 19.9,
+     "look policy, no caution": 17.4,
+     "never look": 17.3,
+     "perfect hindsight": 0.0,
+     "random looks": 20.0,
+     "sensor threshold": 26.9
+    }
+   },
+   {
+    "value": 1.0,
+    "look policy": 27.8,
+    "best rival": "never look",
+    "best rival cost": 17.3,
+    "wins": false,
+    "all": {
+     "always look": 105.6,
+     "cut number": 39.6,
+     "every 10th cut": 30.1,
+     "look policy": 27.8,
+     "look policy, no caution": 18.0,
+     "never look": 17.3,
+     "perfect hindsight": 0.0,
+     "random looks": 23.4,
+     "sensor threshold": 26.9
+    }
+   },
+   {
+    "value": 2.0,
+    "look policy": 35.4,
+    "best rival": "never look",
+    "best rival cost": 17.3,
+    "wins": false,
+    "all": {
+     "always look": 191.4,
+     "cut number": 39.6,
+     "every 10th cut": 37.9,
+     "look policy": 35.4,
+     "look policy, no caution": 22.4,
+     "never look": 17.3,
+     "perfect hindsight": 0.0,
+     "random looks": 31.9,
+     "sensor threshold": 26.9
+    }
+   },
+   {
+    "value": 4.0,
+    "look policy": 38.9,
+    "best rival": "never look",
+    "best rival cost": 17.3,
+    "wins": false,
+    "all": {
+     "always look": 363.0,
+     "cut number": 39.6,
+     "every 10th cut": 53.5,
+     "look policy": 38.9,
+     "look policy, no caution": 32.0,
+     "never look": 17.3,
+     "perfect hindsight": 0.0,
+     "random looks": 36.8,
+     "sensor threshold": 26.9
+    }
+   },
+   {
+    "value": 8.0,
+    "look policy": 48.0,
+    "best rival": "never look",
+    "best rival cost": 17.3,
+    "wins": false,
+    "all": {
+     "always look": 531.6,
+     "cut number": 39.6,
+     "every 10th cut": 81.6,
+     "look policy": 48.0,
+     "look policy, no caution": 49.6,
+     "never look": 17.3,
+     "perfect hindsight": 0.0,
+     "random looks": 45.7,
+     "sensor threshold": 26.9
+    }
+   }
+  ],
+  "worn_cut": [
+   {
+    "value": 1.0,
+    "look policy": 19.4,
+    "best rival": "sensor threshold",
+    "best rival cost": 3.0,
+    "wins": false,
+    "all": {
+     "always look": 97.2,
+     "cut number": 18.8,
+     "every 10th cut": 21.7,
+     "look policy": 19.4,
+     "look policy, no caution": 7.6,
+     "never look": 3.6,
+     "perfect hindsight": 0.0,
+     "random looks": 15.0,
+     "sensor threshold": 3.0
+    }
+   },
+   {
+    "value": 2.0,
+    "look policy": 22.2,
+    "best rival": "never look",
+    "best rival cost": 11.7,
+    "wins": false,
+    "all": {
+     "always look": 100.0,
+     "cut number": 23.6,
+     "every 10th cut": 24.5,
+     "look policy": 22.2,
+     "look policy, no caution": 11.0,
+     "never look": 11.7,
+     "perfect hindsight": 0.0,
+     "random looks": 17.8,
+     "sensor threshold": 11.8
+    }
+   },
+   {
+    "value": 4.0,
+    "look policy": 27.8,
+    "best rival": "never look",
+    "best rival cost": 17.3,
+    "wins": false,
+    "all": {
+     "always look": 105.6,
+     "cut number": 39.6,
+     "every 10th cut": 30.1,
+     "look policy": 27.8,
+     "look policy, no caution": 18.0,
+     "never look": 17.3,
+     "perfect hindsight": 0.0,
+     "random looks": 23.4,
+     "sensor threshold": 26.9
+    }
+   },
+   {
+    "value": 8.0,
+    "look policy": 39.0,
+    "best rival": "random looks",
+    "best rival cost": 34.6,
+    "wins": false,
+    "all": {
+     "always look": 116.8,
+     "cut number": 39.6,
+     "every 10th cut": 41.3,
+     "look policy": 39.0,
+     "look policy, no caution": 39.0,
+     "never look": 42.7,
+     "perfect hindsight": 0.0,
+     "random looks": 34.6,
+     "sensor threshold": 38.1
+    }
+   },
+   {
+    "value": 16.0,
+    "look policy": 70.7,
+    "best rival": "cut number",
+    "best rival cost": 42.1,
+    "wins": false,
+    "all": {
+     "always look": 82.2,
+     "cut number": 42.1,
+     "every 10th cut": 67.6,
+     "look policy": 70.7,
+     "look policy, no caution": 70.7,
+     "never look": 65.1,
+     "perfect hindsight": 0.0,
+     "random looks": 66.7,
+     "sensor threshold": 60.5
+    }
+   }
+  ]
+ },
+ "errors": {
+  "underestimated worn": 15,
+  "worn photos": 15,
+  "called worn but not": 2,
+  "worst": [
+   {
+    "tool": 10,
+    "cut": 67,
+    "wear": 270.0,
+    "average": 119.7,
+    "low": 50.5,
+    "high": 236.0,
+    "type": "adhesion"
+   },
+   {
+    "tool": 15,
+    "cut": 44,
+    "wear": 210.0,
+    "average": 87.7,
+    "low": 29.6,
+    "high": 185.3,
+    "type": "adhesion"
+   },
+   {
+    "tool": 15,
+    "cut": 39,
+    "wear": 210.0,
+    "average": 88.6,
+    "low": 30.2,
+    "high": 186.8,
+    "type": "flank_wear"
+   },
+   {
+    "tool": 15,
+    "cut": 42,
+    "wear": 210.0,
+    "average": 92.3,
+    "low": 32.6,
+    "high": 192.6,
+    "type": "adhesion"
+   },
+   {
+    "tool": 15,
+    "cut": 49,
+    "wear": 210.0,
+    "average": 96.2,
+    "low": 35.1,
+    "high": 198.8,
+    "type": "flank_wear"
+   },
+   {
+    "tool": 15,
+    "cut": 37,
+    "wear": 210.0,
+    "average": 117.6,
+    "low": 49.2,
+    "high": 232.8,
+    "type": "flank_wear"
+   },
+   {
+    "tool": 15,
+    "cut": 48,
+    "wear": 210.0,
+    "average": 122.3,
+    "low": 52.2,
+    "high": 240.2,
+    "type": "adhesion"
+   },
+   {
+    "tool": 15,
+    "cut": 40,
+    "wear": 210.0,
+    "average": 124.7,
+    "low": 53.8,
+    "high": 243.9,
+    "type": "adhesion"
+   },
+   {
+    "tool": 15,
+    "cut": 43,
+    "wear": 210.0,
+    "average": 126.8,
+    "low": 55.2,
+    "high": 247.3,
+    "type": "adhesion"
+   },
+   {
+    "tool": 15,
+    "cut": 47,
+    "wear": 210.0,
+    "average": 127.3,
+    "low": 55.5,
+    "high": 248.1,
+    "type": "adhesion"
+   },
+   {
+    "tool": 15,
+    "cut": 46,
+    "wear": 210.0,
+    "average": 133.3,
+    "low": 59.4,
+    "high": 257.6,
+    "type": "adhesion"
+   },
+   {
+    "tool": 15,
+    "cut": 45,
+    "wear": 210.0,
+    "average": 137.3,
+    "low": 62.0,
+    "high": 263.9,
+    "type": "adhesion"
+   }
+  ]
+ },
+ "features": "457f927972a44a80f5fba702e7119c5d11815d8731d44981fd98cdb6f6585353",
+ "split": "33ca6d67c8b5c6b03b24b7a59c9cd38c1e15513869d87fd1a015ab470ebe2424",
+ "frozen": {
+  "code": "bd84cfb0529ea14fd5f1ebd626a1e08bbdb3cd0d4e3ab53dafd249b3cb9c1a1e",
+  "lock": "197aa54f8fa87199e178740c9059bfb2b3bce794942d0a8d4fb670980934eb07",
+  "preregistration": "f6037441417bc692d7bd4aa90709b975a706e36355d135fd43c64f9274f93d4f",
+  "split": "33ca6d67c8b5c6b03b24b7a59c9cd38c1e15513869d87fd1a015ab470ebe2424"
+ }
+}
