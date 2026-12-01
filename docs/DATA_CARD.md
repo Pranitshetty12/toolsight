@@ -24,9 +24,9 @@ compared on 1563 of them and **190 (12%) point to a recording one cut too early*
 inserts were photographed per cut) and 126 recordings have no photo. Both are kept as missing data.
 
 **Sampling rate.** The timestamps inside each file are evenly spaced to the microsecond, so they were
-interpolated. They suggest about 1630 Hz. The rotation comb in the signal says otherwise: in 12 of the 14 sets
+interpolated. They suggest about 1630 Hz. The rotation comb in the signal says otherwise: in 13 of the 16 sets
 with a published spindle speed, comb spacing and speed agree on **1650–1652 Hz**. 51200 / 31 = 1651.6 Hz is
-used. Two sets of those 14 do not fit and Set 15 is the clear one: at 1651.6 Hz it turned at 2865 rev/min,
+used. Three sets do not fit (2, 3 and 15) and Set 15 is the clear one: at 1651.6 Hz it turned at 2865 rev/min,
 not the published 2547. Set 2 sounds like 2387 (published 2547), and Set 3's forces are dead, so its comb
 is faint. Models use rotation only relative to each set's own comb, never the published speed.
 

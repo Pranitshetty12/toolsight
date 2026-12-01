@@ -109,6 +109,18 @@ def cmd_evaluate(a: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_export(a: argparse.Namespace) -> int:
+    from secondlook import export
+
+    sp = split()
+    if a.role == "development":
+        export.run(sp.development, None, "development", tuple(a.photos or ()))
+    elif a.role == "final":
+        export.run(sp.final, sp.development, "final", tuple(a.photos or ()))
+    say(export.index()["landing"])
+    return 0
+
+
 def parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(prog="secondlook", description=__doc__)
     sub = p.add_subparsers(dest="command", required=True)
@@ -130,6 +142,10 @@ def parser() -> argparse.ArgumentParser:
         s.add_argument("--merge", action="store_true", help="only merge the shards")
         s.add_argument("--loss", default="squared")
         s.set_defaults(run=run)
+    s = sub.add_parser("export", help="write the interface's data files")
+    s.add_argument("role", choices=["development", "final", "index"])
+    s.add_argument("--photos", type=int, nargs="*", help="tools whose photos ship")
+    s.set_defaults(run=cmd_export)
     return p
 
 
