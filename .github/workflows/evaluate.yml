@@ -1,0 +1,63 @@
+name: evaluate
+on:
+  workflow_dispatch:
+    inputs:
+      command:
+        description: gate or evaluate
+        default: gate
+      args:
+        description: extra arguments
+        default: ""
+permissions:
+  contents: read
+jobs:
+  shard:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    strategy:
+      max-parallel: 5
+      matrix:
+        seed: [0, 1, 2, 3, 4]
+    defaults:
+      run:
+        working-directory: engine
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+      - run: uv sync --frozen
+      - run: uv run secondlook "$CMD" --seed ${{ matrix.seed }} $ARGS
+        env:
+          CMD: ${{ inputs.command }}
+          ARGS: ${{ inputs.args }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: shard-${{ matrix.seed }}
+          path: runs/shards
+          retention-days: 5
+  merge:
+    needs: shard
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: engine
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+      - run: uv sync --frozen
+      - uses: actions/download-artifact@v4
+        with:
+          path: runs/shards
+      - run: uv run secondlook "$CMD" --merge
+        env:
+          CMD: ${{ inputs.command }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: results
+          path: results
+          retention-days: 14
