@@ -90,6 +90,10 @@ test("the report says where the policy loses", async ({ page }) => {
   await open(page, "report");
   await expect(page.locator("main")).toContainText("sensor alarm");
   await expect(page.locator("main")).toContainText("Does fusion earn its place?");
+  await expect(page.locator("main")).toContainText("It did worse there");
+  await expect(page.locator("main")).toContainText("photo of another tool");
+  await expect(page.locator("main")).not.toContainText("Not measured yet");
+  await expect(page.locator("main")).not.toContainText("could not be read");
   await expect(page.locator("main")).not.toContainText("NaN");
   await expect(page.locator("main")).not.toContainText("undefined");
 });
