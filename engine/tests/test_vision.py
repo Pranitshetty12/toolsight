@@ -6,7 +6,7 @@ import pytest
 from hypothesis import given, settings
 from hypothesis import strategies as st
 
-from secondlook.vision import accept, locate, measure
+from toolsight.vision import accept, locate, measure
 
 
 def photo(x: int = 600, y: int = 400, slope: float = 0.2, wear: int = 0, shift: float = 1.0) -> np.ndarray:

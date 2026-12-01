@@ -416,7 +416,7 @@ export function DataQuality(_: { index: Index }) {
     <>
       <Section title="One in eight published photo pairs is wrong">
         <p className="lead wide">
-          {t.published_pairs_wrong} of {t.published_pairs_checked} published pairs join a photo to a recording one cut too early. Second Look pairs by time instead.
+          {t.published_pairs_wrong} of {t.published_pairs_checked} published pairs join a photo to a recording one cut too early. ToolSight pairs by time instead.
         </p>
         <div className="scroll" tabIndex={0} role="region" aria-label="Pairing audit">
           <table>

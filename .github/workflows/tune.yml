@@ -15,7 +15,7 @@ jobs:
         with:
           enable-cache: true
       - run: uv sync --frozen
-      - run: uv run secondlook tune
+      - run: uv run toolsight tune
       - uses: actions/upload-artifact@v4
         with:
           name: tuning

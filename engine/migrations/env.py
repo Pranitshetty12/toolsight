@@ -5,9 +5,9 @@ import os
 from alembic import context
 from sqlalchemy import create_engine
 
-from secondlook.db.models import Base
+from toolsight.db.models import Base
 
-url = context.config.get_main_option("sqlalchemy.url") or os.environ["SECONDLOOK_DB"]
+url = context.config.get_main_option("sqlalchemy.url") or os.environ["TOOLSIGHT_DB"]
 
 if context.is_offline_mode():
     context.configure(url=url, target_metadata=Base.metadata, literal_binds=True)

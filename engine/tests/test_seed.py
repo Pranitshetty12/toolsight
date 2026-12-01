@@ -8,10 +8,10 @@ from alembic import command
 from alembic.config import Config
 from sqlalchemy import create_engine, text
 
-from secondlook import api, explain, policy
-from secondlook.db import seed
+from toolsight import api, explain, policy
+from toolsight.db import seed
 
-URL = os.environ.get("SECONDLOOK_TEST_DB")
+URL = os.environ.get("TOOLSIGHT_TEST_DB")
 TOOLS = sorted(int(p.stem.split("_")[1]) for p in api.DATA.glob("tool_*.json"))
 
 
@@ -43,7 +43,7 @@ def test_every_story_rebuilds_its_decision_table():
 
 
 @pytest.mark.container
-@pytest.mark.skipif(not URL, reason="SECONDLOOK_TEST_DB is not set")
+@pytest.mark.skipif(not URL, reason="TOOLSIGHT_TEST_DB is not set")
 def test_seeding_twice_adds_nothing():
     cfg = Config("alembic.ini")
     cfg.set_main_option("sqlalchemy.url", URL or "")

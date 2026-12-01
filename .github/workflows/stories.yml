@@ -19,7 +19,7 @@ jobs:
         with:
           enable-cache: true
       - run: uv sync --frozen
-      - run: uv run secondlook export "$ROLE" stories
+      - run: uv run toolsight export "$ROLE" stories
         env:
           ROLE: ${{ inputs.role }}
       - uses: actions/upload-artifact@v4

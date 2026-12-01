@@ -19,4 +19,4 @@ COPY --from=web /web/dist /app/web/dist
 RUN useradd --system app && mkdir -p /app/web/public && ln -s /app/web/dist/data /app/web/public/data
 USER app
 EXPOSE 8000
-CMD [".venv/bin/secondlook", "serve", "--host", "0.0.0.0"]
+CMD [".venv/bin/toolsight", "serve", "--host", "0.0.0.0"]

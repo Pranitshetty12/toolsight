@@ -133,7 +133,7 @@ export function App() {
   const c = costs ?? index?.costs;
   useEffect(() => {
     const name = NAV.find(([k]) => k === head)?.[1] ?? (head === "tool" ? `Tool ${tail}` : "");
-    document.title = name && name !== "Findings" ? `${name}, Second Look` : "Second Look";
+    document.title = name && name !== "Findings" ? `${name}, ToolSight` : "ToolSight";
   }, [head, tail]);
   let body: ReactNode = <Waiting error={error} what="the results" again={again} />;
   if (index && c) {
@@ -167,7 +167,7 @@ export function App() {
       <header className="bar">
         <a className="brand" href="#/">
           <img src="/mark.svg" width="26" height="26" alt="" />
-          Second Look
+          ToolSight
         </a>
         <nav aria-label="Pages">
           {NAV.map(([to, n]) => (

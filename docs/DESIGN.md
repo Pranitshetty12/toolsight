@@ -40,7 +40,7 @@ Left-aligned. The finding is a sentence at reading size, not a headline with a k
 the top edge of the instrument are a real scale: one mark per cut, longer every tenth, like a steel rule.
 
 ```
-Second Look            Findings  Tools  Try it  Report  Mistakes  Data       theme
+ToolSight            Findings  Tools  Try it  Report  Mistakes  Data       theme
 ---------------------------------------------------------------------------------
 Stop and look at tool 5: the sensors have moved and the last photo is 12 cuts old.
 [real photo of the edge            ]  heard   210 um   ------o

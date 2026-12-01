@@ -4,7 +4,7 @@ import pandas as pd
 from hypothesis import given, settings
 from hypothesis import strategies as st
 
-from secondlook.ingest import labels, pairing
+from toolsight.ingest import labels, pairing
 
 T0 = pd.Timestamp("2023-01-01 08:00:00")
 

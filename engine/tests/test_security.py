@@ -11,8 +11,8 @@ from hypothesis import given, settings
 from hypothesis import strategies as st
 from PIL import Image
 
-from secondlook import api, uploads
 from tests.test_process import signal_csv
+from toolsight import api, uploads
 
 
 @pytest.fixture

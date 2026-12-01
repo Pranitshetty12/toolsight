@@ -6,9 +6,9 @@ import pickle
 import numpy as np
 import pytest
 
-from secondlook import calibrate, gate, monitor, registry
-from secondlook.models import Lab
 from tests.conftest import TOOLS, make_tools
+from toolsight import calibrate, gate, monitor, registry
+from toolsight.models import Lab
 
 ALL = frozenset(TOOLS)
 GOOD = {"control": True, "overall": True, "worn": True}

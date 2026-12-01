@@ -27,7 +27,7 @@ jobs:
         with:
           enable-cache: true
       - run: uv sync --frozen
-      - run: uv run secondlook "$CMD" --seed ${{ matrix.seed }} $ARGS
+      - run: uv run toolsight "$CMD" --seed ${{ matrix.seed }} $ARGS
         env:
           CMD: ${{ inputs.command }}
           ARGS: ${{ inputs.args }}
@@ -52,7 +52,7 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           path: runs/shards
-      - run: uv run secondlook "$CMD" --merge $ARGS
+      - run: uv run toolsight "$CMD" --merge $ARGS
         env:
           CMD: ${{ inputs.command }}
           ARGS: ${{ inputs.args }}

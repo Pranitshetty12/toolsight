@@ -12,11 +12,11 @@ from alembic.migration import MigrationContext
 from sqlalchemy import create_engine, text
 from sqlalchemy.exc import IntegrityError, ProgrammingError
 
-from secondlook.db import load
-from secondlook.db.models import Base
+from toolsight.db import load
+from toolsight.db.models import Base
 
-URL = os.environ.get("SECONDLOOK_TEST_DB")
-pytestmark = [pytest.mark.container, pytest.mark.skipif(not URL, reason="SECONDLOOK_TEST_DB is not set")]
+URL = os.environ.get("TOOLSIGHT_TEST_DB")
+pytestmark = [pytest.mark.container, pytest.mark.skipif(not URL, reason="TOOLSIGHT_TEST_DB is not set")]
 NOW = datetime(2023, 1, 1, 8)
 SHA = "a" * 64
 TOOL = {"id": 1, "machine_id": 1, "number": 1, "material": "CK45", "teeth": 1}
@@ -103,7 +103,7 @@ def test_a_prediction_cannot_use_a_future_photo(conn):
 
 def test_app_role_can_add_reviews_but_not_change_or_delete(conn):
     load.load(conn, bundle())
-    conn.execute(text("set local role secondlook_app"))
+    conn.execute(text("set local role toolsight_app"))
     conn.execute(
         text(
             "insert into review (request_id, tool_id, cut_number, verdict, note) "

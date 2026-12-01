@@ -1,5 +1,5 @@
 /**
- * The same decision rule as engine/src/secondlook/policy.py, so costs can be edited without a server.
+ * The same decision rule as engine/src/toolsight/policy.py, so costs can be edited without a server.
  * The unit tests replay every exported run and require the identical log.
  */
 import type { Costs, Story } from "./data";

@@ -5,8 +5,8 @@ import hashlib
 import httpx
 import pytest
 
-from secondlook.ingest import download as d
-from secondlook.paths import SOURCES
+from toolsight.ingest import download as d
+from toolsight.paths import SOURCES
 
 BODY = bytes(range(256)) * 400
 

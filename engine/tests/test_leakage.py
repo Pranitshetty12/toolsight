@@ -4,12 +4,12 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from secondlook import leakage, splits
-from secondlook.gate import planted_leak
-from secondlook.ingest import labels
-from secondlook.models import Lab
-from secondlook.sensors import features
 from tests.conftest import make_tools
+from toolsight import leakage, splits
+from toolsight.gate import planted_leak
+from toolsight.ingest import labels
+from toolsight.models import Lab
+from toolsight.sensors import features
 
 SETS = """,Vc,n,fz,Vf,Ae,Ap,material,crop,Coating,z
 Set 1,?,?,?,?,1,1,CK45,"0, 0, 1, 1",,1
