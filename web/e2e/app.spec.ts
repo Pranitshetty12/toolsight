@@ -187,3 +187,25 @@ test("scrubbing stays smooth and nothing is drawn at rest", async ({ page }) => 
   });
   expect(drawn).toBe(0);
 });
+
+test("a review without a database says what to do", async ({ page }) => {
+  await open(page, "tool/4");
+  await page.getByRole("button", { name: "It was wrong" }).click();
+  await expect(page.getByText(/docker compose up/)).toBeVisible();
+});
+
+test("a review is sent once with the cut it is about", async ({ page }) => {
+  const sent: unknown[] = [];
+  await page.route("**/api/reviews", async (r) => {
+    sent.push(r.request().postDataJSON());
+    await r.fulfill({ status: 201, json: { id: 1 } });
+  });
+  await open(page, "tool/4");
+  await page.locator(".ruler input").focus();
+  await page.keyboard.press("Home");
+  await page.getByLabel("Wear you measured, µm").fill("120");
+  await page.getByRole("button", { name: "Record it" }).click();
+  await expect(page.getByText("Recorded for tool 4, cut 0.")).toBeVisible();
+  expect(sent).toHaveLength(1);
+  expect(sent[0]).toMatchObject({ tool: 4, cut: 0, wear_um: 120, verdict: null });
+});
