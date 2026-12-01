@@ -26,6 +26,8 @@ class Measured:
     land_p90: float
     land_max: float
     area: float
+    white_p90: float
+    white_mean: float
     shine_p50: float
     shine_p90: float
     shine_area: float
@@ -113,6 +115,7 @@ def measure(crop: np.ndarray, corner: Corner) -> Measured:
     land = np.isin(lab, list(touching))
     depth = np.where(land.any(axis=0), land.shape[0] - np.argmax(land[::-1], axis=0), 0).astype(float)
     # A worn flat reflects the light: rows under the edge that outshine the uncut edge.
+    white = (body[:80, a:z] > 175).sum(axis=0).astype(float)
     ref_level = float(np.percentile(body[:, ra:rz], 90))
     shine = (body[:, a:z] > 1.3 * ref_level).astype(np.uint8)
     shine = cv2.morphologyEx(shine, cv2.MORPH_OPEN, np.ones((3, 3), np.uint8))
@@ -126,6 +129,8 @@ def measure(crop: np.ndarray, corner: Corner) -> Measured:
         land_p90=float(np.percentile(depth, 90)),
         land_max=float(depth.max()),
         area=float(land.sum()) / 1000.0,
+        white_p90=float(np.percentile(white, 90)),
+        white_mean=float(white.mean()),
         shine_p50=float(np.percentile(shine_depth, 50)),
         shine_p90=float(np.percentile(shine_depth, 90)),
         shine_area=float(shine.sum()) / 1000.0,
