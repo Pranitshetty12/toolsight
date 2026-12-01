@@ -51,10 +51,10 @@ read it from. The same table goes to the browser, rounded first, so both sides d
 
 Story lookup, one tool with 20 301 predictions, PostgreSQL 17 (`tests/test_db.py::test_story_index_is_used`):
 
-| | plan |
-|---|---|
-| before migration 0002 | sequential scan on `prediction` with a filter on tool, cut and photo |
-| after | index scan using `ix_prediction_story` (tool_id, cut_number, photo_cut) |
+| | plan | time |
+|---|---|---|
+| before migration 0002 | `Seq Scan on prediction`, 20 300 rows removed by filter, cost 725 | 3.19 ms |
+| after | `Index Scan using ix_prediction_story`, cost 8.3 | 0.08 ms |
 
 ## Commands
 
@@ -68,4 +68,5 @@ Regenerate every table from the packed features with one command per table, as C
 gh workflow run evaluate.yml -f command=gate       # or evaluate, shift
 ```
 
-or locally, `secondlook gate && secondlook evaluate && secondlook shift` (about an hour on a laptop).
+or locally, `secondlook gate && secondlook evaluate && secondlook shift` (on Actions the three take about seven minutes in shards;
+a full local run was not timed). `secondlook track` logs the results to a local MLflow store.
