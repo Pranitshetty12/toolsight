@@ -131,16 +131,21 @@ def build_table(lab: Lab, tools: Tools, tool: int, limit: float = 200.0, horizon
     )  # fmt: skip
 
 
-def prices(t: Table, i: int, costs: Costs) -> dict[str, float]:
-    keep = costs.worn_cut * t.worn_ahead[i]
+def prices(t: Table, i: int, costs: Costs, caution: float = 1.0) -> dict[str, float]:
+    """``caution`` makes the rule fear worn cuts more than the probabilities say. It is chosen on training
+    tools and only ever used for deciding; what happened is always settled at the real costs."""
+    worn = costs.worn_cut * caution
+    keep = worn * t.worn_ahead[i]
     change = costs.early_cut * t.useful_ahead[i]
-    after = np.minimum(costs.worn_cut * t.worn_after[i], costs.early_cut * t.useful_after[i]).mean()
+    after = np.minimum(worn * t.worn_after[i], costs.early_cut * t.useful_after[i]).mean()
     return {KEEP: float(keep), CHANGE: float(change), PHOTO: float(costs.photo + after)}
 
 
-def decide(t: Table, i: int, costs: Costs, *, can_look: bool) -> tuple[str, dict[str, float]]:
+def decide(
+    t: Table, i: int, costs: Costs, *, can_look: bool, caution: float = 1.0
+) -> tuple[str, dict[str, float]]:
     """The label for one state. CAN'T TELL overrides everything except a photo that could settle it."""
-    p = prices(t, i, costs)
+    p = prices(t, i, costs, caution)
     if t.unsure[i]:
         return UNSURE, p
     options = {k: v for k, v in p.items() if can_look or k != PHOTO}
@@ -175,8 +180,10 @@ def settle(
     return Outcome(tool, name, photos, wasted, change_at, worn, unused, missed, float(cost), tuple(log or ()))
 
 
-def replay(t: Table, cross: int | None, costs: Costs, name: str = "look policy", look: str = "policy",
-           every: int = 10, random_at: frozenset[int] = frozenset()) -> Outcome:  # fmt: skip
+def replay(
+    t: Table, cross: int | None, costs: Costs, name: str = "look policy", look: str = "policy",
+    every: int = 10, random_at: frozenset[int] = frozenset(), caution: float = 1.0,
+) -> Outcome:  # fmt: skip
     """Run one tool from its first cut. Photos stay hidden until taken.
 
     ``look``: policy, never, always, every (nth cut), random (given cuts).
@@ -192,13 +199,13 @@ def replay(t: Table, cross: int | None, costs: Costs, name: str = "look policy",
             log.append((c, PHOTO))
         while True:
             i = t.row(c, last_photo)
-            action, _ = decide(t, i, costs, can_look=look == "policy" and not looked)
+            action, _ = decide(t, i, costs, can_look=look == "policy" and not looked, caution=caution)
             if action == UNSURE:
                 log.append((c, UNSURE))
                 if look == "policy" and not looked and c - last_unsure >= UNSURE_GAP:
                     last_unsure, action = c, PHOTO
                 else:
-                    p = prices(t, i, costs)
+                    p = prices(t, i, costs, caution)
                     action = KEEP if p[KEEP] <= p[CHANGE] else CHANGE
             if action != PHOTO:
                 break
@@ -218,6 +225,17 @@ def fixed_change(tool: int, n: int, cross: int | None, at: int, costs: Costs, na
 def hindsight(tool: int, n: int, cross: int | None, costs: Costs) -> Outcome:
     at = None if cross is None else cross - 1
     return replace(settle(tool, "perfect hindsight", n, cross, at, 0, 0, costs), missed=False)
+
+
+CAUTIONS = (1.0, 2.0, 4.0, 8.0, 16.0, 32.0)
+
+
+def choose_caution(tables: list[tuple[Table, int | None]], costs: Costs, look: str = "policy") -> float:
+    """The caution with the lowest total cost on training tools; the smallest one wins a tie."""
+    total = {
+        k: sum(replay(t, cross, costs, look=look, caution=k).cost for t, cross in tables) for k in CAUTIONS
+    }
+    return min(CAUTIONS, key=lambda k: (round(total[k], 6), k))
 
 
 def threshold_change(sensor: np.ndarray, level: float) -> int:

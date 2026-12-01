@@ -5,6 +5,7 @@ import pytest
 from hypothesis import given, settings
 from hypothesis import strategies as st
 
+from secondlook import evaluate
 from secondlook import policy as p
 from tests.conftest import TOOLS
 
@@ -103,3 +104,22 @@ def test_threshold_change_uses_only_the_past():
     assert at == 3
     assert p.threshold_change(s[: at + 1], 150) == at
     assert p.threshold_change(np.full(5, np.nan), 10) == 5
+
+
+def test_caution_is_chosen_on_training_tools_only(lab):
+    train = ALL - {2}
+    inner = evaluate.train_tables(lab, train)
+    assert sorted(t.tool for t, _ in inner) == sorted(train)
+    assert p.choose_caution(inner, C) in p.CAUTIONS
+
+
+def test_caution_never_changes_how_a_run_is_settled(table):
+    a = p.replay(table, 40, C, caution=8.0)
+    again = p.settle(2, "x", table.n_cuts, 40, a.change_at, a.photos, 0, C)
+    assert a.cost == again.cost
+
+
+def test_more_caution_never_keeps_the_tool_longer(table):
+    at = [p.replay(table, None, C, look="never", caution=k).change_at for k in p.CAUTIONS]
+    at = [table.n_cuts if a is None else a for a in at]
+    assert at == sorted(at, reverse=True)

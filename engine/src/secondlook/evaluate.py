@@ -25,7 +25,7 @@ SWEEP = {
 }
 POLICIES = (
     "never look", "always look", "every 10th cut", "random looks", "sensor threshold", "cut number",
-    "look policy", "perfect hindsight",
+    "look policy", "look policy, no caution", "perfect hindsight",
 )  # fmt: skip
 
 
@@ -260,17 +260,32 @@ def tuned_level(lab: Lab, train: Tools, costs: policy.Costs) -> float:
     return min(total, key=lambda k: (total[k], -k))
 
 
+def train_tables(lab: Lab, train: Tools) -> list[tuple[policy.Table, int | None]]:
+    """Each training tool as a new tool would look: predicted by models that did not see it."""
+    res = []
+    for t in sorted(train):
+        key = (f"table{t}", train - {t})
+        if key not in lab._memo:
+            lab._memo[key] = policy.build_table(lab, train - {t}, t)
+        res.append((lab._memo[key], true_crossing(lab, t)))
+    return res
+
+
 def outcomes(lab: Lab, train: Tools, t: policy.Table, cross: int | None, costs: policy.Costs, seed: int,
              fixed: bool = True) -> list[policy.Outcome]:  # fmt: skip
-    run = policy.replay(t, cross, costs)
+    inner = train_tables(lab, train)
+    care = policy.choose_caution(inner, costs)
+    care_never = policy.choose_caution(inner, costs, "never")
+    run = policy.replay(t, cross, costs, caution=care)
     rng = np.random.default_rng(seed)
     at = frozenset(int(c) for c in rng.choice(t.n_cuts, min(run.photos, t.n_cuts), replace=False))
     res = [
-        policy.replay(t, cross, costs, "never look", "never"),
-        policy.replay(t, cross, costs, "always look", "always"),
-        policy.replay(t, cross, costs, "every 10th cut", "every"),
-        policy.replay(t, cross, costs, "random looks", "random", random_at=at),
+        policy.replay(t, cross, costs, "never look", "never", caution=care_never),
+        policy.replay(t, cross, costs, "always look", "always", caution=care),
+        policy.replay(t, cross, costs, "every 10th cut", "every", caution=care),
+        policy.replay(t, cross, costs, "random looks", "random", random_at=at, caution=care),
         run,
+        policy.replay(t, cross, costs, "look policy, no caution"),
         policy.hindsight(t.tool, t.n_cuts, cross, costs),
     ]
     if fixed:
@@ -315,7 +330,7 @@ def sweep_table(rows: list[dict[str, Any]]) -> dict[str, Any]:
     res: dict[str, Any] = {}
     for (knob, value), g in d.groupby(["knob", "value"]):
         mean = g.groupby("policy")["cost"].mean()
-        rivals = mean.drop(["look policy", "perfect hindsight"])
+        rivals = mean.drop(["look policy", "look policy, no caution", "perfect hindsight"])
         res.setdefault(str(knob), []).append(
             {
                 "value": float(value), "look policy": round(float(mean["look policy"]), 1),
