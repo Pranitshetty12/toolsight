@@ -60,9 +60,30 @@ def cutting_region(x: np.ndarray) -> Cutting:
     return Cutting(start, stop, stop - start >= MIN_CUT)
 
 
+RAIL = 5.11  # the force inputs saturate at 5.117
+
+
+def true_health(x: np.ndarray, region: Cutting, health: dict[str, str]) -> dict[str, str]:
+    """Add two faults the file alone cannot show: a channel that ignores the cut, and one stuck at
+    its limit while cutting."""
+    out = dict(health)
+    if not region.clear or region.start < 1000:
+        return out
+    air, cut = x[: min(region.start, 4000)], x[region.start : region.stop]
+    for i, name in enumerate(CHANNELS):
+        if out.get(name, "ok") != "ok":
+            continue
+        if name in FORCES and (np.abs(cut[:, i]) >= RAIL).mean() > 0.02:
+            out[name] = "railed"
+        elif cut[:, i].std() < 1.3 * air[:, i].std() + 1e-9:
+            out[name] = "unresponsive"
+    return out
+
+
 def describe(x: np.ndarray, health: dict[str, str], spacing: float | None = None) -> dict[str, float]:
     """Features of one recording. A dead or frozen channel gives NaN, never a made-up value."""
     region = cutting_region(x)
+    health = true_health(x, region, health)
     out: dict[str, float] = {"clear": float(region.clear)}
     seg = x[region.start : region.stop].astype(np.float64)
     air = x[: max(2 * BLOCK, min(region.start, 4000))].astype(np.float64)
