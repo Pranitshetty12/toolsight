@@ -43,34 +43,45 @@ def landing(stories: list[dict[str, Any]]) -> dict[str, Any]:
     }
 
 
-def run(
-    tools: tuple[int, ...], train: tuple[int, ...] | None, role: str, photos: tuple[int, ...], out: Path = OUT
+def stories(
+    tools: tuple[int, ...], train: tuple[int, ...] | None, role: str, out: Path = OUT
 ) -> list[dict[str, Any]]:
+    """The numbers: needs only the packed features."""
     sets = read_sets(REPO / "data" / "features" / "sets.csv").set_index("tool")
     everything = tuple(sorted(set(tools) | set(train or ())))
     lab = Lab(frame.load(everything), seed=0)
-    (out / "photos").mkdir(parents=True, exist_ok=True)
     done = []
     for t in tools:
         s = frozenset(train) if train else frozenset(tools) - {t}
         st = story.tool_story(lab, s, t, role, str(sets["material"][t]), float(sets["rpm"][t]))
-        st["trace"] = story.traces(t, lab.by[t], out)
-        st["photosShipped"] = t in photos
-        if t in photos:
-            story.pictures(t, lab.by[t], out / "photos")
         story.write(st, out / f"tool_{t:02d}.json")
         done.append(st)
         print(f"story {t}", flush=True)
     return done
 
 
+def media(tools: tuple[int, ...], out: Path = OUT) -> None:
+    """Traces and photos: needs the processed raw data."""
+    (out / "photos").mkdir(parents=True, exist_ok=True)
+    for t in tools:
+        f = frame.load_one(t)
+        meta: dict[str, Any] = {"trace": story.traces(t, f, out), "photosShipped": True}
+        story.pictures(t, f, out / "photos")
+        story.write(meta, out / f"media_{t:02d}.json")
+        print(f"media {t}", flush=True)
+
+
 def index(out: Path = OUT) -> dict[str, Any]:
     files = sorted(out.glob("tool_*.json"))
     stories = [json.loads(f.read_text(encoding="utf-8")) for f in files]
     dev = [s for s in stories if s["role"] == "development"]
+    dev_file = RESULTS / "development.json"
+    trust = json.loads(dev_file.read_text())["coverage"].get("trust") if dev_file.exists() else None
     idx = {
+        "trust": trust,
         "tools": [
-            {k: s[k] for k in ("tool", "role", "material", "n", "cross", "limit", "caution", "photosShipped")}
+            {k: s[k] for k in ("tool", "role", "material", "n", "cross", "limit", "caution")}
+            | {"photosShipped": (out / f"media_{s['tool']:02d}.json").exists()}
             for s in stories
         ],
         "landing": landing(dev),

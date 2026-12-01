@@ -13,7 +13,7 @@ import numpy as np
 import pandas as pd
 
 from secondlook import calibrate, policy, truth
-from secondlook.gate import fresh_states
+from secondlook.gate import fresh_states, mae
 from secondlook.models import Lab, State, Tools
 from secondlook.stats import ratio_interval, tool_interval
 
@@ -45,6 +45,7 @@ def wear_rows(lab: Lab, train: Tools, tool: int, seed: int) -> list[dict[str, An
     late = lab.late(train, st)
     lo, hi = b.range(pf, st)
     lo0, hi0 = b.range(pn, none)
+    lo1, hi1 = b.range(po, old)
     dis = b.disagreement(st)
     cross = true_crossing(lab, tool)
     rem = b.remaining(pf, st, LIMIT)
@@ -58,6 +59,7 @@ def wear_rows(lab: Lab, train: Tools, tool: int, seed: int) -> list[dict[str, An
                 "photo": st.x["photo"].iloc[k], "opencv": o["opencv"].loc[c],
                 "average": pf[k], "late fusion": late[k], "no photo": pn[k], "old photo": po[k],
                 "low": lo[k], "high": hi[k], "low_none": lo0[k], "high_none": hi0[k],
+                "low_old": lo1[k], "high_old": hi1[k], "has_old": bool(old.photo_cut[k] >= 0),
                 "disagree": bool(dis[k]), "p_worn": b.p_at_least(pf[k : k + 1], _one(st, k), LIMIT)[0],
                 "rem_low": rem[k, 0], "rem_mid": rem[k, 1], "rem_high": rem[k, 2],
                 "rem_true": np.nan if cross is None or c >= cross else cross - c,
@@ -143,6 +145,20 @@ def coverage_tables(rows: pd.DataFrame) -> dict[str, Any]:
             ),
             "tools": int(g.nunique()),
         }
+    old = rows["has_old"]
+    in_old = (rows["wear"] >= rows["low_old"]) & (rows["wear"] <= rows["high_old"])
+    res["trust"] = {
+        name: {
+            "inside": round(float(ok[m].groupby(rows["tool"][m]).mean().mean()), 3),
+            "photos": int(m.sum() / rows["seed"].nunique()),
+            "tools": int(rows["tool"][m].nunique()),
+        }
+        for name, ok, m in (
+            ("fresh photo", inside, np.ones(len(rows), bool)),
+            ("older photo", in_old, old.to_numpy(bool)),
+            ("no photo", inside0, np.ones(len(rows), bool)),
+        )
+    }
     d = rows["disagree"]
     e = (rows["average"] - rows["wear"]).abs()
     res["disagreement"] = {
@@ -415,3 +431,60 @@ def mistakes(rows: pd.DataFrame) -> dict[str, Any]:
         "called worn but not": int(((d["average"] >= LIMIT) & (d["wear"] < LIMIT)).sum()),
         "worst": worn.head(12)[cols].round(1).to_dict(orient="records"),
     }
+
+
+# ---- unfamiliar material and unfamiliar tools ----------------------------------------------------------
+def shift_shard(
+    df: pd.DataFrame, cases: list[tuple[str, tuple[int, ...], tuple[int, ...]]], seed: int
+) -> dict[str, Any]:
+    """Each case: (name, training tools, test tools). Reports error, coverage and CAN'T TELL."""
+    lab = Lab(df, seed=seed)
+    dev = sorted({t for _, train, _ in cases for t in train})
+    rows = []
+    for name, train, test in cases:
+        for t in test:
+            s: Tools = frozenset(train)
+            st = fresh_states(lab, lab.outputs(s, t))
+            p = lab.fuse(s, st)
+            lo, hi = calibrate.bands(lab, s).range(p, st)
+            table = policy.build_table(lab, s, t)
+            first = table.photo_cut < 0
+            rows.append(
+                {
+                    "case": name, "tool": t, "seed": seed, "average": mae(st.y, p),
+                    "sensors": mae(st.y, st.x["sensor"].to_numpy()),
+                    "photo": mae(st.y, st.x["photo"].to_numpy()),
+                    "coverage": float(((st.y >= lo) & (st.y <= hi)).mean()),
+                    "cant_tell": float(table.unsure[first].mean()),
+                    "usual": _usual(lab, dev, t),
+                }
+            )  # fmt: skip
+        print(name, flush=True)
+    return {"seed": seed, "rows": rows}
+
+
+def _usual(lab: Lab, dev: list[int], tool: int) -> float:
+    if tool not in dev:
+        return float("nan")
+    s: Tools = frozenset(dev) - {tool}
+    st = fresh_states(lab, lab.outputs(s, tool))
+    return mae(st.y, lab.fuse(s, st))
+
+
+def shift_merge(shards: list[dict[str, Any]]) -> dict[str, Any]:
+    d = pd.DataFrame([r for s in shards for r in s["rows"]])
+    per = d.groupby(["case", "tool"], sort=False).mean(numeric_only=True).reset_index()
+    out = []
+    for name, g in per.groupby("case", sort=False):
+        usual = [round(v, 1) for v in tool_interval(g["usual"].to_numpy())]
+        out.append(
+            {
+                "name": str(name), "tools": len(g),
+                "average": [round(v, 1) for v in tool_interval(g["average"].to_numpy())],
+                "sensors": round(float(g["sensors"].mean()), 1), "photo": round(float(g["photo"].mean()), 1),
+                "usual": None if np.isnan(usual[0]) else usual,
+                "coverage": round(float(g["coverage"].mean()), 3),
+                "cant_tell": round(float(g["cant_tell"].mean()), 3),
+            }
+        )  # fmt: skip
+    return {"rows": out, "seeds": len(shards)}
