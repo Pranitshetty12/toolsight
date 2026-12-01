@@ -10,7 +10,9 @@ __pycache__/
 .ruff_cache/
 .hypothesis/
 mlruns/
+models/
 runs/
+models/
 node_modules/
 web/dist/
 test-results/
