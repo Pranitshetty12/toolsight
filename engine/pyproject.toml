@@ -31,7 +31,7 @@ dependencies = [
 ]
 
 [project.scripts]
-secondlook = "secondlook.cli:main"
+secondlook = "secondlook.cli:entry"
 
 [dependency-groups]
 dev = ["pytest>=8", "hypothesis>=6.115", "ruff>=0.8", "mypy>=1.13"]
