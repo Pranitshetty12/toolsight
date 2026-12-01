@@ -119,6 +119,42 @@ export function useTool(s: Story, costs: Costs, start?: number) {
   return { run, cut, go, taken, manual, setManual, photoCut, take, shutter };
 }
 
+/** A person says what they measured, or whether the advice was right. */
+function Review({ tool, cut }: { tool: number; cut: number }) {
+  const [wear, setWear] = useState("");
+  const [said, setSaid] = useState("");
+  const [busy, setBusy] = useState(false);
+  const send = async (verdict: "right" | "wrong" | null) => {
+    setBusy(true);
+    setSaid("");
+    try {
+      const r = await fetch("/api/reviews", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ request_id: crypto.randomUUID(), tool, cut, verdict, wear_um: wear === "" ? null : Number(wear) }),
+      });
+      if (r.ok) setSaid(`Recorded for tool ${tool}, cut ${cut}.`);
+      else if (r.status === 404 || r.status === 503) setSaid("Reviews need the database. Start the app with docker compose up.");
+      else setSaid("That was not recorded. Wear must be between 0 and 5000 µm.");
+    } catch {
+      setSaid("The server did not answer, so nothing was recorded.");
+    }
+    setBusy(false);
+  };
+  return (
+    <form className="actions" style={{ alignItems: "end" }} onSubmit={(e) => { e.preventDefault(); if (wear !== "") void send(null); }}>
+      <button type="button" className="btn" disabled={busy} onClick={() => void send("right")}>The advice was right</button>
+      <button type="button" className="btn" disabled={busy} onClick={() => void send("wrong")}>It was wrong</button>
+      <label className="small" style={{ display: "grid", gap: 4 }}>
+        Wear you measured, µm
+        <input className="btn" style={{ width: 150 }} type="number" min={0} max={4999} value={wear} onChange={(e) => setWear(e.target.value)} />
+      </label>
+      <button className="btn" disabled={busy || wear === ""}>Record it</button>
+      <span className="small" role="status">{said}</span>
+    </form>
+  );
+}
+
 export function Bench({ s, costs, start, index }: { s: Story; costs: Costs; start?: number; index?: Index }) {
   const { run, cut, go, taken, manual, setManual, photoCut, take, shutter } = useTool(s, costs, start);
   const [truth, setTruth] = useState(false);
@@ -175,6 +211,8 @@ export function Bench({ s, costs, start, index }: { s: Story; costs: Costs; star
       )}
       <Answers s={s} cut={cut} photoCut={photoCut} costs={costs} index={index} />
       <WearChart s={s} cut={cut} path={path} taken={taken} truth={truth} max={max} />
+      <h3>Was this advice right, after cut {cut}?</h3>
+      <Review tool={s.tool} cut={cut} />
     </div>
   );
 }
