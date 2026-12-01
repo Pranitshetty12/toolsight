@@ -17,3 +17,7 @@ Defaults chosen without asking, and why.
 | 11 | XGBoost CPU package | Same reason as 1. |
 | 12 | Python 3.12 | All libraries support it. |
 | 13 | Second download connection | One connection gave about 2.5 MB/s. Two finished sooner and stayed polite. |
+| 14 | Photo model: ridge (alpha 3000) on encoder stage 3 over the cutting two thirds of the edge, plus the OpenCV measurements | About 50 combinations of features and regressors were compared by leave-one-tool-out on eight development tools. They differ little (59 to 75 µm); this one is simple and near the front. The choice makes development numbers slightly optimistic. |
+| 15 | No reference photo | Subtracting the tool's first photo, the way sensors use early cuts, did not help (61 to 67 µm). |
+| 16 | Photo quality limits chosen from quality scores only | Scores of 3 or less are visibly out of focus. No wear value was looked at. |
+| 17 | Fusion is also trained on states with silent sensors | The first gate run showed fusion failing badly (150 µm) with sensors silenced, because it had never seen that. |
