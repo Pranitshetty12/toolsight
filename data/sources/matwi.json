@@ -1,0 +1,129 @@
+{
+ "name": "MATWI",
+ "doi": "10.48804/GK6LHH",
+ "version": "1.0",
+ "license": "CC-BY-SA-4.0",
+ "url": "https://doi.org/10.48804/GK6LHH",
+ "files": [
+  {
+   "name": "sets.csv",
+   "bytes": 1103,
+   "md5": "b7001e03fce2e33acaf036643fdfee23",
+   "url": "https://rdr.kuleuven.be/api/access/datafile/269909?format=original"
+  },
+  {
+   "name": "README.md",
+   "bytes": 2199,
+   "md5": "fc91a416b3e19af8e7979b0a9b3a673a",
+   "url": "https://rdr.kuleuven.be/api/access/datafile/269905?format=original"
+  },
+  {
+   "name": "labels.csv",
+   "bytes": 547669,
+   "md5": "314fa8c1ff769a3e3c745945e31e1bc8",
+   "url": "https://rdr.kuleuven.be/api/access/datafile/269912?format=original"
+  },
+  {
+   "name": "Set1.zip",
+   "bytes": 1105412298,
+   "md5": "a2146e24541dfad50a1bb5e04c27189e",
+   "url": "https://rdr.kuleuven.be/api/access/datafile/269921?format=original"
+  },
+  {
+   "name": "Set2.zip",
+   "bytes": 1085681052,
+   "md5": "7027f20a56a1fb56cc64f8c3d5dc8d3a",
+   "url": "https://rdr.kuleuven.be/api/access/datafile/269907?format=original"
+  },
+  {
+   "name": "Set3.zip",
+   "bytes": 1159612877,
+   "md5": "1effc56abd9aba5f8b582b90e1c90de8",
+   "url": "https://rdr.kuleuven.be/api/access/datafile/269914?format=original"
+  },
+  {
+   "name": "Set4.zip",
+   "bytes": 1102899855,
+   "md5": "5c0ff0b01ee465989537c2bde5bd5e0c",
+   "url": "https://rdr.kuleuven.be/api/access/datafile/269920?format=original"
+  },
+  {
+   "name": "Set5.zip",
+   "bytes": 792801868,
+   "md5": "707dc14e9417e5cf8900a059335a3329",
+   "url": "https://rdr.kuleuven.be/api/access/datafile/269916?format=original"
+  },
+  {
+   "name": "Set6.zip",
+   "bytes": 1970865899,
+   "md5": "42ad09774f402ce9b368a013197638ce",
+   "url": "https://rdr.kuleuven.be/api/access/datafile/269919?format=original"
+  },
+  {
+   "name": "Set7.zip",
+   "bytes": 1124254738,
+   "md5": "89fd4a47f9ce6ae14a638806ea368e3c",
+   "url": "https://rdr.kuleuven.be/api/access/datafile/269915?format=original"
+  },
+  {
+   "name": "Set8.zip",
+   "bytes": 1078240636,
+   "md5": "c82e23314ed28090821a753a9ca1530b",
+   "url": "https://rdr.kuleuven.be/api/access/datafile/269913?format=original"
+  },
+  {
+   "name": "Set9.zip",
+   "bytes": 1081104108,
+   "md5": "68fd3a3b1337b36fa413a05da210ce98",
+   "url": "https://rdr.kuleuven.be/api/access/datafile/269904?format=original"
+  },
+  {
+   "name": "Set10.zip",
+   "bytes": 1049712317,
+   "md5": "f9ccbe5bf7bf203ba3b3e30ee00460af",
+   "url": "https://rdr.kuleuven.be/api/access/datafile/269918?format=original"
+  },
+  {
+   "name": "Set11.zip",
+   "bytes": 1144815047,
+   "md5": "269fc81d3525ea05bd9fa4e4f7c473df",
+   "url": "https://rdr.kuleuven.be/api/access/datafile/269903?format=original"
+  },
+  {
+   "name": "Set12.zip",
+   "bytes": 652592270,
+   "md5": "c84bf548ffb3406207fefc6f5791783d",
+   "url": "https://rdr.kuleuven.be/api/access/datafile/269922?format=original"
+  },
+  {
+   "name": "Set13.zip",
+   "bytes": 577984112,
+   "md5": "04062e5e7608f9ac3115e066dcdec401",
+   "url": "https://rdr.kuleuven.be/api/access/datafile/269908?format=original"
+  },
+  {
+   "name": "Set14.zip",
+   "bytes": 1737876457,
+   "md5": "0e60cc000385c306597e77f29245d7f1",
+   "url": "https://rdr.kuleuven.be/api/access/datafile/269911?format=original"
+  },
+  {
+   "name": "Set15.zip",
+   "bytes": 572787459,
+   "md5": "d42a2f4bd6b89d9d438ca8d960e1769d",
+   "url": "https://rdr.kuleuven.be/api/access/datafile/269906?format=original"
+  },
+  {
+   "name": "Set16.zip",
+   "bytes": 1617750491,
+   "md5": "765ee49b258990bccc79f37da8328610",
+   "url": "https://rdr.kuleuven.be/api/access/datafile/269917?format=original"
+  },
+  {
+   "name": "Set17.zip",
+   "bytes": 1193429136,
+   "md5": "57e0aac68530083b91d4e29b627afcb6",
+   "url": "https://rdr.kuleuven.be/api/access/datafile/269910?format=original"
+  }
+ ]
+}
