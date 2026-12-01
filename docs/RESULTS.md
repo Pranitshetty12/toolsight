@@ -288,6 +288,10 @@ Frozen by hash before opening: {"code": "bd84cfb0529ea14fd5f1ebd626a1e08bbdb3cd0
 | all nine, tested on set 6 (feed was changed during the run) | 1 | 73.4 (73.4 to 73.4) | 99.1 | 47.7 | 0.717 | 0.452 |
 | all nine, tested on set 17 (more than one insert: a photo shows one of them, the sensors hear all) | 1 | 48.0 (48.0 to 48.0) | 63.3 | 42.1 | 0.893 | 0.027 |
 
+## Tuning
+
+12 Optuna trials inside each fold's training tools. Tuned minus default sensor model: -5.1 (-8.4 to -1.6) µm.
+
 ## Nonastreda (never mixed with the numbers above)
 
 The average is clearly better than photo alone: -3.0 µm, 95% interval -5.4 to -0.6 over 10 tools, 512 samples. Against cut number alone: -1.4 µm, -6.4 to 3.1.
