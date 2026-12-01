@@ -52,9 +52,10 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           path: runs/shards
-      - run: uv run secondlook "$CMD" --merge
+      - run: uv run secondlook "$CMD" --merge $ARGS
         env:
           CMD: ${{ inputs.command }}
+          ARGS: ${{ inputs.args }}
       - uses: actions/upload-artifact@v4
         if: always()
         with:

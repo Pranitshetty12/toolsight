@@ -95,6 +95,7 @@ class Lab:
     seed: int = 0
     sensor_params: dict[str, Any] = field(default_factory=dict)
     use_cut: bool = False
+    keep: str = "average"  # which fusion gives the estimate: average | late
     loss: str = "squared"  # squared | weighted | quantile | asymmetric
     photo_alpha: float = 3000.0
     guard: bool = True
@@ -128,6 +129,19 @@ class Lab:
             self._memo[key] = make()
         return self._memo[key]
 
+    def high_wear(self, y: np.ndarray) -> np.ndarray:
+        """Weights that make rare worn cuts count up to three times as much."""
+        if self.loss != "weighted":
+            return np.ones(len(y))
+        return np.asarray(1 + 2 * np.clip(y - 150, 0, 150) / 150)
+
+    def objective(self) -> dict[str, Any]:
+        if self.loss == "quantile":
+            return {"objective": "reg:quantileerror", "quantile_alpha": 0.6}
+        if self.loss == "asymmetric":
+            return {"objective": asymmetric}
+        return {}
+
     # ---- base models -----------------------------------------------------------------------------
     def base(self, tools: Tools) -> Base:
         return self._memoized("base", tools, lambda: self._fit_base(tools))
@@ -142,7 +156,11 @@ class Lab:
             leakage.check(xs, y, g, rest, self.final)
             leakage.columns(self.e_cols + self.cv_cols)
             leakage.locked(g.tolist(), self.final)
-        sensor = xgb.XGBRegressor(**(XGB_SENSOR | self.sensor_params), random_state=self.seed)
+        w = w * self.high_wear(y)
+        params = XGB_SENSOR | self.sensor_params | self.objective()
+        sensor = xgb.XGBRegressor(
+            **params, random_state=self.seed, base_score=float(np.average(y, weights=w))
+        )
         # A second copy with one channel removed teaches the model to live without it.
         rng = np.random.default_rng(self.seed)
         gone = xs.copy()
@@ -153,6 +171,7 @@ class Lab:
         sensor.fit(pd.concat([xs, gone]), np.r_[y, y], sample_weight=np.r_[w, 0.5 * w])
         p = d[d["photo_ok"]]
         py, pw = p["wear"].to_numpy(float), tool_weights(p["tool"].to_numpy())
+        pw = pw * self.high_wear(py)
         photo = PhotoModel(self.e_cols + self.cv_cols, self.photo_alpha).fit(p, py, pw)
         opencv = PhotoModel(self.cv_cols, 30.0).fit(p, py, pw)
         cut = IsotonicRegression(out_of_bounds="clip").fit(d["cut"].to_numpy(float), y, sample_weight=w)
@@ -266,23 +285,29 @@ class Lab:
         params["monotone_constraints"] = {
             c: 1 for c in cols if c in ("sensor", "photo", "anchored", "cut_model")
         }
-        if self.loss == "weighted":
-            w = w * (1 + 2 * np.clip(y - 150, 0, 150) / 150)
-        if self.loss == "quantile":
-            params |= {"objective": "reg:quantileerror", "quantile_alpha": 0.6}
-        if self.loss == "asymmetric":
-            params["objective"] = asymmetric
+        w = w * self.high_wear(y)
+        params |= self.objective()
         model = xgb.XGBRegressor(**params, random_state=self.seed, base_score=float(np.average(y, weights=w)))
         model.fit(x[cols], y, sample_weight=w)
         return model
 
     def fuse(self, tools: Tools, st: State) -> np.ndarray:
+        """The kept estimate. Falls back to the training mean when nothing at all is known."""
+        if self.keep == "late":
+            return self.late(tools, st)
+        p = self.average(st)
+        return np.where(np.isfinite(p), p, self.base(tools).mean)
+
+    def late(self, tools: Tools, st: State) -> np.ndarray:
         return np.clip(self.fusion(tools).predict(st.x[self.fuse_cols]), 0, None)
 
     @staticmethod
     def average(st: State) -> np.ndarray:
-        """The simplest fusion: the mean of what is there."""
-        a = st.x[["sensor", "photo"]].to_numpy(float)
+        """The simplest fusion: the mean of what the sensors say now and what the last photo said, moved
+        on by how far the sensor estimate has moved since."""
+        x = st.x
+        moved = np.where(np.isfinite(x["anchored"]), x["anchored"], x["photo"])
+        a = np.stack([x["sensor"].to_numpy(float), np.clip(moved, 0, None)], axis=1)
         with np.errstate(invalid="ignore"):
             n = np.isfinite(a).sum(axis=1)
             return np.where(n > 0, np.nansum(a, axis=1) / np.maximum(n, 1), np.nan)

@@ -44,4 +44,4 @@ def tools_df() -> pd.DataFrame:
 @pytest.fixture(scope="session")
 def lab(tools_df) -> Lab:
     fast = {"n_estimators": 60, "n_jobs": 2}
-    return Lab(tools_df, sensor_params=fast)
+    return Lab(tools_df, sensor_params=fast, photo_alpha=10.0)  # few synthetic photo features

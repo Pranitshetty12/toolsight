@@ -71,21 +71,23 @@ def run_seed(df: pd.DataFrame, tools: tuple[int, ...], seed: int, **kw: Any) -> 
             "photo": st.x["photo"].to_numpy(),
             "opencv": o["opencv"].reindex(st.cut).to_numpy(),
             "average": lab.average(st),
-            "late fusion": lab.fuse(train, st),
-            "late fusion + cut": with_cut.fuse(train, st),
+            "late fusion": lab.late(train, st),
+            "late fusion + cut": with_cut.late(train, st),
             "gated network": gated(lab, train).predict(st)[0],
         }
         none = lab.states(out, st.cut, np.full(len(st.cut), -1))
-        preds["late fusion, no photo"] = lab.fuse(train, none)
+        preds["late fusion, no photo"] = lab.late(train, none)
         shots = out.loc[out["photo"].notna(), "cut"].to_numpy()
         i = np.searchsorted(shots, st.cut - 12, side="right") - 1
         old = lab.states(out, st.cut, np.where(i >= 0, shots[np.maximum(i, 0)], -1))
-        preds["late fusion, old photo"] = lab.fuse(train, old)
+        preds["late fusion, old photo"] = lab.late(train, old)
+        preds["average, old photo"] = lab.fuse(train, old)
         rng = np.random.default_rng(seed)
         for how in ("other tool", "other stage", "silent sensors"):
             alt = lab.outputs(train, t, swapped(lab, train, t, how, rng))
             st2 = lab.states(alt, st.cut, st.cut.copy())
-            preds[f"control: {how}"] = lab.fuse(train, st2)
+            preds[f"control: {how}"] = lab.late(train, st2)
+            preds[f"control: {how} (average)"] = lab.fuse(train, st2)
             if how != "silent sensors":
                 preds[f"control: {how} (photo model)"] = st2.x["photo"].to_numpy()
         for k, p in preds.items():
@@ -123,7 +125,9 @@ def summary(rows: list[dict[str, Any]]) -> dict[str, Any]:
         ("late fusion + cut", "late fusion"), ("gated network", "late fusion"),
         ("control: other tool", "late fusion"),
         ("control: other stage", "late fusion"), ("late fusion, no photo", "late fusion"),
-        ("control: silent sensors", "late fusion"),
+        ("control: silent sensors", "late fusion"), ("average", "gated network"),
+        ("control: other tool (average)", "average"), ("control: other stage (average)", "average"),
+        ("average, old photo", "average"),
     ):  # fmt: skip
         m, lo, hi = tool_interval((per[a] - per[b]).to_numpy())
         res["paired"][f"{a} - {b}"] = {"diff": round(m, 1), "low": round(lo, 1), "high": round(hi, 1)}
@@ -137,10 +141,11 @@ def summary(rows: list[dict[str, Any]]) -> dict[str, Any]:
     return res
 
 
-def shard(df: pd.DataFrame, tools: tuple[int, ...], seed: int) -> dict[str, Any]:
+def shard(df: pd.DataFrame, tools: tuple[int, ...], seed: int, loss: str = "squared") -> dict[str, Any]:
     """One seed's rows, plus the shuffled-label control for the first two seeds."""
-    res: dict[str, Any] = {"seed": seed, "rows": run_seed(df, tools, seed)}
-    res["shuffled"] = run_seed(df, tools, seed, shuffle=True) if seed < 2 else []
+    res: dict[str, Any] = {"seed": seed, "rows": run_seed(df, tools, seed, loss=loss)}
+    main = loss == "squared"
+    res["shuffled"] = run_seed(df, tools, seed, shuffle=True) if seed < 2 and main else []
     res["planted_leak"] = planted_leak(df, tools) if seed == 0 else ""
     return res
 
@@ -148,6 +153,8 @@ def shard(df: pd.DataFrame, tools: tuple[int, ...], seed: int) -> dict[str, Any]
 def merge(shards: list[dict[str, Any]]) -> dict[str, Any]:
     shards = sorted(shards, key=lambda s: s["seed"])
     res = summary([r for s in shards for r in s["rows"]])
+    if not any(s["shuffled"] for s in shards):
+        return res  # a loss variant: only the comparison is wanted
     sh = pd.DataFrame([r for s in shards for r in s["shuffled"]]).groupby("tool").mean(numeric_only=True)
     res["shuffled"] = {k: round(float(sh[k].mean()), 1) for k in ("mean", "sensors", "photo", "late fusion")}
     res["planted_leak"] = "".join(s["planted_leak"] for s in shards)
@@ -155,6 +162,8 @@ def merge(shards: list[dict[str, Any]]) -> dict[str, Any]:
     res["checks"] = {
         "photo of another tool hurts": p["control: other tool - late fusion"]["low"] > 0,
         "photo of another stage hurts": p["control: other stage - late fusion"]["diff"] > 0,
+        "both hurt the kept average": p["control: other tool (average) - average"]["low"] > 0
+        and p["control: other stage (average) - average"]["diff"] > 0,
         "blank photo hurts": p["late fusion, no photo - late fusion"]["diff"] > 0,
         "shuffled labels remove skill": res["shuffled"]["late fusion"] >= 0.97 * res["shuffled"]["mean"],
         "planted leak is caught": bool(res["planted_leak"]),

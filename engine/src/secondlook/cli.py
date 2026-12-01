@@ -83,13 +83,14 @@ def cmd_gate(a: argparse.Namespace) -> int:
     if not a.merge:
         df = frame.load(dev)
         for seed in [a.seed] if a.seed is not None else range(5):
-            save(f"gate_{seed}.json", gate.shard(df, dev, seed), SHARDS)
+            save(f"gate-{a.loss}_{seed}.json", gate.shard(df, dev, seed, a.loss), SHARDS)
         if a.seed is not None:
             return 0
-    res = gate.merge(shards("gate")) | {"features": frame.digest(dev), "split": split().digest}
-    save("gate.json", res)
-    say(res["checks"])
-    return 0 if all(res["checks"].values()) else 1
+    res = gate.merge(shards(f"gate-{a.loss}")) | {"features": frame.digest(dev), "split": split().digest}
+    save("gate.json" if a.loss == "squared" else f"loss_{a.loss}.json", res)
+    checks = res.get("checks", {})
+    say(checks)
+    return 0 if all(checks.values()) else 1
 
 
 def cmd_evaluate(a: argparse.Namespace) -> int:

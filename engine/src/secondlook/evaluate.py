@@ -42,6 +42,7 @@ def wear_rows(lab: Lab, train: Tools, tool: int, seed: int) -> list[dict[str, An
     i = np.searchsorted(shots, st.cut - 12, side="right") - 1
     old = lab.states(out, st.cut, np.where(i >= 0, shots[np.maximum(i, 0)], -1))
     pf, pn, po = lab.fuse(train, st), lab.fuse(train, none), lab.fuse(train, old)
+    late = lab.late(train, st)
     lo, hi = b.range(pf, st)
     lo0, hi0 = b.range(pn, none)
     dis = b.disagreement(st)
@@ -55,7 +56,7 @@ def wear_rows(lab: Lab, train: Tools, tool: int, seed: int) -> list[dict[str, An
                 "seed": seed, "tool": tool, "cut": c, "wear": st.y[k], "type": types[k],
                 "cut number": o["cut_model"].loc[c], "sensors": st.x["sensor"].iloc[k],
                 "photo": st.x["photo"].iloc[k], "opencv": o["opencv"].loc[c],
-                "average": lab.average(st)[k], "late fusion": pf[k], "no photo": pn[k], "old photo": po[k],
+                "average": pf[k], "late fusion": late[k], "no photo": pn[k], "old photo": po[k],
                 "low": lo[k], "high": hi[k], "low_none": lo0[k], "high_none": hi0[k],
                 "disagree": bool(dis[k]), "p_worn": b.p_at_least(pf[k : k + 1], _one(st, k), LIMIT)[0],
                 "rem_low": rem[k, 0], "rem_mid": rem[k, 1], "rem_high": rem[k, 2],
@@ -112,8 +113,8 @@ def wear_tables(rows: pd.DataFrame) -> dict[str, Any]:
     per = err.groupby("tool")[names].mean()
     res["best_single"] = single
     res["gain"] = {
-        f"late fusion - {n}": [round(v, 1) for v in tool_interval((per["late fusion"] - per[n]).to_numpy())]
-        for n in ("cut number", "sensors", "photo", "average", "opencv")
+        f"average - {n}": [round(v, 1) for v in tool_interval((per["average"] - per[n]).to_numpy())]
+        for n in ("cut number", "sensors", "photo", "late fusion", "opencv")
     }
     res["runs"] = [
         {"seed": int(str(s)), **{n: round(float(g.groupby("tool")[n].mean().mean()), 2) for n in names}}
@@ -143,7 +144,7 @@ def coverage_tables(rows: pd.DataFrame) -> dict[str, Any]:
             "tools": int(g.nunique()),
         }
     d = rows["disagree"]
-    e = (rows["late fusion"] - rows["wear"]).abs()
+    e = (rows["average"] - rows["wear"]).abs()
     res["disagreement"] = {
         "share": round(float(d.mean()), 3),
         "mae when they agree": round(float(e[~d].mean()), 1),
@@ -390,12 +391,12 @@ def merge(shards: list[dict[str, Any]]) -> dict[str, Any]:
 def mistakes(rows: pd.DataFrame) -> dict[str, Any]:
     """The worst photo-backed estimates of the first seed, worn tools first."""
     d = rows[rows["seed"] == rows["seed"].min()].copy()
-    d["error"] = d["late fusion"] - d["wear"]
+    d["error"] = d["average"] - d["wear"]
     worn = d[d["wear"] >= LIMIT].sort_values("error")
-    cols = ["tool", "cut", "wear", "late fusion", "low", "high", "type"]
+    cols = ["tool", "cut", "wear", "average", "low", "high", "type"]
     return {
         "underestimated worn": int((worn["error"] < -40).sum()),
         "worn photos": len(worn),
-        "called worn but not": int(((d["late fusion"] >= LIMIT) & (d["wear"] < LIMIT)).sum()),
+        "called worn but not": int(((d["average"] >= LIMIT) & (d["wear"] < LIMIT)).sum()),
         "worst": worn.head(12)[cols].round(1).to_dict(orient="records"),
     }
