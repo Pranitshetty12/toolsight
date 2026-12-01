@@ -1,0 +1,10 @@
+**/node_modules
+**/.venv
+**/dist
+**/__pycache__
+data/raw
+data/zips
+data/processed
+runs
+models
+.git

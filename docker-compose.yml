@@ -1,0 +1,38 @@
+# docker compose up --build     then open http://localhost:8000
+# Everything stays on this computer. The passwords are for this local sample; set your own to expose it.
+name: second-look
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: secondlook
+      POSTGRES_PASSWORD: ${SECONDLOOK_OWNER_PASSWORD:-local-only-owner}
+    volumes: ["db:/var/lib/postgresql/data"]
+    mem_limit: 256m
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d secondlook"]
+      interval: 2s
+      retries: 30
+  seed:
+    build: .
+    image: second-look-app
+    command: [".venv/bin/secondlook", "seed"]
+    environment:
+      SECONDLOOK_OWNER_DB: postgresql+psycopg://postgres:${SECONDLOOK_OWNER_PASSWORD:-local-only-owner}@db/secondlook
+      SECONDLOOK_APP_PASSWORD: ${SECONDLOOK_APP_PASSWORD:-local-only-app}
+    depends_on:
+      db: { condition: service_healthy }
+  app:
+    image: second-look-app
+    environment:
+      SECONDLOOK_DB: postgresql+psycopg://secondlook_login:${SECONDLOOK_APP_PASSWORD:-local-only-app}@db/secondlook
+    ports: ["127.0.0.1:8000:8000"]
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 1g
+    depends_on:
+      seed: { condition: service_completed_successfully }
+volumes:
+  db:
