@@ -91,7 +91,9 @@ def describe(x: np.ndarray, health: dict[str, str], spacing: float | None = None
     for i, name in enumerate(CHANNELS):
         ok = health.get(name, "ok") == "ok" and region.clear
         c = seg[:, i]
-        out |= {f"{name}.{k}": (v if ok else np.nan) for k, v in _channel(c, air[:, i], name, spacing).items()}
+        out |= {
+            f"{name}.{k}": (v if ok else np.nan) for k, v in _channel(c, air[:, i], name, spacing).items()
+        }
     if region.clear:
         fx, fy, fz = seg[:, 2], seg[:, 3], seg[:, 4]
         for a, b, label in ((fx, fy, "fx_fy"), (fx, fz, "fx_fz"), (fy, fz, "fy_fz")):
