@@ -363,6 +363,42 @@ export function Mistakes({ index, costs }: { index: Index; costs: Story["replays
   );
 }
 
+function Monitor() {
+  const { value } = useResult<Any>("monitor");
+  return (
+    <Section title="What the monitor says about each tool" note="Share of cuts that sound unlike every training tool, of photos rejected, and of cuts with a broken channel, each against its limit.">
+      {value ? (
+        <div className="scroll" tabIndex={0} role="region" aria-label="Monitor">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">tool</th>
+                {value[Object.keys(value)[0]!].watches.map((w: Any) => (
+                  <th scope="col" className="num" key={w.watch}>
+                    {w.watch} (limit {w.limit})
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {Object.entries<Any>(value).map(([t, r]) => (
+                <tr key={t}>
+                  <th scope="row">{t}</th>
+                  {r.watches.map((w: Any) => (
+                    <td className="num" key={w.watch}>{w.ok ? w.value : <span className="warn">{w.value}</span>}</td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      ) : (
+        <NotMeasured what="drift, camera and channels" />
+      )}
+    </Section>
+  );
+}
+
 function Edge({ s, cut }: { s: Story; cut: number }) {
   return (
     <div className="photo">
@@ -443,6 +479,7 @@ export function DataQuality(_: { index: Index }) {
           </table>
         </div>
       </Section>
+      <Monitor />
       <Section title="Where the data comes from">
         <p>
           MATWI by L. De Pauw, T. Jacobs and T. Goedemé, KU Leuven, <a href="https://doi.org/10.48804/GK6LHH">doi:10.48804/GK6LHH</a>, CC BY-SA 4.0. Laboratory runs on one machine. Not a factory

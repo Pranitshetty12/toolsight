@@ -13,7 +13,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from secondlook import dataset
+from secondlook import contracts, dataset
 from secondlook.models import EDGE_FEATURES
 from secondlook.paths import REPO
 from secondlook.sensors import features as sf
@@ -47,7 +47,7 @@ def digest(tools: tuple[int, ...] | list[int], root: Path = PACKED) -> str:
 
 def load_one(tool: int, root: Path = PACKED) -> pd.DataFrame:
     d = pd.read_parquet(root / f"set{tool:02d}.parquet").sort_values("cut").reset_index(drop=True)
-    d = accept.apply(d)
+    d = accept.apply(contracts.check(d))
     s_cols = [c for c in d.columns if c.startswith("s.")]
     rel = sf.relative(d, s_cols).astype(np.float32)
     emb = [c for c in d.columns if c.startswith("e.")]
