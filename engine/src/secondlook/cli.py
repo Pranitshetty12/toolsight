@@ -177,6 +177,15 @@ def cmd_export(a: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_nonastreda(a: argparse.Namespace) -> int:
+    from secondlook import nonastreda
+
+    res = nonastreda.evaluate()
+    save("nonastreda.json", res)
+    say(res)
+    return 0
+
+
 MODELS = REPO / "models"
 
 
@@ -327,6 +336,8 @@ def parser() -> argparse.ArgumentParser:
     s.add_argument("role", choices=["development", "final", "index"])
     s.add_argument("what", choices=["stories", "media", "index"], nargs="?", default="index")
     s.set_defaults(run=cmd_export)
+    s = sub.add_parser("nonastreda", help="second test of the method on other data")
+    s.set_defaults(run=cmd_nonastreda)
     s = sub.add_parser("train", help="fit on all development tools, check, and promote")
     s.set_defaults(run=cmd_train)
     s = sub.add_parser("rollback", help="make the previous model version live again")
