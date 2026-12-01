@@ -4,6 +4,7 @@ import numpy as np
 import pytest
 
 from secondlook import calibrate, gate, leakage, truth
+from secondlook.gated import gated
 from secondlook.models import Lab, tool_weights
 from secondlook.stats import ratio_interval, tool_interval
 from tests.conftest import TOOLS, make_tools
@@ -139,3 +140,12 @@ def test_gate_summary_reports_every_run():
     assert s["tools"] == 4
     assert len(s["runs"]) == 1
     assert "late fusion - average" in s["paired"]
+
+
+def test_gated_network_never_weighs_a_missing_source(lab):
+    train = ALL - {1}
+    out = lab.outputs(train, 1)
+    st = lab.states(out, np.array([10, 20]), np.array([-1, -1]))
+    p, share = gated(lab, train).predict(st)
+    assert np.isfinite(p).all()
+    np.testing.assert_allclose(share[:, 0], 1.0, atol=1e-5)

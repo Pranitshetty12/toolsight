@@ -12,6 +12,7 @@ import numpy as np
 import pandas as pd
 
 from secondlook import leakage
+from secondlook.gated import gated
 from secondlook.models import Lab, State, Tools
 from secondlook.stats import tool_interval
 
@@ -72,6 +73,7 @@ def run_seed(df: pd.DataFrame, tools: tuple[int, ...], seed: int, **kw: Any) -> 
             "average": lab.average(st),
             "late fusion": lab.fuse(train, st),
             "late fusion + cut": with_cut.fuse(train, st),
+            "gated network": gated(lab, train).predict(st)[0],
         }
         none = lab.states(out, st.cut, np.full(len(st.cut), -1))
         preds["late fusion, no photo"] = lab.fuse(train, none)
@@ -118,7 +120,7 @@ def summary(rows: list[dict[str, Any]]) -> dict[str, Any]:
     for a, b in (
         ("late fusion", single), ("late fusion", "cut number"), ("late fusion", "average"),
         ("average", single), ("photo", "cut number"), ("sensors", "cut number"), ("photo", "opencv"),
-        ("late fusion + cut", "late fusion"), ("control: other tool", "late fusion"),
+        ("late fusion + cut", "late fusion"), ("gated network", "late fusion"), ("control: other tool", "late fusion"),
         ("control: other stage", "late fusion"), ("late fusion, no photo", "late fusion"),
         ("control: silent sensors", "late fusion"),
     ):  # fmt: skip
