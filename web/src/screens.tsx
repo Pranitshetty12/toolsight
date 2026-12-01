@@ -70,6 +70,7 @@ function Queue({ index, costs }: { index: Index; costs: Costs }) {
 export function Findings({ index, costs }: { index: Index; costs: Costs }) {
   const { value, error, again } = useStories(index);
   const dev = useResult<Any>("development");
+  const fin = useResult<Any>("final").value;
   const top = useMemo(() => {
     const shown = (value ?? []).filter((s) => s.photosShipped);
     const rows = shown.map((s) => paused(s, costs));
@@ -92,6 +93,13 @@ export function Findings({ index, costs }: { index: Index; costs: Costs }) {
           <NotMeasured what="the cost of each rule" />
         )}
         {pol && <PolicyDots pol={pol} />}
+        {fin && pol && (
+          <p>
+            Then five locked tools were opened, once. The order held (sensor alarm {fin.policy.policies["sensor threshold"].cost[0]}, look policy {fin.policy.policies["look policy"].cost[0]}) but the model
+            did worse: its 90% range held the expert’s reading {Math.round(fin.coverage.all["with photo"][0] * 100)}% of the time, against {Math.round(dev.value.coverage.all["with photo"][0] * 100)}% before, and the one tool
+            that wore past the limit was not warned in time. <a href="#/report">The full report</a>.
+          </p>
+        )}
         <p className="note">
           Costs are assumptions: a photo {index.costs.photo}, a worn cut {index.costs.worn_cut}, a useful cut thrown away {index.costs.early_cut}. <a href="#/report">See every comparison</a>{" "}
           or <a href="#/costs">change the costs</a>.
@@ -198,7 +206,7 @@ export function ToolStory({ index, tool, costs }: { index: Index; tool: number; 
           Tool {tool}, {story.material === "CK45" ? "steel CK45" : "stainless steel 304"}, {story.n} cuts.{" "}
           {story.role === "final" ? "A final tool: opened once, after everything was frozen." : `Held out: trained on tools ${story.trainedOn.join(", ")}.`}
         </p>
-        <Bench key={tool} s={story} costs={costs} trust={index.trust} />
+        <Bench key={tool} s={story} costs={costs} index={index} />
       </div>
       <Evidence s={story} />
     </>
@@ -268,6 +276,11 @@ export function Camera({ index }: { index: Index }) {
             ),
           )}
         </div>
+      )}
+      {s && !s.heat?.length && (
+        <p className="note">
+          Maps of what moved the photo model are hidden. They failed their sanity test: they look too much like the maps of a model trained on shuffled labels.
+        </p>
       )}
       <p className="note">
         There are no wear masks and no verified image scale in the data, so no measurement here is called micrometers of image and no segmentation is claimed. The photo models were

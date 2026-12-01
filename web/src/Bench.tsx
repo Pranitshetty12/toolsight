@@ -74,12 +74,13 @@ export function pathTo(s: Story, taken: number[], cut: number): Point[] {
 }
 
 /** Three sentences an operator could act on, and the evidence under them. */
-export function Answers({ s, cut, photoCut, costs, trust }: { s: Story; cut: number; photoCut: number; costs: Costs; trust?: Index["trust"] }) {
+export function Answers({ s, cut, photoCut, costs, index }: { s: Story; cut: number; photoCut: number; costs: Costs; index?: Index }) {
   const i = row(s, cut, photoCut);
   const action = decide(s, i, costs, photoCut !== cut, s.caution);
   const a = answers(s, cut, photoCut, action);
   const kind = photoCut < 0 ? "no photo" : cut - photoCut <= 2 ? "fresh photo" : "older photo";
-  const tr = trust?.[kind];
+  const tr = index?.trust?.[kind];
+  const fin = index?.trustFinal?.[kind];
   return (
     <dl className="qa">
       <dt>Now</dt>
@@ -92,7 +93,7 @@ export function Answers({ s, cut, photoCut, costs, trust }: { s: Story; cut: num
       <dd>{a.why}</dd>
       <dt>Trust</dt>
       <dd>
-        {tr ? `With ${kind === "no photo" ? "no photo" : `a ${kind}`}, the range held the expert’s reading ${Math.round(tr.inside * 100)}% of the time, over ${tr.photos} readings on ${tr.tools} held-out tools.` : "Not measured yet."}
+        {tr ? `With ${kind === "no photo" ? "no photo" : `a ${kind}`}, the range held the expert’s reading ${Math.round(tr.inside * 100)}% of the time, over ${tr.photos} readings on ${tr.tools} tools held out in turn.${fin ? ` On the ${fin.tools} tools opened only at the end it was ${Math.round(fin.inside * 100)}%, so treat the range as too narrow on a new tool.` : ""}` : "Not measured yet."}
       </dd>
     </dl>
   );
@@ -118,7 +119,7 @@ export function useTool(s: Story, costs: Costs, start?: number) {
   return { run, cut, go, taken, manual, setManual, photoCut, take, shutter };
 }
 
-export function Bench({ s, costs, start, trust }: { s: Story; costs: Costs; start?: number; trust?: Index["trust"] }) {
+export function Bench({ s, costs, start, index }: { s: Story; costs: Costs; start?: number; index?: Index }) {
   const { run, cut, go, taken, manual, setManual, photoCut, take, shutter } = useTool(s, costs, start);
   const [truth, setTruth] = useState(false);
   const i = row(s, cut, photoCut);
@@ -172,7 +173,7 @@ export function Bench({ s, costs, start, trust }: { s: Story; costs: Costs; star
       {run.changeAt !== null && cut > run.changeAt && (
         <p className="small">The policy changed this tool after cut {run.changeAt}. From here on the recording shows what the tool did when it was kept.</p>
       )}
-      <Answers s={s} cut={cut} photoCut={photoCut} costs={costs} trust={trust} />
+      <Answers s={s} cut={cut} photoCut={photoCut} costs={costs} index={index} />
       <WearChart s={s} cut={cut} path={path} taken={taken} truth={truth} max={max} />
     </div>
   );

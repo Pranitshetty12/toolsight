@@ -105,6 +105,9 @@ export function Report(_: { index: Index }) {
         </p>
         <Dots rows={wearDots(d.wear.mae.all)} unit="µm" caption="Error on all photos" />
       </Section>
+      <Section title="Five locked tools, opened once">
+        {fin.value ? <FinalPart f={fin.value} d={d} /> : <NotMeasured what="tools 7, 9, 10, 14 and 15, locked until everything else is frozen" />}
+      </Section>
       <Section title="Worn tools, separately" note={`Photos the expert put at ${200} µm or more, on ${d.wear.mae.worn.average.tools} tools. Every model calls them less worn than they are: the kept average by ${Math.abs(d.wear.bias_worn.average)} µm.`}>
         <Dots rows={wearDots(d.wear.mae.worn)} unit="µm" caption="Error on worn tools" />
       </Section>
@@ -203,7 +206,7 @@ export function Report(_: { index: Index }) {
       <Section title="Are the ranges honest?">
         <p className="note">
           Aim: 90%. With a photo the range held the expert’s reading {Math.round(cov.all["with photo"][0] * 100)}% of the time, {Math.round(cov.worn["with photo"][0] * 100)}% for worn tools. Without a photo:{" "}
-          {Math.round(cov.all["no photo"][0] * 100)}% and {Math.round(cov.worn["no photo"][0] * 100)}%. They are honest by being wide: {cov.all["width with photo"]} µm on average. Forecast ranges held{" "}
+          {Math.round(cov.all["no photo"][0] * 100)}% and {Math.round(cov.worn["no photo"][0] * 100)}%. They are wide, {cov.all["width with photo"]} µm on average, and on the locked tools above they were still too narrow. Forecast ranges held{" "}
           {Math.round(cov.remaining["coverage of 10-90% range"][0] * 100)}% of true remaining lives where 80% was the aim, at a median width of {cov.remaining["median width in cuts"]} cuts, too wide to plan with.
         </p>
         <p className="note">
@@ -211,9 +214,6 @@ export function Report(_: { index: Index }) {
           {cov.disagreement["mae when they agree"]} µm when they agreed.
         </p>
         <Table caption="Range coverage" head={["", "with photo", "no photo", "width with photo", "width no photo", "tools"]} rows={["all", "worn", "not worn"].map((k) => [k, interval(cov[k]["with photo"]), interval(cov[k]["no photo"]), cov[k]["width with photo"], cov[k]["width no photo"], cov[k].tools])} />
-      </Section>
-      <Section title="Final tools, opened once">
-        {fin.value ? <FinalPart f={fin.value} /> : <NotMeasured what="tools 7, 9, 10, 14 and 15, locked until everything else is frozen" />}
       </Section>
       <Section title="Unfamiliar material">{shift.value ? <ShiftPart v={shift.value} /> : <NotMeasured what="training on one material and testing on the other" />}</Section>
       <Section title="The same method on other data (Nonastreda)" note="A different machine with different sensors, retrained there with one tool left out. Never mixed with the numbers above.">
@@ -223,10 +223,15 @@ export function Report(_: { index: Index }) {
   );
 }
 
-function FinalPart({ f }: { f: Any }) {
+function FinalPart({ f, d }: { f: Any; d: Any }) {
   const p = f.policy.policies;
+  const c = (x: Any) => Math.round(x.coverage.all["with photo"][0] * 100);
+  const w = f.warning["photo every cut, limit 200, horizon 10"];
   return (
     <>
+      <p className="lead wide">
+        It did worse there: {f.wear.mae.all.average.mean} µm instead of {d.wear.mae.all.average.mean}, and the 90% range held {c(f)}% of readings instead of {c(d)}%.
+      </p>
       <p className="note">
         {f.tools.length} tools ({f.tools.join(", ")}), models trained on all nine development tools. Frozen at {String(f.frozen?.code ?? "").slice(0, 12)}. Only {f.warning["photo every cut, limit 200, horizon 10"]["tools that crossed"]} of
         them crossed 200 µm, so this says much about error and false alarms and little about catching worn tools.
@@ -234,7 +239,8 @@ function FinalPart({ f }: { f: Any }) {
       <Dots rows={wearDots(f.wear.mae.all)} unit="µm" caption="Error on the final tools" />
       <Table caption="Rules on the final tools" head={["rule", "cost per tool", "photos", "worn cuts", "useful cuts lost", "missed"]} rows={Object.entries<Any>(p).sort((a, b) => a[1].cost[0] - b[1].cost[0]).map(([k, v]) => [k, interval(v.cost), v["photos per tool"], v["worn cuts per tool"], v["unused cuts per tool"], v["worn tools missed"]])} />
       <p className="note">
-        Ranges with a photo held {Math.round(f.coverage.all["with photo"][0] * 100)}% of readings (aim 90%). Average minus sensors: {interval(f.wear.gain["average - sensors"])} µm.
+        The warning caught {interval(w.recall)} of what it should have and rang falsely {w["false alarms per tool"]} times per tool. Average minus sensors: {interval(f.wear.gain["average - sensors"])} µm, again
+        not clearly different from zero; against cut number alone {interval(f.wear.gain["average - cut number"])} µm. Nine training tools are too few for ranges that hold on any new one.
       </p>
     </>
   );

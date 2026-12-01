@@ -81,12 +81,15 @@ export interface ToolRow {
   photosShipped: boolean;
 }
 
+export type Trust = Record<string, { inside: number; photos: number; tools: number }>;
+
 export interface Index {
   tools: ToolRow[];
   landing: { rule: string; right: number; wrong: number; costs: Record<string, number> };
   costs: Costs;
   attribution: string;
-  trust?: Record<string, { inside: number; photos: number; tools: number }>;
+  trust?: Trust;
+  trustFinal?: Trust;
 }
 
 const cache = new Map<string, Promise<unknown>>();

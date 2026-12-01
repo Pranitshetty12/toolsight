@@ -89,10 +89,13 @@ def index(out: Path = OUT) -> dict[str, Any]:
     files = sorted(out.glob("tool_*.json"))
     stories = [json.loads(f.read_text(encoding="utf-8")) for f in files]
     dev = [s for s in stories if s["role"] == "development"]
-    dev_file = RESULTS / "development.json"
-    trust = json.loads(dev_file.read_text())["coverage"].get("trust") if dev_file.exists() else None
+    def trust_in(name: str) -> Any:
+        f = RESULTS / name
+        return json.loads(f.read_text(encoding="utf-8"))["coverage"].get("trust") if f.exists() else None
+
     idx = {
-        "trust": trust,
+        "trust": trust_in("development.json"),
+        "trustFinal": trust_in("final.json"),
         "tools": [
             {k: s[k] for k in ("tool", "role", "material", "n", "cross", "limit", "caution")}
             | {"photosShipped": (out / f"media_{s['tool']:02d}.json").exists()}
