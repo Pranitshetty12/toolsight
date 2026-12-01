@@ -830,14 +830,14 @@
   "policies": {
    "always look": {
     "cost": [
-     99.7,
-     67.1,
-     135.6
+     57.6,
+     33.7,
+     82.1
     ],
-    "photos per tool": 62.2,
-    "worn cuts per tool": 7.9,
-    "unused cuts per tool": 11.7,
-    "worn tools missed": 5.0,
+    "photos per tool": 38.7,
+    "worn cuts per tool": 1.2,
+    "unused cuts per tool": 28.4,
+    "worn tools missed": 0.4,
     "tools": 9
    },
    "cut number": {
@@ -854,17 +854,29 @@
    },
    "every 10th cut": {
     "cost": [
-     45.2,
-     21.4,
-     72.5
+     21.1,
+     13.3,
+     30.8
     ],
-    "photos per tool": 6.1,
-    "worn cuts per tool": 8.6,
-    "unused cuts per tool": 9.4,
-    "worn tools missed": 4.4,
+    "photos per tool": 3.2,
+    "worn cuts per tool": 0.6,
+    "unused cuts per tool": 31.1,
+    "worn tools missed": 0.2,
     "tools": 9
    },
    "look policy": {
+    "cost": [
+     26.8,
+     16.1,
+     41.1
+    ],
+    "photos per tool": 7.9,
+    "worn cuts per tool": 1.2,
+    "unused cuts per tool": 28.5,
+    "worn tools missed": 0.4,
+    "tools": 9
+   },
+   "look policy, no caution": {
     "cost": [
      42.0,
      24.2,
@@ -878,14 +890,14 @@
    },
    "never look": {
     "cost": [
-     31.6,
-     8.9,
-     58.5
+     22.7,
+     9.5,
+     40.4
     ],
     "photos per tool": 0.0,
-    "worn cuts per tool": 6.0,
-    "unused cuts per tool": 15.6,
-    "worn tools missed": 2.4,
+    "worn cuts per tool": 2.4,
+    "unused cuts per tool": 26.4,
+    "worn tools missed": 0.8,
     "tools": 9
    },
    "perfect hindsight": {
@@ -902,14 +914,14 @@
    },
    "random looks": {
     "cost": [
-     32.0,
-     19.6,
-     45.0
+     21.9,
+     13.3,
+     32.0
     ],
-    "photos per tool": 4.8,
-    "worn cuts per tool": 4.2,
-    "unused cuts per tool": 20.5,
-    "worn tools missed": 3.6,
+    "photos per tool": 5.2,
+    "worn cuts per tool": 0.6,
+    "unused cuts per tool": 28.8,
+    "worn tools missed": 0.2,
     "tools": 9
    },
    "sensor threshold": {
@@ -927,130 +939,144 @@
   },
   "look policy minus": {
    "always look": [
-    -57.7,
-    -83.0,
-    -32.7
+    -30.8,
+    -50.6,
+    -11.9
    ],
    "cut number": [
-    -2.4,
-    -39.0,
-    26.9
+    -17.6,
+    -64.4,
+    13.2
    ],
    "every 10th cut": [
-    -3.2,
-    -17.4,
-    9.3
+    5.7,
+    0.4,
+    12.1
+   ],
+   "look policy, no caution": [
+    -15.2,
+    -32.9,
+    2.5
    ],
    "never look": [
-    10.4,
-    -20.1,
-    32.8
+    4.1,
+    -11.4,
+    16.9
    ],
    "perfect hindsight": [
-    42.0,
-    24.2,
-    60.4
+    26.8,
+    16.1,
+    41.1
    ],
    "random looks": [
-    10.0,
-    1.4,
-    20.8
+    4.9,
+    1.5,
+    9.7
    ],
    "sensor threshold": [
-    29.0,
-    10.8,
-    47.2
+    13.7,
+    7.2,
+    23.0
    ]
   },
   "per_tool": {
    "2": {
-    "always look": 39.8,
+    "always look": 38.4,
     "cut number": 24.5,
-    "every 10th cut": 30.8,
-    "look policy": 31.4,
-    "never look": 30.2,
+    "every 10th cut": 31.6,
+    "look policy": 34.4,
+    "look policy, no caution": 31.4,
+    "never look": 30.9,
     "perfect hindsight": 0.0,
-    "random looks": 30.2,
+    "random looks": 31.6,
     "sensor threshold": 30.2
    },
    "3": {
-    "always look": 209.0,
+    "always look": 115.0,
     "cut number": 29.0,
-    "every 10th cut": 114.0,
-    "look policy": 96.3,
-    "never look": 48.1,
+    "every 10th cut": 49.0,
+    "look policy": 74.1,
+    "look policy, no caution": 96.3,
+    "never look": 36.0,
     "perfect hindsight": 0.0,
-    "random looks": 49.6,
+    "random looks": 52.4,
     "sensor threshold": 27.5
    },
    "4": {
-    "always look": 141.0,
+    "always look": 89.6,
     "cut number": 37.5,
-    "every 10th cut": 35.3,
-    "look policy": 50.0,
-    "never look": 2.6,
+    "every 10th cut": 17.6,
+    "look policy": 15.7,
+    "look policy, no caution": 50.0,
+    "never look": 10.6,
     "perfect hindsight": 0.0,
-    "random looks": 40.0,
+    "random looks": 15.1,
     "sensor threshold": 8.9
    },
    "5": {
-    "always look": 99.0,
+    "always look": 10.5,
     "cut number": 196.0,
-    "every 10th cut": 121.2,
-    "look policy": 72.8,
-    "never look": 65.6,
+    "every 10th cut": 6.7,
+    "look policy": 8.6,
+    "look policy, no caution": 72.8,
+    "never look": 12.6,
     "perfect hindsight": 0.0,
-    "random looks": 72.2,
+    "random looks": 6.5,
     "sensor threshold": 2.8
    },
    "8": {
     "always look": 101.0,
     "cut number": 40.0,
-    "every 10th cut": 10.0,
-    "look policy": 4.0,
-    "never look": 2.4,
+    "every 10th cut": 11.8,
+    "look policy": 31.2,
+    "look policy, no caution": 4.0,
+    "never look": 14.9,
     "perfect hindsight": 0.0,
-    "random looks": 8.5,
+    "random looks": 31.9,
     "sensor threshold": 12.3
    },
    "11": {
-    "always look": 144.0,
+    "always look": 83.4,
     "cut number": 33.0,
-    "every 10th cut": 20.2,
-    "look policy": 47.4,
-    "never look": 2.5,
+    "every 10th cut": 12.8,
+    "look policy": 18.7,
+    "look policy, no caution": 47.4,
+    "never look": 5.8,
     "perfect hindsight": 0.0,
-    "random looks": 23.7,
+    "random looks": 14.6,
     "sensor threshold": 5.2
    },
    "12": {
-    "always look": 65.0,
+    "always look": 13.3,
     "cut number": 0.0,
-    "every 10th cut": 33.7,
-    "look policy": 46.0,
-    "never look": 9.4,
+    "every 10th cut": 9.2,
+    "look policy": 9.5,
+    "look policy, no caution": 46.0,
+    "never look": 7.7,
     "perfect hindsight": 0.0,
-    "random looks": 33.4,
+    "random looks": 9.4,
     "sensor threshold": 7.1
    },
    "13": {
-    "always look": 49.6,
+    "always look": 30.8,
     "cut number": 15.0,
-    "every 10th cut": 5.0,
-    "look policy": 1.2,
+    "every 10th cut": 18.0,
+    "look policy": 13.8,
+    "look policy, no caution": 1.2,
     "never look": 0.0,
     "perfect hindsight": 0.0,
-    "random looks": 1.5,
+    "random looks": 6.6,
     "sensor threshold": 0.0
    },
    "16": {
-    "always look": 48.8,
+    "always look": 36.0,
     "cut number": 24.5,
-    "every 10th cut": 36.7,
-    "look policy": 29.1,
-    "never look": 124.0,
+    "every 10th cut": 32.8,
+    "look policy": 35.0,
+    "look policy, no caution": 29.1,
+    "never look": 85.9,
     "perfect hindsight": 0.0,
-    "random looks": 29.2,
+    "random looks": 29.0,
     "sensor threshold": 23.3
    }
   }
@@ -1059,86 +1085,91 @@
   "early_cut": [
    {
     "value": 0.1,
-    "look policy": 7.2,
+    "look policy": 7.4,
     "best rival": "sensor threshold",
     "best rival cost": 3.0,
     "wins": false,
     "all": {
-     "always look": 26.6,
+     "always look": 25.3,
      "cut number": 5.9,
-     "every 10th cut": 6.3,
-     "look policy": 7.2,
+     "every 10th cut": 6.4,
+     "look policy": 7.4,
+     "look policy, no caution": 7.2,
      "never look": 4.0,
      "perfect hindsight": 0.0,
-     "random looks": 5.9,
+     "random looks": 6.1,
      "sensor threshold": 3.0
     }
    },
    {
     "value": 0.25,
-    "look policy": 17.0,
+    "look policy": 11.0,
     "best rival": "sensor threshold",
     "best rival cost": 7.1,
     "wins": false,
     "all": {
-     "always look": 60.9,
+     "always look": 46.2,
      "cut number": 12.2,
-     "every 10th cut": 14.5,
-     "look policy": 17.0,
-     "never look": 10.2,
+     "every 10th cut": 11.3,
+     "look policy": 11.0,
+     "look policy, no caution": 17.0,
+     "never look": 7.9,
      "perfect hindsight": 0.0,
-     "random looks": 14.2,
+     "random looks": 10.7,
      "sensor threshold": 7.1
     }
    },
    {
     "value": 0.5,
-    "look policy": 49.1,
+    "look policy": 21.8,
     "best rival": "sensor threshold",
     "best rival cost": 14.2,
     "wins": false,
     "all": {
-     "always look": 101.3,
+     "always look": 53.0,
      "cut number": 44.4,
-     "every 10th cut": 63.1,
-     "look policy": 49.1,
-     "never look": 30.4,
+     "every 10th cut": 19.2,
+     "look policy": 21.8,
+     "look policy, no caution": 49.1,
+     "never look": 15.8,
      "perfect hindsight": 0.0,
-     "random looks": 27.0,
+     "random looks": 19.9,
      "sensor threshold": 14.2
     }
    },
    {
     "value": 1.0,
-    "look policy": 75.0,
-    "best rival": "sensor threshold",
-    "best rival cost": 36.6,
+    "look policy": 35.8,
+    "best rival": "never look",
+    "best rival cost": 28.7,
     "wins": false,
     "all": {
-     "always look": 134.3,
+     "always look": 66.0,
      "cut number": 81.2,
-     "every 10th cut": 82.6,
-     "look policy": 75.0,
-     "never look": 48.7,
+     "every 10th cut": 34.6,
+     "look policy": 35.8,
+     "look policy, no caution": 75.0,
+     "never look": 28.7,
      "perfect hindsight": 0.0,
-     "random looks": 79.2,
+     "random looks": 32.4,
      "sensor threshold": 36.6
     }
    },
    {
     "value": 2.0,
-    "look policy": 108.1,
+    "look policy": 68.2,
     "best rival": "sensor threshold",
     "best rival cost": 52.7,
     "wins": false,
     "all": {
-     "always look": 180.4,
+     "always look": 115.9,
      "cut number": 63.3,
-     "every 10th cut": 100.1,
-     "look policy": 108.1,
-     "never look": 89.3,
+     "every 10th cut": 60.0,
+     "look policy": 68.2,
+     "look policy, no caution": 108.1,
+     "never look": 55.1,
      "perfect hindsight": 0.0,
-     "random looks": 108.1,
+     "random looks": 62.2,
      "sensor threshold": 52.7
     }
    }
@@ -1146,103 +1177,109 @@
   "photo": [
    {
     "value": 0.25,
-    "look policy": 43.0,
+    "look policy": 17.9,
     "best rival": "sensor threshold",
     "best rival cost": 14.2,
     "wins": false,
     "all": {
-     "always look": 55.8,
+     "always look": 22.7,
      "cut number": 44.4,
-     "every 10th cut": 58.0,
-     "look policy": 43.0,
-     "never look": 30.4,
+     "every 10th cut": 16.5,
+     "look policy": 17.9,
+     "look policy, no caution": 43.0,
+     "never look": 15.8,
      "perfect hindsight": 0.0,
-     "random looks": 25.1,
+     "random looks": 17.2,
      "sensor threshold": 14.2
     }
    },
    {
     "value": 0.5,
-    "look policy": 44.8,
+    "look policy": 20.2,
     "best rival": "sensor threshold",
     "best rival cost": 14.2,
     "wins": false,
     "all": {
-     "always look": 71.0,
+     "always look": 33.0,
      "cut number": 44.4,
-     "every 10th cut": 59.7,
-     "look policy": 44.8,
-     "never look": 30.4,
+     "every 10th cut": 19.5,
+     "look policy": 20.2,
+     "look policy, no caution": 44.8,
+     "never look": 15.8,
      "perfect hindsight": 0.0,
-     "random looks": 26.2,
+     "random looks": 18.6,
      "sensor threshold": 14.2
     }
    },
    {
     "value": 1.0,
-    "look policy": 49.1,
+    "look policy": 21.8,
     "best rival": "sensor threshold",
     "best rival cost": 14.2,
     "wins": false,
     "all": {
-     "always look": 101.3,
+     "always look": 53.0,
      "cut number": 44.4,
-     "every 10th cut": 63.1,
-     "look policy": 49.1,
-     "never look": 30.4,
+     "every 10th cut": 19.2,
+     "look policy": 21.8,
+     "look policy, no caution": 49.1,
+     "never look": 15.8,
      "perfect hindsight": 0.0,
-     "random looks": 27.0,
+     "random looks": 19.9,
      "sensor threshold": 14.2
     }
    },
    {
     "value": 2.0,
-    "look policy": 54.9,
+    "look policy": 22.0,
     "best rival": "sensor threshold",
     "best rival cost": 14.2,
     "wins": false,
     "all": {
-     "always look": 162.0,
+     "always look": 92.5,
      "cut number": 44.4,
-     "every 10th cut": 69.8,
-     "look policy": 54.9,
-     "never look": 30.4,
+     "every 10th cut": 22.7,
+     "look policy": 22.0,
+     "look policy, no caution": 54.9,
+     "never look": 15.8,
      "perfect hindsight": 0.0,
-     "random looks": 36.8,
+     "random looks": 21.3,
      "sensor threshold": 14.2
     }
    },
    {
     "value": 4.0,
-    "look policy": 51.7,
+    "look policy": 22.5,
     "best rival": "sensor threshold",
     "best rival cost": 14.2,
     "wins": false,
     "all": {
-     "always look": 283.3,
+     "always look": 191.3,
      "cut number": 44.4,
-     "every 10th cut": 83.4,
-     "look policy": 51.7,
-     "never look": 30.4,
+     "every 10th cut": 27.7,
+     "look policy": 22.5,
+     "look policy, no caution": 51.7,
+     "never look": 15.8,
      "perfect hindsight": 0.0,
-     "random looks": 37.1,
+     "random looks": 21.3,
      "sensor threshold": 14.2
     }
    },
    {
     "value": 8.0,
-    "look policy": 41.6,
+    "look policy": 24.8,
     "best rival": "sensor threshold",
     "best rival cost": 14.2,
     "wins": false,
     "all": {
-     "always look": 526.0,
+     "always look": 261.3,
      "cut number": 44.4,
-     "every 10th cut": 110.5,
-     "look policy": 41.6,
-     "never look": 30.4,
+     "every 10th cut": 40.3,
+     "look policy": 24.8,
+     "look policy, no caution": 41.6,
+     "never look": 15.8,
      "perfect hindsight": 0.0,
-     "random looks": 45.0,
+     "random looks": 19.2,
      "sensor threshold": 14.2
     }
    }
@@ -1250,86 +1287,91 @@
   "worn_cut": [
    {
     "value": 1.0,
-    "look policy": 27.0,
+    "look policy": 25.4,
     "best rival": "sensor threshold",
     "best rival cost": 13.2,
     "wins": false,
     "all": {
-     "always look": 111.8,
+     "always look": 82.7,
      "cut number": 15.8,
-     "every 10th cut": 31.4,
-     "look policy": 27.0,
-     "never look": 22.3,
+     "every 10th cut": 24.6,
+     "look policy": 25.4,
+     "look policy, no caution": 27.0,
+     "never look": 13.8,
      "perfect hindsight": 0.0,
-     "random looks": 27.0,
+     "random looks": 22.8,
      "sensor threshold": 13.2
     }
    },
    {
     "value": 2.0,
-    "look policy": 42.1,
-    "best rival": "sensor threshold",
-    "best rival cost": 18.3,
+    "look policy": 20.4,
+    "best rival": "never look",
+    "best rival cost": 14.3,
     "wins": false,
     "all": {
-     "always look": 103.7,
+     "always look": 58.9,
      "cut number": 40.6,
-     "every 10th cut": 45.0,
-     "look policy": 42.1,
-     "never look": 24.3,
+     "every 10th cut": 17.5,
+     "look policy": 20.4,
+     "look policy, no caution": 42.1,
+     "never look": 14.3,
      "perfect hindsight": 0.0,
-     "random looks": 42.2,
+     "random looks": 19.3,
      "sensor threshold": 18.3
     }
    },
    {
     "value": 4.0,
-    "look policy": 49.1,
+    "look policy": 21.8,
     "best rival": "sensor threshold",
     "best rival cost": 14.2,
     "wins": false,
     "all": {
-     "always look": 101.3,
+     "always look": 53.0,
      "cut number": 44.4,
-     "every 10th cut": 63.1,
-     "look policy": 49.1,
-     "never look": 30.4,
+     "every 10th cut": 19.2,
+     "look policy": 21.8,
+     "look policy, no caution": 49.1,
+     "never look": 15.8,
      "perfect hindsight": 0.0,
-     "random looks": 27.0,
+     "random looks": 19.9,
      "sensor threshold": 14.2
     }
    },
    {
     "value": 8.0,
-    "look policy": 33.7,
+    "look policy": 22.0,
     "best rival": "sensor threshold",
     "best rival cost": 14.2,
     "wins": false,
     "all": {
-     "always look": 72.1,
+     "always look": 52.7,
      "cut number": 24.4,
-     "every 10th cut": 25.7,
-     "look policy": 33.7,
-     "never look": 20.3,
+     "every 10th cut": 19.4,
+     "look policy": 22.0,
+     "look policy, no caution": 33.7,
+     "never look": 15.9,
      "perfect hindsight": 0.0,
-     "random looks": 25.3,
+     "random looks": 20.2,
      "sensor threshold": 14.2
     }
    },
    {
     "value": 16.0,
-    "look policy": 28.5,
+    "look policy": 26.9,
     "best rival": "sensor threshold",
     "best rival cost": 15.0,
     "wins": false,
     "all": {
-     "always look": 46.7,
+     "always look": 44.0,
      "cut number": 28.4,
-     "every 10th cut": 22.1,
-     "look policy": 28.5,
+     "every 10th cut": 24.2,
+     "look policy": 26.9,
+     "look policy, no caution": 28.5,
      "never look": 17.7,
      "perfect hindsight": 0.0,
-     "random looks": 24.6,
+     "random looks": 23.5,
      "sensor threshold": 15.0
     }
    }

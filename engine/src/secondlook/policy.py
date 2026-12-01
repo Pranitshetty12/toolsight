@@ -128,7 +128,8 @@ def build_table(lab: Lab, tools: Tools, tool: int, limit: float = 200.0, horizon
         unsure=reason != "", reason=reason,
         # rounded here so the interface, which is sent rounded numbers, decides exactly the same
         worn_ahead=np.round(worn, 2), useful_ahead=np.round(useful, 1), worn_after=np.round(wa, 2),
-        useful_after=np.round(ua, 1), sensor=st.x["sensor"].to_numpy(float), photo=st.x["photo"].to_numpy(float),
+        useful_after=np.round(ua, 1),
+        sensor=st.x["sensor"].to_numpy(float), photo=st.x["photo"].to_numpy(float),
         photos=shots, rejected=np.array([], int), index=table_index,
     )  # fmt: skip
 
