@@ -509,9 +509,9 @@
   },
   "photo every cut, limit 300, horizon 10": {
    "recall": [
-    NaN,
-    NaN,
-    NaN
+    null,
+    null,
+    null
    ],
    "precision": [
     0.0,
@@ -609,9 +609,9 @@
   },
   "no photos, limit 300, horizon 10": {
    "recall": [
-    NaN,
-    NaN,
-    NaN
+    null,
+    null,
+    null
    ],
    "precision": [
     0.0,

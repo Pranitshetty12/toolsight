@@ -50,7 +50,14 @@ export function Waiting({ error, what, again }: { error: string; what: string; a
   );
 }
 
-export function NotMeasured({ what }: { what: string }) {
+/** Only for results that do not exist. A file that exists and cannot be read is an error, and says so. */
+export function NotMeasured({ what, error = "" }: { what: string; error?: string }) {
+  if (error && !error.includes("(404)"))
+    return (
+      <p className="warn" role="alert">
+        The results for {what} exist but could not be read: {error}.
+      </p>
+    );
   return (
     <p className="note">
       <b>Not measured yet:</b> {what}.

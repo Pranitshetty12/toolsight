@@ -187,7 +187,7 @@ export function answers(s: Story, cut: number, photoCut: number, action: Action)
         ? `The limit is not in sight within 40 cuts.`
         : t.first[i] === 0
           ? `It may already be at the limit; the middle guess is ${far(t.mid[i]!)} cuts away.`
-          : `${far(t.mid[i]!)} cuts to the limit as a middle guess, from ${far(t.first[i]!)} to ${far(t.last[i]!)}.`,
+          : `The limit is ${far(t.mid[i]!)} cuts away as a middle guess, from ${far(t.first[i]!)} to ${far(t.last[i]!)}.`,
     look: action === PHOTO ? "A photo is worth its price right now." : action === UNSURE ? "The evidence is not good enough to price a look." : "A photo would cost more than it is expected to save.",
     why:
       gap === null

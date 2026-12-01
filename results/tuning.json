@@ -1,0 +1,118 @@
+{
+ "trials per fold": 12,
+ "tuned minus default, \u00b5m": [
+  -5.1,
+  -8.4,
+  -1.6
+ ],
+ "per_tool": [
+  {
+   "tool": 2,
+   "default": 36.8,
+   "tuned": 35.2,
+   "best": {
+    "n_estimators": 200,
+    "max_depth": 3,
+    "learning_rate": 0.1019806662609144,
+    "colsample_bytree": 0.15745186092993507,
+    "min_child_weight": 24
+   }
+  },
+  {
+   "tool": 3,
+   "default": 102.5,
+   "tuned": 105.4,
+   "best": {
+    "n_estimators": 200,
+    "max_depth": 3,
+    "learning_rate": 0.1019806662609144,
+    "colsample_bytree": 0.15745186092993507,
+    "min_child_weight": 24
+   }
+  },
+  {
+   "tool": 4,
+   "default": 42.1,
+   "tuned": 36.9,
+   "best": {
+    "n_estimators": 300,
+    "max_depth": 2,
+    "learning_rate": 0.025197308624774224,
+    "colsample_bytree": 0.25771417546209197,
+    "min_child_weight": 10
+   }
+  },
+  {
+   "tool": 5,
+   "default": 108.2,
+   "tuned": 94.4,
+   "best": {
+    "n_estimators": 100,
+    "max_depth": 2,
+    "learning_rate": 0.08890663428218235,
+    "colsample_bytree": 0.4890783754749253,
+    "min_child_weight": 22
+   }
+  },
+  {
+   "tool": 8,
+   "default": 33.4,
+   "tuned": 35.5,
+   "best": {
+    "n_estimators": 200,
+    "max_depth": 3,
+    "learning_rate": 0.06980597270070665,
+    "colsample_bytree": 0.13011273581463492,
+    "min_child_weight": 17
+   }
+  },
+  {
+   "tool": 11,
+   "default": 36.4,
+   "tuned": 32.5,
+   "best": {
+    "n_estimators": 300,
+    "max_depth": 2,
+    "learning_rate": 0.024279912185054715,
+    "colsample_bytree": 0.30899820581422843,
+    "min_child_weight": 8
+   }
+  },
+  {
+   "tool": 12,
+   "default": 60.6,
+   "tuned": 49.9,
+   "best": {
+    "n_estimators": 200,
+    "max_depth": 3,
+    "learning_rate": 0.06980597270070665,
+    "colsample_bytree": 0.13011273581463492,
+    "min_child_weight": 17
+   }
+  },
+  {
+   "tool": 13,
+   "default": 30.9,
+   "tuned": 22.1,
+   "best": {
+    "n_estimators": 100,
+    "max_depth": 2,
+    "learning_rate": 0.08890663428218235,
+    "colsample_bytree": 0.4890783754749253,
+    "min_child_weight": 22
+   }
+  },
+  {
+   "tool": 16,
+   "default": 48.5,
+   "tuned": 41.8,
+   "best": {
+    "n_estimators": 300,
+    "max_depth": 4,
+    "learning_rate": 0.06040848676007604,
+    "colsample_bytree": 0.5718740392573121,
+    "min_child_weight": 17
+   }
+  }
+ ]
+}

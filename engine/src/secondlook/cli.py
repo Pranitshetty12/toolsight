@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import math
 import os
 import sys
 from pathlib import Path
@@ -71,10 +72,23 @@ def cmd_pack(a: argparse.Namespace) -> int:
 SHARDS = REPO / "runs" / "shards"
 
 
+def clean(v: Any) -> Any:
+    """Plain JSON. A number that was not measured becomes null: NaN is not JSON and browsers refuse it."""
+    if hasattr(v, "item"):
+        v = v.item()
+    if isinstance(v, float) and not math.isfinite(v):
+        return None
+    if isinstance(v, dict):
+        return {str(k): clean(x) for k, x in v.items()}
+    if isinstance(v, list | tuple):
+        return [clean(x) for x in v]
+    return v
+
+
 def save(name: str, obj: Any, folder: Path | None = None) -> None:
     folder = folder or RESULTS
     folder.mkdir(parents=True, exist_ok=True)
-    text = json.dumps(obj, indent=1, default=lambda v: v.item() if hasattr(v, "item") else str(v))
+    text = json.dumps(clean(obj), indent=1, allow_nan=False, default=str)
     (folder / name).write_text(text + "\n", encoding="utf-8", newline="\n")
 
 
@@ -423,7 +437,7 @@ def main(argv: list[str] | None = None) -> int:
         return int(exc.code or 0)
     try:
         return int(a.run(a))
-    except (ValueError, KeyError, FileNotFoundError) as exc:
+    except (ValueError, KeyError, FileNotFoundError, RuntimeError) as exc:
         print(json.dumps({"error": type(exc).__name__, "detail": str(exc)[:300]}), file=sys.stderr)
         return 2
 

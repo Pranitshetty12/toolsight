@@ -53,7 +53,7 @@ def explain(s: dict[str, Any], cut: int, photo_cut: int, costs: policy.Costs) ->
     elif first == 0:
         nxt = f"It may already be at the limit; the middle guess is {far(mid)} cuts away."
     else:
-        nxt = f"{far(mid)} cuts to the limit as a middle guess, from {far(first)} to {far(last)}."
+        nxt = f"The limit is {far(mid)} cuts away as a middle guess, from {far(first)} to {far(last)}."
     heard = s["sensor"][photo_cut] if photo_cut >= 0 else None
     saw = s["photo"][photo_cut] if photo_cut >= 0 else None
     if heard is None or saw is None:

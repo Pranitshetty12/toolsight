@@ -227,12 +227,12 @@ Coverage of the 90% range.
 | photo every cut, limit 200, horizon 5 | 0.0 (0.0 to 0.0) | 0.0 (0.0 to 0.0) | 1 | 1.0 | 19.6 |
 | photo every cut, limit 200, horizon 20 | 0.229 (0.229 to 0.229) | 0.033 (0.0 to 0.5) | 1 | 0.0 | 28.1 |
 | photo every cut, limit 150, horizon 10 | 0.82 (0.6 to 1.0) | 0.053 (0.0 to 0.141) | 2 | 0.0 | 58.9 |
-| photo every cut, limit 300, horizon 10 | nan (nan to nan) | 0.0 (0.0 to 0.0) | 0 | 0.0 | 6.7 |
+| photo every cut, limit 300, horizon 10 | not applicable | 0.0 (0.0 to 0.0) | 0 | 0.0 | 6.7 |
 | no photos, limit 200, horizon 10 | 0.0 (0.0 to 0.0) | 0.0 (0.0 to 0.0) | 1 | 1.0 | 25.2 |
 | no photos, limit 200, horizon 5 | 0.0 (0.0 to 0.0) | 0.0 (0.0 to 0.0) | 1 | 1.0 | 19.8 |
 | no photos, limit 200, horizon 20 | 0.0 (0.0 to 0.0) | 0.0 (0.0 to 0.0) | 1 | 1.0 | 33.6 |
 | no photos, limit 150, horizon 10 | 0.55 (0.0 to 1.0) | 0.035 (0.0 to 0.072) | 2 | 1.0 | 61.1 |
-| no photos, limit 300, horizon 10 | nan (nan to nan) | 0.0 (0.0 to 0.0) | 0 | 0.0 | 6.8 |
+| no photos, limit 300, horizon 10 | not applicable | 0.0 (0.0 to 0.0) | 0 | 0.0 | 6.8 |
 
 | rule | cost per tool | photos per tool | worn cuts per tool | unused cuts per tool | worn tools missed |
 |---|---|---|---|---|---|
@@ -287,6 +287,10 @@ Frozen by hash before opening: {"code": "bd84cfb0529ea14fd5f1ebd626a1e08bbdb3cd0
 | all nine, tested on set 1 (cutting settings are not recorded) | 1 | 27.4 (27.4 to 27.4) | 31.2 | 28.5 | 0.973 | 0.99 |
 | all nine, tested on set 6 (feed was changed during the run) | 1 | 73.4 (73.4 to 73.4) | 99.1 | 47.7 | 0.717 | 0.452 |
 | all nine, tested on set 17 (more than one insert: a photo shows one of them, the sensors hear all) | 1 | 48.0 (48.0 to 48.0) | 63.3 | 42.1 | 0.893 | 0.027 |
+
+## Tuning
+
+12 Optuna trials inside each fold's training tools. Tuned minus default sensor model: -5.1 (-8.4 to -1.6) µm.
 
 ## Nonastreda (never mixed with the numbers above)
 

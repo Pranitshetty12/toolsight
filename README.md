@@ -33,6 +33,8 @@ opened once. Wear is in micrometers, as rated by an expert. Intervals are 95%, r
 - **The ranges did not transfer.** Nine training tools are too few to say how wrong a tenth can be.
 - **The warning target was missed** (85% recall at 70% precision): 84% recall at 24% precision in development. On the
   locked tools one tool wore out and almost none of its last ten cuts raised the alarm.
+- **Tuning was left on the table.** A check run after the final tools were opened shows the sensor model would gain 5.1 µm
+  (1.6 to 8.4) from tuning inside training tools. It was not adopted, because the one final run had been spent.
 - On **Nonastreda**, a different machine and data set, fusion beat the best single source by 3.0 µm (0.6 to 5.4). Against
   cut number alone it gained 1.4, which could be zero (−3.1 to 6.4).
 
@@ -70,7 +72,7 @@ To rebuild from the raw data (19 GB): `python -m secondlook.ingest.download matw
 
 [Architecture](docs/ARCHITECTURE.md), [data card](docs/DATA_CARD.md), [model card](docs/MODEL_CARD.md),
 [preregistration](docs/PREREGISTRATION.md), [evaluation log](docs/EVALUATION.md), [leakage](docs/LEAKAGE.md),
-[decisions](docs/DECISIONS.md), [threat model](docs/THREAT_MODEL.md), [design](docs/DESIGN.md),
+[decisions](docs/DECISIONS.md), [every table](docs/RESULTS.md), [threat model](docs/THREAT_MODEL.md), [design](docs/DESIGN.md),
 [polish](docs/POLISH.md), [demo](docs/DEMO_SCRIPT.md), [interview questions](docs/INTERVIEW.md).
 
 ## Limits
