@@ -93,7 +93,7 @@ export function Answers({ s, cut, photoCut, costs, index }: { s: Story; cut: num
       <dd>{a.why}</dd>
       <dt>Trust</dt>
       <dd>
-        {tr ? `With ${kind === "no photo" ? "no photo" : `a ${kind}`}, the range held the expert’s reading ${Math.round(tr.inside * 100)}% of the time, over ${tr.photos} readings on ${tr.tools} tools held out in turn.${fin ? ` On the ${fin.tools} tools opened only at the end it was ${Math.round(fin.inside * 100)}%, so treat the range as too narrow on a new tool.` : ""}` : "Not measured yet."}
+        {tr ? `With ${kind === "no photo" ? "no photo" : `${kind === "older photo" ? "an" : "a"} ${kind}`}, the range held the expert’s reading ${Math.round(tr.inside * 100)}% of the time, over ${tr.photos} readings on ${tr.tools} tools held out in turn.${fin ? ` On the ${fin.tools} tools opened only at the end it was ${Math.round(fin.inside * 100)}%, so treat the range as too narrow on a new tool.` : ""}` : "Not measured yet."}
       </dd>
     </dl>
   );

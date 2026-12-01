@@ -15,7 +15,7 @@ const WEAR: [string, string][] = [
   ["late fusion", "fusion: XGBoost"],
   ["old photo", "fusion, photo 12+ cuts old"],
 ];
-const interval = (v: number[]) => `${v[0]} (${v[1]} to ${v[2]})`;
+const interval = (v: (number | null)[]) => (v[0] == null ? "not applicable" : `${v[0]} (${v[1]} to ${v[2]})`);
 
 function wearDots(m: Any): Dot[] {
   return WEAR.filter(([k]) => m[k]).map(([k, n]) => ({ name: n, mean: m[k].mean, low: m[k].low, high: m[k].high, bold: k === "average" }));
@@ -106,7 +106,7 @@ export function Report(_: { index: Index }) {
         <Dots rows={wearDots(d.wear.mae.all)} unit="µm" caption="Error on all photos" />
       </Section>
       <Section title="Five locked tools, opened once">
-        {fin.value ? <FinalPart f={fin.value} d={d} /> : <NotMeasured what="tools 7, 9, 10, 14 and 15, locked until everything else is frozen" />}
+        {fin.value ? <FinalPart f={fin.value} d={d} /> : <NotMeasured what="tools 7, 9, 10, 14 and 15, locked until everything else is frozen" error={fin.error} />}
       </Section>
       <Section title="Worn tools, separately" note={`Photos the expert put at ${200} µm or more, on ${d.wear.mae.worn.average.tools} tools. Every model calls them less worn than they are: the kept average by ${Math.abs(d.wear.bias_worn.average)} µm.`}>
         <Dots rows={wearDots(d.wear.mae.worn)} unit="µm" caption="Error on worn tools" />
@@ -134,7 +134,7 @@ export function Report(_: { index: Index }) {
             </ul>
           </>
         ) : (
-          <NotMeasured what="the controls" />
+          <NotMeasured what="the controls" error={gate.error} />
         )}
       </Section>
       <Section title="Does stopping to look pay?">
@@ -215,9 +215,9 @@ export function Report(_: { index: Index }) {
         </p>
         <Table caption="Range coverage" head={["", "with photo", "no photo", "width with photo", "width no photo", "tools"]} rows={["all", "worn", "not worn"].map((k) => [k, interval(cov[k]["with photo"]), interval(cov[k]["no photo"]), cov[k]["width with photo"], cov[k]["width no photo"], cov[k].tools])} />
       </Section>
-      <Section title="Unfamiliar material">{shift.value ? <ShiftPart v={shift.value} /> : <NotMeasured what="training on one material and testing on the other" />}</Section>
+      <Section title="Unfamiliar material">{shift.value ? <ShiftPart v={shift.value} /> : <NotMeasured what="training on one material and testing on the other" error={shift.error} />}</Section>
       <Section title="The same method on other data (Nonastreda)" note="A different machine with different sensors, retrained there with one tool left out. Never mixed with the numbers above.">
-        {nona.value ? <NonaPart v={nona.value} /> : <NotMeasured what="Nonastreda" />}
+        {nona.value ? <NonaPart v={nona.value} /> : <NotMeasured what="Nonastreda" error={nona.error} />}
       </Section>
     </>
   );
@@ -364,7 +364,7 @@ export function Mistakes({ index, costs }: { index: Index; costs: Story["replays
 }
 
 function Monitor() {
-  const { value } = useResult<Any>("monitor");
+  const { value, error } = useResult<Any>("monitor");
   return (
     <Section title="What the monitor says about each tool" note="Share of cuts that sound unlike every training tool, of photos rejected, and of cuts with a broken channel, each against its limit.">
       {value ? (
@@ -393,7 +393,7 @@ function Monitor() {
           </table>
         </div>
       ) : (
-        <NotMeasured what="drift, camera and channels" />
+        <NotMeasured what="drift, camera and channels" error={error} />
       )}
     </Section>
   );
