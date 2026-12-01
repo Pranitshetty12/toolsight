@@ -76,6 +76,9 @@ def photo_rows(pairs: pd.DataFrame, folder: Path, summary: dict, weights: Path) 
             row["photo_reason"] = "photo file missing or quarantined"
             continue
         img = cv2.imread(str(folder / "photos" / info["path"]))
+        if img is None:
+            row["photo_reason"] = "stored photo does not decode"
+            continue
         corner = locate.find_corner(img)
         if not corner.found:
             row["photo_reason"] = measure.BAD.reason

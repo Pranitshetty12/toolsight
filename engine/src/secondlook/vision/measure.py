@@ -107,9 +107,9 @@ def measure(crop: np.ndarray, corner: Corner) -> Measured:
     tex = cv2.boxFilter(np.abs(detail), -1, (9, 5))
     tex_ref = np.median(tex[:, ra:rz], axis=1)
     changed = ((tex - tex_ref[:, None]) > 1.5 * ref_sd).astype(np.uint8)
-    changed = cv2.morphologyEx(changed, cv2.MORPH_CLOSE, np.ones((7, 5), np.uint8))
+    closed = cv2.morphologyEx(changed, cv2.MORPH_CLOSE, np.ones((7, 5), np.uint8))
     # only what touches the edge counts as the wear land
-    zone = changed[:, a:z]
+    zone = closed[:, a:z].astype(np.uint8)
     count, lab = cv2.connectedComponents(zone)
     touching = set(np.unique(lab[:6])) - {0} if count > 1 else set()
     land = np.isin(lab, list(touching))
