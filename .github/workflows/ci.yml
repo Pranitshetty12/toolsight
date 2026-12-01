@@ -65,7 +65,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: one command starts everything on the sample
-        run: docker compose up --build --detach --wait --wait-timeout 600
+        run: docker compose up --build --detach && curl --retry 30 --retry-all-errors --retry-delay 2 -fsS localhost:8000/api/health
       - name: it answers, stores a review once, and refuses the same one again
         run: |
           set -eux
